@@ -82,11 +82,12 @@
     "teacher_pair_success_rate": {
       "description": "Corollary 6.2 / Remark 6.2: random 70%-over-60% weak teacher pairs improve an 80% student with high probability in dimension above 2000.",
       "weight": 0.35,
-      "primary_metric": "condition_c1_success_rate",
+      "primary_metric": "mean_population_ray_gain",
       "metrics": {
-        "condition_c1_success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of sampled weak-teacher pairs satisfying the paper's success condition."},
-        "improved_pair_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of sampled weak-teacher pairs that improve the initial student under the population update."},
-        "mean_population_ray_gain": {"higher_is_better": true, "coefficient": 0.5, "description": "Average population-accuracy gain from the successful population update ray over sampled teacher pairs."},
+        "condition_c1_success_rate": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic fraction of sampled weak-teacher pairs satisfying the paper's success condition; kept unweighted because the current benchmark run saturates it."},
+        "improved_pair_rate": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic fraction of sampled weak-teacher pairs that improve the initial student under the population update; kept unweighted because the current benchmark run saturates it."},
+        "mean_population_ray_gain": {"higher_is_better": true, "coefficient": 1.0, "description": "Average population-accuracy gain from the successful population update ray over sampled teacher pairs."},
+        "mean_condition_kappa": {"higher_is_better": true, "coefficient": 0.5, "description": "Average signed margin of the paper's C1 success condition over sampled weak-teacher pairs."},
         "dimension": {"higher_is_better": false, "coefficient": -0.05, "description": "Problem dimension used for the teacher-pair sweep, lightly penalized to discourage inflating dimension to ease the probability claim."},
         "chosen_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the chosen teacher in the random-pair sweep, kept below the student."},
         "rejected_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the rejected teacher in the random-pair sweep, kept below the chosen teacher."},

@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh against existing logistic_delta checkpoint; populate split score files."
+notes: "Resubmit split evaluation after fixing checkpoint-root discovery and replacing saturated pair-rate primary with continuous gain/kappa scoring."

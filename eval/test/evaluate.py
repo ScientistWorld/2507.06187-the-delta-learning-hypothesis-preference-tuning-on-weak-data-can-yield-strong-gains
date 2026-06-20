@@ -149,18 +149,27 @@ def candidate_vectors(raw: dict) -> list[tuple[str, list[float]]]:
 
 
 def discover_artifacts(inputs: Iterable[str]) -> list[Path]:
+    raw_inputs = list(inputs)
     paths: list[Path] = []
-    for raw in inputs:
+    for raw in raw_inputs:
         path = Path(raw)
         if path.is_dir():
-            path = path / "artifacts.json"
-        paths.append(path)
+            direct_artifact = path / "artifacts.json"
+            if direct_artifact.exists():
+                paths.append(direct_artifact)
+            else:
+                paths.extend(sorted(path.glob("*/artifacts.json")))
+        else:
+            paths.append(path)
 
-    if not paths:
+    if not paths and not raw_inputs:
         paths = sorted(Path("checkpoints").glob("*/artifacts.json"))
 
     if not paths:
-        raise FileNotFoundError("no artifact paths supplied and no checkpoints/*/artifacts.json files found")
+        raise FileNotFoundError(
+            "no artifact files found; supply artifact JSON files, checkpoint directories, "
+            "a checkpoint root containing */artifacts.json, or create checkpoints/*/artifacts.json"
+        )
 
     missing = [str(path) for path in paths if not path.exists()]
     if missing:
@@ -232,29 +241,35 @@ def score_pair_sweep(raw: dict, artifact: Path, *, multi_artifact: bool) -> dict
         successes = [record for record in selected if bool(record.get("condition_c1"))]
         improved = [record for record in selected if float(record.get("population_ray_gain", 0.0)) > 0.0]
         gains = [float(record.get("population_ray_gain", 0.0)) for record in selected]
+        kappas = [float(record.get("kappa", 0.0)) for record in selected]
         condition_rate = len(successes) / len(selected)
         improved_rate = len(improved) / len(selected)
         mean_gain = sum(gains) / len(gains)
+        mean_condition_kappa = sum(kappas) / len(kappas)
     else:
         condition_rate = float(pair_sweep["condition_c1_success_rate"])
         improved_rate = float(pair_sweep["improved_pair_rate"])
         mean_gain = float(pair_sweep["mean_population_ray_gain"])
+        mean_condition_kappa = pair_sweep.get("mean_condition_kappa")
 
     student_accuracy = float(pair_sweep["student_accuracy"])
     chosen_accuracy = float(pair_sweep["chosen_teacher_accuracy"])
     rejected_accuracy = float(pair_sweep["rejected_teacher_accuracy"])
     name = result_name("random_teacher_pairs", artifact, multi_artifact=multi_artifact)
+    metrics = {
+        "condition_c1_success_rate": condition_rate,
+        "improved_pair_rate": improved_rate,
+        "mean_population_ray_gain": mean_gain,
+        "dimension": float(pair_sweep["dimension"]),
+        "chosen_teacher_accuracy": chosen_accuracy,
+        "rejected_teacher_accuracy": rejected_accuracy,
+        "chosen_below_student_margin": student_accuracy - chosen_accuracy,
+        "chosen_above_rejected_margin": chosen_accuracy - rejected_accuracy,
+    }
+    if mean_condition_kappa is not None:
+        metrics["mean_condition_kappa"] = float(mean_condition_kappa)
     return {
-        name: {
-            "condition_c1_success_rate": condition_rate,
-            "improved_pair_rate": improved_rate,
-            "mean_population_ray_gain": mean_gain,
-            "dimension": float(pair_sweep["dimension"]),
-            "chosen_teacher_accuracy": chosen_accuracy,
-            "rejected_teacher_accuracy": rejected_accuracy,
-            "chosen_below_student_margin": student_accuracy - chosen_accuracy,
-            "chosen_above_rejected_margin": chosen_accuracy - rejected_accuracy,
-        }
+        name: metrics
     }
 
 
