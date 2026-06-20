@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim verified: delta learning improves the 80% student with 70%/60% weak teachers, negative controls fail as expected, and the split gym has 58 train metrics and 58 test metrics; Boolean pair rates saturate at 1.0 but are zero-weight diagnostics."
+notes: "Packaging audit passed: synthetic benchmark needs no external downloads, paths avoid shared/, and validate.py passes."
