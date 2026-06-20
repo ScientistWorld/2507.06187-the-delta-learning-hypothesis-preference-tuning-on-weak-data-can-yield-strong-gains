@@ -18,4 +18,4 @@ set -e
 cd /home/user
 
 python method/logistic_delta_train.py "$@"
-bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.npz
+bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json

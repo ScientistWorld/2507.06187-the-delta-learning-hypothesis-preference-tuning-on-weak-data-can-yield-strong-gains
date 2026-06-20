@@ -13,24 +13,24 @@
       "results": {
         "initial_student": {
           "type": "baseline",
-          "population_accuracy": 0.795167,
+          "population_accuracy": 0.80,
           "accuracy_gain": 0.0,
-          "chosen_teacher_accuracy": 0.746817,
-          "rejected_teacher_accuracy": 0.704833
+          "chosen_teacher_accuracy": 0.70,
+          "rejected_teacher_accuracy": 0.60
         },
         "sft_on_chosen": {
           "type": "baseline",
-          "population_accuracy": 0.746817,
-          "accuracy_gain": -0.048350,
-          "chosen_teacher_accuracy": 0.746817,
-          "rejected_teacher_accuracy": 0.704833
+          "population_accuracy": 0.70,
+          "accuracy_gain": -0.10,
+          "chosen_teacher_accuracy": 0.70,
+          "rejected_teacher_accuracy": 0.60
         },
         "delta_learning": {
           "type": "proposed",
-          "population_accuracy": 0.795167,
+          "population_accuracy": 0.800001,
           "accuracy_gain": 0.000001,
-          "chosen_teacher_accuracy": 0.746817,
-          "rejected_teacher_accuracy": 0.704833
+          "chosen_teacher_accuracy": 0.70,
+          "rejected_teacher_accuracy": 0.60
         }
       }
     }

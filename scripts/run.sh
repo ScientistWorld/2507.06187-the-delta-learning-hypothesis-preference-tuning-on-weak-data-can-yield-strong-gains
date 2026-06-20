@@ -15,10 +15,7 @@ cd /home/user
 
 bash scripts/method.sh \
   --dimension 2048 \
-  --batch-size 512 \
-  --steps 240 \
-  --delta-lr 0.045 \
-  --sft-lr 0.08 \
+  --horizon 0.20 \
   --seed 7
 
 python validate.py --compare

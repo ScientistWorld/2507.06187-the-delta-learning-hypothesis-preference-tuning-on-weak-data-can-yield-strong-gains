@@ -5,20 +5,27 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
-import numpy as np
+
+def dot(a: list[float], b: list[float]) -> float:
+    return sum(x * y for x, y in zip(a, b))
 
 
-def population_accuracy(theta: np.ndarray, theta_star: np.ndarray) -> float:
-    cosine = float(np.dot(theta, theta_star) / (np.linalg.norm(theta) * np.linalg.norm(theta_star)))
-    cosine = float(np.clip(cosine, -1.0, 1.0))
-    return 1.0 - float(np.arccos(cosine) / np.pi)
+def norm(v: list[float]) -> float:
+    return math.sqrt(dot(v, v))
+
+
+def population_accuracy(theta: list[float], theta_star: list[float]) -> float:
+    cosine = dot(theta, theta_star) / (norm(theta) * norm(theta_star))
+    cosine = max(-1.0, min(1.0, cosine))
+    return 1.0 - math.acos(cosine) / math.pi
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--artifact", default="checkpoints/logistic_delta/artifacts.npz")
+    parser.add_argument("--artifact", default="checkpoints/logistic_delta/artifacts.json")
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
@@ -26,13 +33,13 @@ def main() -> None:
     if not artifact.exists():
         raise FileNotFoundError(f"missing artifact: {artifact}")
 
-    arrays = np.load(artifact)
-    theta_star = arrays["theta_star"]
-    initial = population_accuracy(arrays["theta_initial"], theta_star)
-    chosen = population_accuracy(arrays["theta_chosen_teacher"], theta_star)
-    rejected = population_accuracy(arrays["theta_rejected_teacher"], theta_star)
-    delta = population_accuracy(arrays["theta_delta"], theta_star)
-    sft = population_accuracy(arrays["theta_sft"], theta_star)
+    vectors = json.loads(artifact.read_text())["vectors"]
+    theta_star = vectors["theta_star"]
+    initial = population_accuracy(vectors["theta_initial"], theta_star)
+    chosen = population_accuracy(vectors["theta_chosen_teacher"], theta_star)
+    rejected = population_accuracy(vectors["theta_rejected_teacher"], theta_star)
+    delta = population_accuracy(vectors["theta_delta"], theta_star)
+    sft = population_accuracy(vectors["theta_sft"], theta_star)
 
     scores = {
         "experiments": {

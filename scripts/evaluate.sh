@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-ARTIFACT="${1:-checkpoints/logistic_delta/artifacts.npz}"
+ARTIFACT="${1:-checkpoints/logistic_delta/artifacts.json}"
 python eval/logistic_delta_eval.py --artifact "$ARTIFACT" --output scoring/scores.json

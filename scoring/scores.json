@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "logistic_delta_learning": {
+      "results": {
+        "initial_student": {
+          "population_accuracy": 0.8,
+          "accuracy_gain": 0.0,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6
+        },
+        "sft_on_chosen": {
+          "population_accuracy": 0.7,
+          "accuracy_gain": -0.10000000000000009,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6
+        },
+        "delta_learning": {
+          "population_accuracy": 0.8019736386766185,
+          "accuracy_gain": 0.0019736386766184832,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6
+        }
+      }
+    }
+  }
+}
