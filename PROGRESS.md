@@ -9,14 +9,16 @@
 
 ## Results
 
-- Previous verified run: `bash scripts/method.sh --dimension 2048 --horizon 0.20 --seed 7`.
+- Verified compute job: `011362dc-e94` completed with exit code `0`.
+- Command: `bash scripts/run.sh`, which runs `bash scripts/method.sh --dimension 2048 --horizon 0.20 --sgd-steps 160 --batch-size 2048 --learning-rate 0.00125 --seed 7`, then `python validate.py --compare`.
 - Initial student population accuracy: `0.800000`.
 - Chosen weak teacher population accuracy: `0.700000`; rejected weak teacher population accuracy: `0.600000`.
 - Direct SFT/imitation of the chosen weak teacher scores `0.700000`, an accuracy gain of `-0.100000`.
-- Delta learning scores `0.801974`, an accuracy gain of `+0.001974`.
-- `python validate.py --compare` passes.
-- Compute-container verification job `7a53ee4c-8f8` completed with exit code `0` and reproduced the same scores inside Apptainer.
-- Current audit added the empirical mini-batch SGD update from Eq. 6-7 plus reverse-delta and zero-delta controls; a high-dimensional CPU verification job is pending.
+- Empirical mini-batch delta learning scores `0.801911`, an accuracy gain of `+0.001911`.
+- Population-reference delta direction scores `0.801974`, an accuracy gain of `+0.001974`.
+- Reversing the preference direction scores `0.793627`, an accuracy gain of `-0.006373`.
+- Zero-delta preference pairs score `0.800000`, no gain.
+- `python validate.py --compare` passes in the compute container.
 
 ## Remaining
 
