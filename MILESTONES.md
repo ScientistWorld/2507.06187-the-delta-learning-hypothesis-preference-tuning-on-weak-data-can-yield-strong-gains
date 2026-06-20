@@ -19,4 +19,4 @@
 - Training and evaluation run end-to-end on the packaged Gaussian benchmark.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the packaged environment faithfully reproduces the paper's tractable Section 6 logistic-regression delta-learning theorem and adds the Corollary 6.2 random-pair high-probability setting. Reproducing the paper's full 3B-8B language-model DPO suite would require substantially more downloads and GPU time than the current budget.
+- Completed at milestone `core_claim_plus`.

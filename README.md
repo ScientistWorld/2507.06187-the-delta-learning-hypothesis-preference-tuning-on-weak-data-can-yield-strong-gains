@@ -45,6 +45,8 @@ In the language-model experiments, the paper constructs preference pairs where t
 
 This reproduction first implements the paper's Section 6 logistic-regression version of the same computation. A stronger initial student, a weak chosen teacher, and a weaker rejected teacher are represented by high-dimensional linear separators. For each Gaussian input, the teachers produce pseudo-labels. The learner is updated with the paper's preference loss, whose stochastic gradient is proportional to `(chosen_label - rejected_label) * x`, pushing toward the stronger weak teacher and away from the weaker one.
 
+The implementation also samples random teacher pairs at the paper's Remark 6.2 strengths (80% student, 70% chosen teacher, 60% rejected teacher) to estimate how often Condition C1 holds in high dimension, matching the corollary that most such pairs are useful.
+
 ## Main Claims
 
 Primary claim: a learner can improve from a quality delta between weak and weaker supervision sources, without observing individually stronger examples.
@@ -65,7 +67,9 @@ For the packaged Section 6 benchmark, evaluation uses population 0-1 accuracy fo
 
 The primary metric is `accuracy_gain`, the change in population accuracy from the initial student. Higher is better.
 
-Constraint metrics are `chosen_teacher_accuracy` and `rejected_teacher_accuracy`. They must remain below the initial student's accuracy; otherwise the setting no longer tests learning from weak supervision.
+Constraint metrics include `chosen_below_student_margin` and `chosen_above_rejected_margin`. They verify that the chosen teacher is weaker than the initial student but stronger than the rejected teacher; otherwise the setting no longer tests learning from a weak-over-weaker delta.
+
+The expanded corollary experiment also reports `condition_c1_success_rate` and `improved_pair_rate` over random teacher pairs in dimension 2048.
 
 ## Baselines and Targets
 
@@ -142,12 +146,36 @@ Run `scripts/evaluate.sh` on a saved artifact containing the candidate parameter
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 10m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 03:22] - core_claim_plus
+- Compute job `c6274d66-5d4` completed successfully and regenerated `scoring/scores.json` for the corrected Section 6 implementation.
+- Delta learning improved the 80% student to `0.800688` population accuracy while preserving the weak-data constraints: chosen teacher `0.70`, rejected teacher `0.60`, chosen below student by `0.10`, and chosen above rejected by `0.10`.
+- Negative controls behaved as expected: reverse-delta training decreased accuracy to `0.799157`, zero-delta pairs left accuracy at `0.800000`, and the chosen-teacher imitation limit remained `0.700000`.
+- The Corollary 6.2 random teacher-pair sweep over 512 pairs in dimension 2048 achieved `1.000` C1 success rate and `1.000` positive-improvement rate.
+
+### [2026-06-20 03:17] - core_claim
+- Prior compute job completed successfully and showed Section 6 delta learning improves an 80% student using 70% and 60% weak teachers.
+- Evaluation verified benefit metrics (`accuracy_gain`) and weak-supervision constraint metrics through `scripts/evaluate.sh`.
+
+### [2026-06-20 03:17] - method_runs
+- Implemented the Section 6 logistic-regression preference update and independent evaluator.
+- Training and evaluation run end-to-end on the packaged Gaussian benchmark.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim_plus`.
