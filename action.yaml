@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Resubmit split evaluation after fixing checkpoint-root discovery and replacing saturated pair-rate primary with continuous gain/kappa scoring."
+notes: "Coordinate-fold vector split plus even/odd pair-record split; 58 train metrics, 58 test metrics; delta gain train/test 0.000584/0.000592 and pair gain 0.000706/0.000703; Boolean pair rates saturate at 1.0 but are zero-weight diagnostics."
