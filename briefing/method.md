@@ -10,6 +10,8 @@ In the language-model experiments, the paper constructs preference pairs where t
 
 This reproduction first implements the paper's Section 6 logistic-regression version of the same computation. A stronger initial student, a weak chosen teacher, and a weaker rejected teacher are represented by high-dimensional linear separators. For each Gaussian input, the teachers produce pseudo-labels. The learner is updated with the paper's preference loss, whose stochastic gradient is proportional to `(chosen_label - rejected_label) * x`, pushing toward the stronger weak teacher and away from the weaker one.
 
+The implementation also samples random teacher pairs at the paper's Remark 6.2 strengths (80% student, 70% chosen teacher, 60% rejected teacher) to estimate how often Condition C1 holds in high dimension, matching the corollary that most such pairs are useful.
+
 ## Main Claims
 
 Primary claim: a learner can improve from a quality delta between weak and weaker supervision sources, without observing individually stronger examples.

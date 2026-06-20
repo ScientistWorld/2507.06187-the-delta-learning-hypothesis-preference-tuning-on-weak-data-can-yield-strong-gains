@@ -7,5 +7,16 @@ Tests whether a learner improves in the high-dimensional weak-supervision settin
 
 ## Constraint: logistic_delta_learning
 Verifies that the supervision sources remain weaker than the initial student, so the result cannot be explained by simply imitating a stronger teacher.
-- **Metrics**: `chosen_teacher_accuracy`, `rejected_teacher_accuracy` (lower is better relative to the initial student)
+- **Metrics**: `chosen_below_student_margin`, `chosen_above_rejected_margin`
+- **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`
+
+## Ablations: logistic_delta_learning
+Checks that the improvement depends on the preference delta rather than generic training on weak labels.
+- **Methods**: `sft_on_chosen`, `teacher_imitation_limit`, `reverse_delta`, `zero_delta`
+- **Metric**: `accuracy_gain`
+- **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`
+
+## Primary: teacher_pair_success_rate
+Tests the high-dimensional probability claim from Corollary 6.2 / Remark 6.2 by sampling random weak teacher pairs.
+- **Metrics**: `condition_c1_success_rate`, `improved_pair_rate`
 - **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`

@@ -15,10 +15,11 @@ cd /home/user
 
 bash scripts/method.sh \
   --dimension 2048 \
-  --horizon 0.20 \
   --sgd-steps 160 \
   --batch-size 2048 \
-  --learning-rate 0.00125 \
+  --sft-steps 160 \
+  --sft-learning-rate 0.01 \
+  --pair-sweep-size 128 \
   --seed 7
 
 python validate.py --compare

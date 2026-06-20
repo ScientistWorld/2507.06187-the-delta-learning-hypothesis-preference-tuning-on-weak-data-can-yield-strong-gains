@@ -8,7 +8,9 @@ For the packaged Section 6 benchmark, evaluation uses population 0-1 accuracy fo
 
 The primary metric is `accuracy_gain`, the change in population accuracy from the initial student. Higher is better.
 
-Constraint metrics are `chosen_teacher_accuracy` and `rejected_teacher_accuracy`. They must remain below the initial student's accuracy; otherwise the setting no longer tests learning from weak supervision.
+Constraint metrics include `chosen_below_student_margin` and `chosen_above_rejected_margin`. They verify that the chosen teacher is weaker than the initial student but stronger than the rejected teacher; otherwise the setting no longer tests learning from a weak-over-weaker delta.
+
+The expanded corollary experiment also reports `condition_c1_success_rate` and `improved_pair_rate` over random teacher pairs in dimension 2048.
 
 ## Baselines and Targets
 

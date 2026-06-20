@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import random
 from pathlib import Path
 
 import numpy as np
@@ -24,9 +25,14 @@ import numpy as np
 from data.logistic_delta import (
     LogisticDeltaConfig,
     add_scaled,
+    accuracy_to_cosine,
+    condition_c1_kappa,
+    dot,
     make_problem,
     population_accuracy,
+    sample_orthogonal_unit,
     unit,
+    vector_for_accuracy,
 )
 
 
@@ -36,6 +42,81 @@ def train_delta_population(problem: dict[str, object], horizon: float) -> list[f
     theta_r = unit(list(problem["theta_r"]))  # type: ignore[arg-type]
     v_delta = [c - r for c, r in zip(theta_c, theta_r)]
     return add_scaled(theta_0, v_delta, horizon / math.sqrt(2.0 * math.pi))
+
+
+def train_delta_population_ray(problem: dict[str, object], ray_horizon: float) -> list[float]:
+    """Move along the exact population ray from Eq. 14 by `ray_horizon`."""
+
+    theta_0 = list(problem["theta_0"])  # type: ignore[arg-type]
+    theta_c = unit(list(problem["theta_c"]))  # type: ignore[arg-type]
+    theta_r = unit(list(problem["theta_r"]))  # type: ignore[arg-type]
+    v_delta = [c - r for c, r in zip(theta_c, theta_r)]
+    return add_scaled(theta_0, v_delta, ray_horizon)
+
+
+def v_delta_norm_sq(problem: dict[str, object]) -> float:
+    theta_c = unit(list(problem["theta_c"]))  # type: ignore[arg-type]
+    theta_r = unit(list(problem["theta_r"]))  # type: ignore[arg-type]
+    v_delta = [c - r for c, r in zip(theta_c, theta_r)]
+    return dot(v_delta, v_delta)
+
+
+def sample_teacher_pair_sweep(
+    config: LogisticDeltaConfig,
+    *,
+    num_pairs: int,
+    seed: int,
+) -> dict[str, object]:
+    """Estimate Corollary 6.2 by sampling teacher pairs without filtering."""
+
+    rng = random.Random(seed)
+    d = config.dimension
+    theta_star = [1.0] + [0.0] * (d - 1)
+    alpha_0 = accuracy_to_cosine(config.student_accuracy)
+    alpha_c = accuracy_to_cosine(config.chosen_teacher_accuracy)
+    alpha_r = accuracy_to_cosine(config.rejected_teacher_accuracy)
+    theta_0 = vector_for_accuracy(theta_star, alpha_0, sample_orthogonal_unit(rng, d))
+
+    records: list[dict[str, float | int | bool]] = []
+    for index in range(num_pairs):
+        theta_c = vector_for_accuracy(theta_star, alpha_c, sample_orthogonal_unit(rng, d))
+        theta_r = vector_for_accuracy(theta_star, alpha_r, sample_orthogonal_unit(rng, d))
+        problem = {
+            "theta_star": theta_star,
+            "theta_0": theta_0,
+            "theta_c": theta_c,
+            "theta_r": theta_r,
+        }
+        kappa = condition_c1_kappa(theta_0, theta_c, theta_r, theta_star)
+        if kappa > 0.0:
+            ray_horizon = kappa / (4.0 * v_delta_norm_sq(problem))
+            theta_after = train_delta_population_ray(problem, ray_horizon)
+            gain = population_accuracy(theta_after, theta_star) - population_accuracy(theta_0, theta_star)
+        else:
+            gain = 0.0
+        records.append(
+            {
+                "index": index,
+                "kappa": kappa,
+                "condition_c1": kappa > 0.0,
+                "population_ray_gain": gain,
+            }
+        )
+
+    successes = [r for r in records if bool(r["condition_c1"])]
+    improved = [r for r in records if float(r["population_ray_gain"]) > 0.0]
+    gains = [float(r["population_ray_gain"]) for r in records]
+    return {
+        "dimension": d,
+        "num_pairs": num_pairs,
+        "student_accuracy": config.student_accuracy,
+        "chosen_teacher_accuracy": config.chosen_teacher_accuracy,
+        "rejected_teacher_accuracy": config.rejected_teacher_accuracy,
+        "condition_c1_success_rate": len(successes) / num_pairs,
+        "improved_pair_rate": len(improved) / num_pairs,
+        "mean_population_ray_gain": sum(gains) / num_pairs,
+        "records": records,
+    }
 
 
 def train_delta_sgd(
@@ -69,33 +150,67 @@ def train_delta_sgd(
     return theta.tolist()
 
 
+def sigmoid(values: np.ndarray) -> np.ndarray:
+    return np.where(values >= 0.0, 1.0 / (1.0 + np.exp(-values)), np.exp(values) / (1.0 + np.exp(values)))
+
+
+def train_chosen_label_sft(
+    problem: dict[str, object],
+    *,
+    steps: int,
+    batch_size: int,
+    learning_rate: float,
+    seed: int,
+) -> list[float]:
+    """Logistic supervised training on the chosen teacher's pseudo-labels."""
+
+    rng = np.random.default_rng(seed)
+    theta = np.asarray(list(problem["theta_0"]), dtype=np.float64)  # type: ignore[arg-type]
+    theta_c = np.asarray(unit(list(problem["theta_c"])), dtype=np.float64)  # type: ignore[arg-type]
+    d = theta.shape[0]
+
+    for _ in range(steps):
+        x = rng.standard_normal((batch_size, d), dtype=np.float64)
+        yc = (x @ theta_c >= 0.0).astype(np.float64)
+        probs = sigmoid(x @ theta)
+        gradient = ((probs - yc) @ x) / batch_size
+        theta -= learning_rate * gradient
+    return theta.tolist()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="checkpoints/logistic_delta")
     parser.add_argument("--dimension", type=int, default=2048)
-    parser.add_argument("--horizon", type=float, default=0.20)
+    parser.add_argument("--horizon", type=float, default=0.0)
     parser.add_argument("--sgd-steps", type=int, default=160)
     parser.add_argument("--batch-size", type=int, default=2048)
-    parser.add_argument("--learning-rate", type=float, default=0.00125)
+    parser.add_argument("--learning-rate", type=float, default=0.0)
+    parser.add_argument("--sft-learning-rate", type=float, default=0.01)
+    parser.add_argument("--sft-steps", type=int, default=160)
+    parser.add_argument("--pair-sweep-size", type=int, default=128)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
 
     config = LogisticDeltaConfig(dimension=args.dimension, seed=args.seed)
     problem = make_problem(config)
     theta_star = list(problem["theta_star"])  # type: ignore[arg-type]
-    theta_delta_population = train_delta_population(problem, args.horizon)
+    theorem_ray_horizon = float(problem["kappa"]) / (4.0 * v_delta_norm_sq(problem))
+    horizon = args.horizon if args.horizon > 0.0 else theorem_ray_horizon * math.sqrt(2.0 * math.pi)
+    learning_rate = args.learning_rate if args.learning_rate > 0.0 else horizon / max(args.sgd_steps, 1)
+    theta_delta_population = train_delta_population(problem, horizon)
     theta_delta = train_delta_sgd(
         problem,
         steps=args.sgd_steps,
         batch_size=args.batch_size,
-        learning_rate=args.learning_rate,
+        learning_rate=learning_rate,
         seed=args.seed + 100,
     )
     theta_reverse = train_delta_sgd(
         problem,
         steps=args.sgd_steps,
         batch_size=args.batch_size,
-        learning_rate=args.learning_rate,
+        learning_rate=learning_rate,
         seed=args.seed + 200,
         reverse=True,
     )
@@ -103,16 +218,34 @@ def main() -> None:
         problem,
         steps=args.sgd_steps,
         batch_size=args.batch_size,
-        learning_rate=args.learning_rate,
+        learning_rate=learning_rate,
         seed=args.seed + 300,
         zero_delta=True,
     )
-    theta_sft = list(problem["theta_c"])  # type: ignore[arg-type]
+    theta_sft = train_chosen_label_sft(
+        problem,
+        steps=args.sft_steps,
+        batch_size=args.batch_size,
+        learning_rate=args.sft_learning_rate,
+        seed=args.seed + 350,
+    )
+    theta_teacher_imitation_limit = list(problem["theta_c"])  # type: ignore[arg-type]
+    pair_sweep = sample_teacher_pair_sweep(
+        config,
+        num_pairs=args.pair_sweep_size,
+        seed=args.seed + 400,
+    )
 
     artifact = {
         "config": vars(args),
+        "effective_training": {
+            "theorem_ray_horizon": theorem_ray_horizon,
+            "population_horizon_with_sqrt_2pi": horizon,
+            "delta_learning_rate": learning_rate,
+        },
         "condition_c1_kappa": problem["kappa"],
         "teacher_delta_cosine": problem["teacher_delta_cosine"],
+        "pair_sweep": pair_sweep,
         "vectors": {
             "theta_star": theta_star,
             "theta_initial": problem["theta_0"],
@@ -123,6 +256,7 @@ def main() -> None:
             "theta_reverse_delta": theta_reverse,
             "theta_zero_delta": theta_zero,
             "theta_sft": theta_sft,
+            "theta_teacher_imitation_limit": theta_teacher_imitation_limit,
         },
         "population_accuracies": {
             "initial_student": population_accuracy(list(problem["theta_0"]), theta_star),  # type: ignore[arg-type]
@@ -133,6 +267,7 @@ def main() -> None:
             "reverse_delta": population_accuracy(theta_reverse, theta_star),
             "zero_delta": population_accuracy(theta_zero, theta_star),
             "sft_on_chosen": population_accuracy(theta_sft, theta_star),
+            "teacher_imitation_limit": population_accuracy(theta_teacher_imitation_limit, theta_star),
         },
     }
 
@@ -140,7 +275,7 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "artifacts.json").write_text(json.dumps(artifact, indent=2) + "\n")
     (output_dir / "metadata.json").write_text(json.dumps({k: v for k, v in artifact.items() if k != "vectors"}, indent=2) + "\n")
-    print(json.dumps(artifact["population_accuracies"], indent=2))
+    print(json.dumps({"population_accuracies": artifact["population_accuracies"], "pair_sweep": {k: v for k, v in pair_sweep.items() if k != "records"}}, indent=2))
 
 
 if __name__ == "__main__":

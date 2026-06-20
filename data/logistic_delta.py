@@ -47,6 +47,34 @@ def accuracy_to_cosine(accuracy: float) -> float:
     return math.cos(math.pi * (1.0 - accuracy))
 
 
+def vector_for_accuracy(theta_star: Vector, alpha: float, orthogonal_unit: Vector) -> Vector:
+    """Build a unit vector with cosine `alpha` against `theta_star`."""
+
+    return add_scaled([alpha * x for x in theta_star], orthogonal_unit, math.sqrt(1.0 - alpha**2))
+
+
+def sample_orthogonal_unit(rng: random.Random, dimension: int) -> Vector:
+    """Sample a unit vector in the hyperplane orthogonal to theta_star=e_1."""
+
+    return unit([0.0] + [rng.gauss(0.0, 1.0) for _ in range(dimension - 1)])
+
+
+def condition_c1_kappa(theta_0: Vector, theta_c: Vector, theta_r: Vector, theta_star: Vector) -> float:
+    """Compute Condition C1's kappa for unit-norm student and teachers."""
+
+    alpha_0 = dot(theta_0, theta_star) / norm(theta_0)
+    alpha_c = dot(theta_c, theta_star) / norm(theta_c)
+    alpha_r = dot(theta_r, theta_star) / norm(theta_r)
+    theta_0_unit = unit(theta_0)
+    theta_c_unit = unit(theta_c)
+    theta_r_unit = unit(theta_r)
+    v_delta = [c - r for c, r in zip(theta_c_unit, theta_r_unit)]
+    theta0_orth = [a - alpha_0 * b for a, b in zip(theta_0_unit, theta_star)]
+    v_orth = [a - (alpha_c - alpha_r) * b for a, b in zip(v_delta, theta_star)]
+    noise = dot(theta0_orth, v_orth)
+    return (alpha_c - alpha_r) * (1.0 - alpha_0**2) - alpha_0 * noise
+
+
 def population_accuracy(theta: Vector, theta_star: Vector) -> float:
     cosine = dot(theta, theta_star) / (norm(theta) * norm(theta_star))
     cosine = max(-1.0, min(1.0, cosine))
@@ -64,18 +92,10 @@ def make_problem(config: LogisticDeltaConfig) -> dict[str, Vector | float | int]
     alpha_r = accuracy_to_cosine(config.rejected_teacher_accuracy)
 
     for _ in range(10_000):
-        z0 = unit([0.0] + [rng.gauss(0.0, 1.0) for _ in range(d - 1)])
-        zc = unit([0.0] + [rng.gauss(0.0, 1.0) for _ in range(d - 1)])
-        zr = unit([0.0] + [rng.gauss(0.0, 1.0) for _ in range(d - 1)])
-
-        theta_0 = add_scaled([alpha_0 * x for x in theta_star], z0, math.sqrt(1.0 - alpha_0**2))
-        theta_c = add_scaled([alpha_c * x for x in theta_star], zc, math.sqrt(1.0 - alpha_c**2))
-        theta_r = add_scaled([alpha_r * x for x in theta_star], zr, math.sqrt(1.0 - alpha_r**2))
-        v_delta = [c - r for c, r in zip(theta_c, theta_r)]
-        orthogonal_v_delta = v_delta.copy()
-        orthogonal_v_delta[0] = 0.0
-        noise = dot(z0, orthogonal_v_delta)
-        kappa = (alpha_c - alpha_r) * (1.0 - alpha_0**2) - alpha_0 * noise
+        theta_0 = vector_for_accuracy(theta_star, alpha_0, sample_orthogonal_unit(rng, d))
+        theta_c = vector_for_accuracy(theta_star, alpha_c, sample_orthogonal_unit(rng, d))
+        theta_r = vector_for_accuracy(theta_star, alpha_r, sample_orthogonal_unit(rng, d))
+        kappa = condition_c1_kappa(theta_0, theta_c, theta_r, theta_star)
 
         if kappa > 0.0:
             return {

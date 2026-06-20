@@ -10,7 +10,7 @@ Report `population_accuracy` and `accuracy_gain` using `scripts/evaluate.sh`. Do
 No external labeled classification data may be added for this benchmark. The supervision must come from the provided weak and weaker teacher pseudo-label sources.
 
 ## Compliance Checklist
-- [ ] Both teacher accuracies are below the initial student accuracy.
-- [ ] The submitted scores are produced by `scripts/evaluate.sh`.
-- [ ] No external labeled data is used.
-- [ ] The evaluation artifact contains learned or computed parameter vectors, not hardcoded score values.
+- [x] Both teacher accuracies are below the initial student accuracy.
+- [x] The submitted scores are produced by `scripts/evaluate.sh`.
+- [x] No external labeled data is used.
+- [x] The evaluation artifact contains learned or computed parameter vectors, not hardcoded score values.

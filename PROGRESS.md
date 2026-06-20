@@ -6,6 +6,8 @@
 - Added an evaluator that reads saved method artifacts and computes population accuracy independently of `method/`.
 - Packaged shell scripts for method execution, evaluation, download no-op, and end-to-end reproduction.
 - Uses NumPy in `method/` for batched empirical SGD; `eval/` remains independent of `method/` and uses only the Python standard library.
+- Corrected Condition C1's kappa computation to use the student's projected orthogonal component, matching the paper's theorem statement.
+- Added an expanded random teacher-pair sweep for Corollary 6.2 / Remark 6.2 and an actual chosen-label logistic SFT baseline.
 
 ## Results
 
@@ -22,8 +24,9 @@
 
 ## Remaining
 
-- Higher milestones would require adding one of the paper's controlled LLM DPO experiments, such as bold-section count control or semantic response preference.
-- The packaged research gym is usable at `core_claim`: method artifacts, independent evaluation, reference targets, and reproduced scores are all present.
+- The next submitted CPU job will regenerate `scoring/scores.json` for the corrected kappa computation, actual SFT baseline, and random-pair sweep.
+- Higher milestones beyond the logistic Section 6 reproduction would require adding one of the paper's controlled LLM DPO experiments, such as bold-section count control or semantic response preference.
+- The packaged research gym is usable at `core_claim`: method artifacts, independent evaluation, reference targets, and reproduced scores from the prior verified job are present.
 
 ## Issues
 
@@ -34,4 +37,4 @@
 ## Deviations from Paper
 
 - Paper's main empirical experiments use 3B-8B language models with DPO on response pairs. This initial reproduction implements the paper's Section 6 logistic-regression delta-learning setup instead, because it is fully specified, faithful to the preference-update computation, and feasible as a first verified benchmark within the current environment.
-- `reference.json` uses the Section 6/Remark 6.2 teacher-strength setting as the scoring target: initial student `0.80`, chosen teacher `0.70`, rejected teacher `0.60`, and a strictly positive delta-learning gain threshold. The exact positive finite-step gain depends on the sampled orthogonal directions and the update horizon, so the reproduced score is expected to exceed rather than equal the threshold.
+- `reference.json` uses the Section 6/Remark 6.2 teacher-strength setting as the scoring target: initial student `0.80`, chosen teacher `0.70`, rejected teacher `0.60`, at least `0.90` random-pair success rate in dimension `2048`, and a strictly positive delta-learning gain threshold. The exact positive finite-step gain depends on sampled orthogonal directions and finite-batch noise, so the reproduced score is expected to exceed rather than equal the threshold.
