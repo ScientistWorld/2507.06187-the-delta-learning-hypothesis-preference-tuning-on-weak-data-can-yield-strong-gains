@@ -16,4 +16,4 @@
 
 set -e
 
-echo "No Python packages are required for the pure-Python Section 6 reproduction."
+uv pip install --system numpy

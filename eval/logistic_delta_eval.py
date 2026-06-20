@@ -39,6 +39,9 @@ def main() -> None:
     chosen = population_accuracy(vectors["theta_chosen_teacher"], theta_star)
     rejected = population_accuracy(vectors["theta_rejected_teacher"], theta_star)
     delta = population_accuracy(vectors["theta_delta"], theta_star)
+    delta_population = population_accuracy(vectors["theta_delta_population"], theta_star)
+    reverse = population_accuracy(vectors["theta_reverse_delta"], theta_star)
+    zero = population_accuracy(vectors["theta_zero_delta"], theta_star)
     sft = population_accuracy(vectors["theta_sft"], theta_star)
 
     scores = {
@@ -60,6 +63,24 @@ def main() -> None:
                     "delta_learning": {
                         "population_accuracy": delta,
                         "accuracy_gain": delta - initial,
+                        "chosen_teacher_accuracy": chosen,
+                        "rejected_teacher_accuracy": rejected,
+                    },
+                    "delta_learning_population_reference": {
+                        "population_accuracy": delta_population,
+                        "accuracy_gain": delta_population - initial,
+                        "chosen_teacher_accuracy": chosen,
+                        "rejected_teacher_accuracy": rejected,
+                    },
+                    "reverse_delta": {
+                        "population_accuracy": reverse,
+                        "accuracy_gain": reverse - initial,
+                        "chosen_teacher_accuracy": chosen,
+                        "rejected_teacher_accuracy": rejected,
+                    },
+                    "zero_delta": {
+                        "population_accuracy": zero,
+                        "accuracy_gain": zero - initial,
                         "chosen_teacher_accuracy": chosen,
                         "rejected_teacher_accuracy": rejected,
                     },

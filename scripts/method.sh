@@ -11,4 +11,20 @@ set -e
 cd /home/user
 
 python method/logistic_delta_train.py "$@"
-bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json
+OUTPUT_DIR="checkpoints/logistic_delta"
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --output-dir)
+      OUTPUT_DIR="$2"
+      shift 2
+      ;;
+    --output-dir=*)
+      OUTPUT_DIR="${1#*=}"
+      shift
+      ;;
+    *)
+      shift
+      ;;
+  esac
+done
+bash scripts/evaluate.sh "$OUTPUT_DIR/artifacts.json"
