@@ -15,8 +15,26 @@
           "rejected_teacher_accuracy": 0.6000000000000001
         },
         "delta_learning": {
+          "population_accuracy": 0.8019109419872086,
+          "accuracy_gain": 0.0019109419872085365,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6000000000000001
+        },
+        "delta_learning_population_reference": {
           "population_accuracy": 0.8019736386766186,
           "accuracy_gain": 0.0019736386766185943,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6000000000000001
+        },
+        "reverse_delta": {
+          "population_accuracy": 0.7936274875285961,
+          "accuracy_gain": -0.006372512471403913,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6000000000000001
+        },
+        "zero_delta": {
+          "population_accuracy": 0.8,
+          "accuracy_gain": 0.0,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6000000000000001
         }
