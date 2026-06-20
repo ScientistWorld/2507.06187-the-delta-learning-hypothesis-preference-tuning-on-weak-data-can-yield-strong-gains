@@ -1,7 +1,7 @@
 #!/bin/bash
 # Evaluation script — the standard way to evaluate work in this environment.
 #
-# This script must be SELF-CONTAINED using only code in eval/.
+# This script must be SELF-CONTAINED using only code in eval/ and data/.
 # Do NOT import from method/ — evaluate.sh must work even when the
 # paper's method code is hidden from a scientist agent.
 #

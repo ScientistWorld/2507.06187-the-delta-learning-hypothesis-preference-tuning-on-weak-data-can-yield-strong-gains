@@ -3,75 +3,75 @@
     "logistic_delta_learning": {
       "results": {
         "initial_student": {
-          "population_accuracy": 0.8000000000000002,
+          "population_accuracy": 0.8,
           "accuracy_gain": 0.0,
-          "fold_nuisance_energy_ratio": 0.3454915028125259,
+          "fold_nuisance_energy_ratio": 0.3454915028125263,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
-          "chosen_below_student_margin": 0.1000000000000002,
-          "chosen_above_rejected_margin": 0.09999999999999998
-        },
-        "finite_step_sft_on_chosen": {
-          "population_accuracy": 0.8087137422035454,
-          "accuracy_gain": 0.00871374220354526,
-          "fold_nuisance_energy_ratio": 0.3197008257616255,
-          "chosen_teacher_accuracy": 0.7,
-          "rejected_teacher_accuracy": 0.6,
-          "chosen_below_student_margin": 0.1000000000000002,
+          "chosen_below_student_margin": 0.10000000000000009,
           "chosen_above_rejected_margin": 0.09999999999999998
         },
         "sft_converged_on_chosen": {
           "population_accuracy": 0.7,
-          "accuracy_gain": -0.1000000000000002,
-          "fold_nuisance_energy_ratio": 0.6545084971874736,
+          "accuracy_gain": -0.10000000000000009,
+          "fold_nuisance_energy_ratio": 0.6545084971874738,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
-          "chosen_below_student_margin": 0.1000000000000002,
+          "chosen_below_student_margin": 0.10000000000000009,
           "chosen_above_rejected_margin": 0.09999999999999998
         },
         "teacher_imitation_limit": {
           "population_accuracy": 0.7,
-          "accuracy_gain": -0.1000000000000002,
-          "fold_nuisance_energy_ratio": 0.6545084971874736,
+          "accuracy_gain": -0.10000000000000009,
+          "fold_nuisance_energy_ratio": 0.6545084971874738,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
-          "chosen_below_student_margin": 0.1000000000000002,
+          "chosen_below_student_margin": 0.10000000000000009,
+          "chosen_above_rejected_margin": 0.09999999999999998
+        },
+        "finite_step_sft_on_chosen": {
+          "population_accuracy": 0.8087137422035454,
+          "accuracy_gain": 0.008713742203545372,
+          "fold_nuisance_energy_ratio": 0.3197008257616255,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6,
+          "chosen_below_student_margin": 0.10000000000000009,
           "chosen_above_rejected_margin": 0.09999999999999998
         },
         "delta_learning": {
           "population_accuracy": 0.8006877106758032,
-          "accuracy_gain": 0.0006877106758030882,
+          "accuracy_gain": 0.0006877106758031992,
           "fold_nuisance_energy_ratio": 0.34343818755354427,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
-          "chosen_below_student_margin": 0.1000000000000002,
+          "chosen_below_student_margin": 0.10000000000000009,
           "chosen_above_rejected_margin": 0.09999999999999998
         },
         "delta_learning_population_reference": {
           "population_accuracy": 0.800696116735709,
-          "accuracy_gain": 0.0006961167357087961,
+          "accuracy_gain": 0.0006961167357089071,
           "fold_nuisance_energy_ratio": 0.3434131073724033,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
-          "chosen_below_student_margin": 0.1000000000000002,
+          "chosen_below_student_margin": 0.10000000000000009,
           "chosen_above_rejected_margin": 0.09999999999999998
         },
         "reverse_delta": {
           "population_accuracy": 0.7991573877422415,
-          "accuracy_gain": -0.0008426122577586126,
+          "accuracy_gain": -0.0008426122577585016,
           "fold_nuisance_energy_ratio": 0.34801124045013815,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
-          "chosen_below_student_margin": 0.1000000000000002,
+          "chosen_below_student_margin": 0.10000000000000009,
           "chosen_above_rejected_margin": 0.09999999999999998
         },
         "zero_delta": {
           "population_accuracy": 0.8000000000000002,
-          "accuracy_gain": 0.0,
+          "accuracy_gain": 1.1102230246251565e-16,
           "fold_nuisance_energy_ratio": 0.3454915028125259,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
-          "chosen_below_student_margin": 0.1000000000000002,
+          "chosen_below_student_margin": 0.10000000000000009,
           "chosen_above_rejected_margin": 0.09999999999999998
         }
       }

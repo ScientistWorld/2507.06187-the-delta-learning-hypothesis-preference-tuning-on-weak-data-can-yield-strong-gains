@@ -18,4 +18,4 @@ The benchmark includes an initial learner and two weaker supervision sources. A 
 
 ## Evaluation Protocol
 
-Run `scripts/evaluate.sh` on a saved artifact containing the candidate parameter vectors and the ground-truth vector. The evaluator reads only the artifact and writes `scoring/scores.json`. It must not regenerate training data or call code under `method/`.
+Run `scripts/evaluate.sh` on a saved artifact containing the candidate parameter vectors. The evaluator reconstructs the canonical benchmark context from `data/`, reads submitted vectors from the artifact, and writes `scoring/scores.json`. It must not call code under `method/`.

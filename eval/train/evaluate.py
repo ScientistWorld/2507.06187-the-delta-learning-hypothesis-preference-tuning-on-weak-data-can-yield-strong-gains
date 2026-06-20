@@ -16,16 +16,17 @@ import re
 from pathlib import Path
 from typing import Iterable
 
+from data.logistic_delta import LogisticDeltaConfig, make_problem
+
 
 SLICE = "train"
 FOLD_INDEX = 0
 FOLD_SEED = 20260701
+BENCHMARK_DIMENSION = 2048
+BENCHMARK_SEED = 7
 
 KNOWN_METHOD_VECTORS = [
-    ("initial_student", "theta_initial"),
     ("finite_step_sft_on_chosen", "theta_sft"),
-    ("sft_converged_on_chosen", "theta_teacher_imitation_limit"),
-    ("teacher_imitation_limit", "theta_teacher_imitation_limit"),
     ("delta_learning", "theta_delta"),
     ("delta_learning_population_reference", "theta_delta_population"),
     ("reverse_delta", "theta_reverse_delta"),
@@ -118,10 +119,22 @@ def as_vector(value: object, *, name: str) -> list[float]:
     return [float(x) for x in value]
 
 
+def canonical_vectors() -> dict[str, list[float]]:
+    problem = make_problem(LogisticDeltaConfig(dimension=BENCHMARK_DIMENSION, seed=BENCHMARK_SEED))
+    return {
+        "theta_star": as_vector(problem["theta_star"], name="canonical.theta_star"),
+        "theta_initial": as_vector(problem["theta_0"], name="canonical.theta_0"),
+        "theta_chosen_teacher": as_vector(problem["theta_c"], name="canonical.theta_c"),
+        "theta_rejected_teacher": as_vector(problem["theta_r"], name="canonical.theta_r"),
+    }
+
+
 def candidate_vectors(raw: dict) -> list[tuple[str, list[float]]]:
     vectors = raw.get("vectors", {})
+    if vectors is None:
+        vectors = {}
     if not isinstance(vectors, dict):
-        raise TypeError("artifact['vectors'] must be a dict")
+        raise TypeError("artifact['vectors'] must be a dict when present")
 
     candidates: list[tuple[str, list[float]]] = []
     seen: set[str] = set()
@@ -189,13 +202,7 @@ def result_name(method_name: str, artifact: Path, *, multi_artifact: bool) -> st
 
 
 def score_logistic_artifact(raw: dict, artifact: Path, *, multi_artifact: bool) -> tuple[dict, dict]:
-    raw_vectors = raw["vectors"]
-    vectors = {
-        "theta_star": as_vector(raw_vectors["theta_star"], name="theta_star"),
-        "theta_initial": as_vector(raw_vectors["theta_initial"], name="theta_initial"),
-        "theta_chosen_teacher": as_vector(raw_vectors["theta_chosen_teacher"], name="theta_chosen_teacher"),
-        "theta_rejected_teacher": as_vector(raw_vectors["theta_rejected_teacher"], name="theta_rejected_teacher"),
-    }
+    vectors = canonical_vectors()
     theta_star = vectors["theta_star"]
     validate_same_length(vectors)
     signal_indices, nuisance_indices = coordinate_fold_parts(theta_star)
@@ -212,10 +219,26 @@ def score_logistic_artifact(raw: dict, artifact: Path, *, multi_artifact: bool) 
     }
 
     results: dict[str, dict[str, float]] = {}
-    for method_name, vector in candidate_vectors(raw):
-        validate_same_length({"theta_star": theta_star, method_name: vector})
+    for method_name, vector in (
+        ("initial_student", vectors["theta_initial"]),
+        ("sft_converged_on_chosen", vectors["theta_chosen_teacher"]),
+        ("teacher_imitation_limit", vectors["theta_chosen_teacher"]),
+    ):
         value = population_accuracy(vector, theta_star, indices)
         results[result_name(method_name, artifact, multi_artifact=multi_artifact)] = {
+            "population_accuracy": value,
+            "accuracy_gain": value - initial,
+            "fold_nuisance_energy_ratio": nuisance_energy_ratio(vector, nuisance_indices),
+            **margins,
+        }
+
+    for method_name, vector in candidate_vectors(raw):
+        validate_same_length({"theta_star": theta_star, method_name: vector})
+        key = result_name(method_name, artifact, multi_artifact=multi_artifact)
+        if key in results:
+            continue
+        value = population_accuracy(vector, theta_star, indices)
+        results[key] = {
             "population_accuracy": value,
             "accuracy_gain": value - initial,
             "fold_nuisance_energy_ratio": nuisance_energy_ratio(vector, nuisance_indices),

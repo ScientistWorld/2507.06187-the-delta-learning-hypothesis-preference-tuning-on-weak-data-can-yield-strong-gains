@@ -1,25 +1,26 @@
 # Verification Report
 
 ## Initial Assessment
-The workspace started at `core_claim_plus` with a working Section 6 logistic-regression reproduction. The claimed milestone is justified: the method implements the paper's weak-source preference update, prior compute jobs produced artifacts, and `python validate.py --compare` passes.
+The workspace started at `core_claim_plus` with a working compact reproduction of the paper's Section 6 logistic-regression weak-supervision claim. The claimed milestone was broadly justified: the method code implements the paper's preference-delta computation, prior jobs produced artifacts, the score files were present, and `python validate.py --compare` passed.
 
 ## Issues Found
-- Minor: `scoring/reference.json` included nonzero scored metrics that were present in the train/test score files but missing from standalone `scoring/scores.json`.
-- Minor: `briefing/evaluation.md` and `scoring/EXPERIMENTS.md` used paper-section wording where method-agnostic benchmark wording was clearer.
-- Minor: `reference.json` used instantiated theoretical targets from the paper's Remark 6.2 without an explicit notes field explaining that these are theorem-derived benchmark targets rather than table values.
-- Limitation: the compact theoretical benchmark exposes the ground-truth separator as an evaluation reference, so future scientist agents must follow the documented constraint not to use it as a training signal.
+- Critical: the standalone and train/test evaluators trusted method-submitted `theta_star`, initial-student, and teacher vectors from the artifact. A future method could have changed the benchmark context instead of only submitting candidate vectors, which would compromise gym scoring.
+- Minor: `briefing/evaluation.md` still described the old artifact contract as containing the ground-truth vector.
+- Minor: a generated root `__pycache__/` directory was present.
+- Minor: raw root artifacts under `examples/`, `jobs/`, and `trajectory/` were tracked even though they are not part of the reusable gym interface.
 
 ## Fixes Applied
-- Updated `eval/logistic_delta_eval.py` so `scripts/evaluate.sh` emits every nonzero scored metric, including nuisance energy and mean condition margin.
-- Regenerated `scoring/scores.json` with `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`.
-- Reworded method-agnostic evaluation and experiment documentation to describe the benchmark task without unnecessary method leakage.
-- Added notes to `scoring/reference.json` explaining the Section 6 / Remark 6.2 target instantiation.
-- Tightened `scoring/CONSTRAINTS.md` to explicitly forbid copying `theta_star`, training on clean labels, or querying the ground-truth separator as supervision.
+- Updated `eval/logistic_delta_eval.py`, `eval/train/evaluate.py`, and `eval/test/evaluate.py` so evaluation reconstructs the canonical benchmark instance from `data/logistic_delta.py` and treats artifact vectors only as submitted methods to score.
+- Preserved the reusable method interface: future methods may submit known vector keys, `candidate_vectors`, or `method_vectors`; evaluation still imports nothing from `method/`.
+- Reworded `briefing/evaluation.md` and the `scripts/evaluate.sh` header to match the corrected evaluation contract.
+- Removed the generated root `__pycache__/`, untracked raw root artifacts under `examples/`, `jobs/`, and `trajectory/`, and added `jobs/` to `.gitignore`.
+- Regenerated `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` with the patched evaluators.
+- Re-ran `python validate.py --compare`; all scoring and structure checks passed.
 
 ## Final Judgment
-The workspace is ready to serve as a compact research gym for the paper's theoretical weak-supervision claim. Improve-mode and from-scratch agents can use the shared artifact format and independent evaluators, including train/test split evaluators, without importing from `method/`. The main caveat is that this gym covers the paper's logistic-regression theorem rather than the larger LLM experiments, and compliance relies on the documented prohibition against using the visible ground-truth reference as supervision.
+The workspace is ready to serve as a research gym for the paper's compact theoretical weak-supervision claim. Improve-mode agents can alter `method/` and submit vectors through the documented artifact format, while from-scratch agents can use the method-agnostic problem, data, and evaluation files without seeing the paper implementation. The scoring includes benefit and constraint metrics, train/test slices are wired independently, and no committed code depends on `shared/`.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
 - Confidence: medium
-- Key limitation: theoretical synthetic benchmark only; full LLM DPO experiments are not reproduced.
+- Key limitation: synthetic theoretical benchmark only; the larger LLM experiments from the paper are not reproduced.
