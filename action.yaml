@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU smoke job for empirical Section 6 logistic delta-learning SGD with independent evaluation and validate.py comparison."
+milestone: core_claim
+notes: "Verified Section 6 logistic-regression delta learning in job 011362dc-e94: empirical SGD improves the stronger student from 0.800000 to 0.801911 while weak-teacher SFT and reversed/zero-delta controls do not."
