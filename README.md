@@ -1,26 +1,137 @@
+# Overview
+
+- **Paper ID:** 2507.06187
+- **Title:** The Delta Learning Hypothesis: Preference Tuning on Weak Data can Yield Strong Gains
+- **Domain:** Language-model post-training / weak supervision
+- **TL;DR:** The paper argues that preference tuning can learn from the relative quality gap between weak and weaker data, even when direct imitation of the weak data hurts.
+
+## Short Summary
+
+The paper studies how to improve models when strong supervision is scarce. Its central hypothesis is that the delta between paired weak examples can provide useful training signal despite low absolute example quality. Empirically, it tests this with DPO on weak-vs-weaker language-model responses and controlled settings; theoretically, it analyzes a logistic-regression setup where the teacher gap improves a stronger student. This workspace packages the Section 6 logistic-regression reproduction first, with scripts organized so richer LLM experiments can be added later.
+
+## Key Results
+
+- In the paper's UltraFeedback-Weak pilot, DPO improves average benchmark performance while SFT on the same weak chosen responses hurts.
+- In the bold-section control, DPO on 3-section-over-2-section pairs increases generated sections far beyond either training response, while reversed or zero-delta controls do not.
+- In the paper's main Tulu experiment, weak preference data from Qwen 2.5 3B over 1.5B matches the strongly supervised Tulu 3 preference recipe on average.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a learner improve when the available supervision examples are individually weaker than the learner's current capability? The benchmark asks whether training signals can be extracted from weak data without requiring a teacher or dataset whose absolute quality exceeds the learner.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Strong supervision is often expensive, gated, or unavailable. A successful solution would make post-training useful in settings where only weak or noisy supervisors exist.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should improve the learner on the target task while using only supervision sources that are weaker than the initial learner. The evaluation must also verify the constraint that those supervision sources are indeed weaker, so improvements cannot be explained by simply imitating a stronger teacher.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+The paper formulates the delta learning hypothesis: paired weak examples can provide an improvement direction through their relative quality gap, even when neither example is strong enough to improve a learner by direct imitation.
+
+## Approach
+
+In the language-model experiments, the paper constructs preference pairs where the chosen response comes from a weak model and the rejected response comes from an even weaker model. It then preference-tunes the learner with DPO, comparing against supervised finetuning on the chosen weak responses and against reversed or zero-delta controls.
+
+This reproduction first implements the paper's Section 6 logistic-regression version of the same computation. A stronger initial student, a weak chosen teacher, and a weaker rejected teacher are represented by high-dimensional linear separators. For each Gaussian input, the teachers produce pseudo-labels. The learner is updated with the paper's preference loss, whose stochastic gradient is proportional to `(chosen_label - rejected_label) * x`, pushing toward the stronger weak teacher and away from the weaker one.
+
+## Main Claims
+
+Primary claim: a learner can improve from a quality delta between weak and weaker supervision sources, without observing individually stronger examples.
+
+Constraint claim: direct supervised training on the weak chosen examples is not sufficient and can hurt when the chosen teacher is weaker than the learner.
+
+Secondary claims in the full paper include the phenomenon on controlled bold-section generation, semantic weak-vs-weaker LLM outputs, and large-scale Tulu-style post-training.
+
+---
+
+# Evaluation
+
+## Metrics
+
+For the packaged Section 6 benchmark, evaluation uses population 0-1 accuracy for a linear classifier under isotropic Gaussian inputs. This is computed analytically from the angle between a submitted parameter vector and the hidden ground-truth separator:
+
+`accuracy = 1 - arccos(cos(theta, theta_star)) / pi`.
+
+The primary metric is `accuracy_gain`, the change in population accuracy from the initial student. Higher is better.
+
+Constraint metrics are `chosen_teacher_accuracy` and `rejected_teacher_accuracy`. They must remain below the initial student's accuracy; otherwise the setting no longer tests learning from weak supervision.
+
+## Baselines and Targets
+
+The benchmark includes an initial stronger student and two weaker teachers. A supervised weak-teacher baseline is included to test whether directly imitating the better weak teacher fails to improve the initial student. Good results show positive `accuracy_gain` while keeping both teacher accuracies below the initial student.
+
+## Evaluation Protocol
+
+Run `scripts/evaluate.sh` on a saved artifact containing the candidate parameter vectors and the ground-truth vector. The evaluator reads only the artifact and writes `scoring/scores.json`. It must not regenerate training data or call code under `method/`.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+<details>
+<summary>Progress Log</summary>
+
+<!-- Write your progress here -->
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 0m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.0h
+- **Jobs**: 1 total (1 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-20 03:10] - none
+- Read the paper markdown and extracted the central delta-learning hypothesis, DPO/SFT comparisons, and Section 6 logistic-regression formulation.
+- Implemented a CPU-feasible Section 6 reproduction and prepared a compute-node smoke test.
+
+### [2026-06-20 03:35] - core_claim
+- Replaced the NumPy implementation with a standard-library implementation of the Section 6 population update.
+- Ran the method end-to-end and wrote `scoring/scores.json`.
+- Verified the core claim on the logistic setting: the initial student scores `0.800000`, weak-teacher SFT scores `0.700000`, and delta learning improves to `0.801974` while both teachers remain weaker than the initial student.
+- `python validate.py --compare` passes.
+
+### [2026-06-20 03:58] - core_claim
+- Compute-container job `7a53ee4c-8f8` completed with exit code `0`.
+- The Apptainer run reproduced the local scores and passed `python validate.py --compare`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

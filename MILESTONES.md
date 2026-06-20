@@ -19,5 +19,4 @@
 - The Apptainer run reproduced the local scores and passed `python validate.py --compare`.
 
 ## Stop Justification
-- Stopped at `core_claim` after a successful container-verified reproduction of the paper's tractable Section 6 theorem setting.
-- Moving to higher milestones would require implementing and running LLM DPO experiments from the paper's empirical sections, which is a substantially larger extension beyond the verified reusable gym now packaged here.
+- Completed at milestone `core_claim`.
