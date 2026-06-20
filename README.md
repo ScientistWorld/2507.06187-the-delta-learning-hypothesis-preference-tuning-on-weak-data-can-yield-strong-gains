@@ -147,7 +147,7 @@ Run `scripts/evaluate.sh` on a saved artifact containing the candidate parameter
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.
