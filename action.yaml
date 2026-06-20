@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
-milestone: method_runs
-notes: "CPU job to regenerate scores after correcting C1 kappa, adding actual weak-label SFT, and adding a 512-pair Corollary 6.2 random teacher-pair success sweep."
+milestone: core_claim_plus
+notes: "Reproduced Section 6 delta learning and the Corollary 6.2 random teacher-pair high-probability setting. Environment, scoring, constraints, and scripts are packaged."
