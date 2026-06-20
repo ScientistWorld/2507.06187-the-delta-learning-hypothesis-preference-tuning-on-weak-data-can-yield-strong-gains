@@ -1,0 +1,38 @@
+{
+  "experiments": {
+    "logistic_delta_learning": {
+      "description": "Section 6 logistic-regression delta-learning setting: an initially stronger student learns from a weaker chosen teacher paired with an even weaker rejected teacher.",
+      "weight": 1.0,
+      "primary_metric": "accuracy_gain",
+      "metrics": {
+        "population_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "accuracy_gain": {"higher_is_better": true, "coefficient": 1.0},
+        "chosen_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.2},
+        "rejected_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "initial_student": {
+          "type": "baseline",
+          "population_accuracy": 0.795167,
+          "accuracy_gain": 0.0,
+          "chosen_teacher_accuracy": 0.746817,
+          "rejected_teacher_accuracy": 0.704833
+        },
+        "sft_on_chosen": {
+          "type": "baseline",
+          "population_accuracy": 0.746817,
+          "accuracy_gain": -0.048350,
+          "chosen_teacher_accuracy": 0.746817,
+          "rejected_teacher_accuracy": 0.704833
+        },
+        "delta_learning": {
+          "type": "proposed",
+          "population_accuracy": 0.795167,
+          "accuracy_gain": 0.000001,
+          "chosen_teacher_accuracy": 0.746817,
+          "rejected_teacher_accuracy": 0.704833
+        }
+      }
+    }
+  }
+}

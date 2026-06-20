@@ -2,36 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Implemented the paper's Section 6 logistic-regression delta-learning procedure.
+- Added an evaluator that reads saved method artifacts and computes population accuracy independently of `method/`.
+- Packaged shell scripts for method execution, evaluation, download no-op, and end-to-end reproduction.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- Pending compute-node run. The local environment is missing NumPy, so the full method will be run through the container setup path.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Submit a CPU test job to verify the method runs end-to-end and writes `scoring/scores.json`.
+- If the CPU reproduction supports the core claim, add a richer controlled LLM-style bold-section DPO experiment if budget remains.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper markdown says "GitHub Repo" but does not expose a repository URL.
+- The exact 8B LLM experiments require substantial model downloads and GPU time; this first package targets the paper's tractable theoretical experiment.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper's main empirical experiments use 3B-8B language models with DPO on response pairs. This initial reproduction implements the paper's Section 6 logistic-regression delta-learning setup instead, because it is fully specified, faithful to the preference-update computation, and feasible as a first verified benchmark within the current environment.

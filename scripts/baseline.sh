@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python method/logistic_delta_train.py "$@"
+bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.npz

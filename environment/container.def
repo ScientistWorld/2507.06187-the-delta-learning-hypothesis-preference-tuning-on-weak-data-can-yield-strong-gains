@@ -18,7 +18,7 @@
 
 # --- CPU-only base (default) ---
 Bootstrap: docker
-From: python:3.11-slim
+From: ghcr.io/astral-sh/uv:python3.11-bookworm-slim
 
 # --- GPU / CUDA base (uncomment if your paper needs GPU) ---
 # Bootstrap: docker
@@ -62,3 +62,4 @@ From: python:3.11-slim
 %environment
     export HOME=/home/user
     export PYTHONUNBUFFERED=1
+    export PYTHONPATH=/home/user

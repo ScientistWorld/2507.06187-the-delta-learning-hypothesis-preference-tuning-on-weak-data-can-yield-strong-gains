@@ -1,17 +1,13 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a learner improve when the available supervision examples are individually weaker than the learner's current capability? The benchmark asks whether training signals can be extracted from weak data without requiring a teacher or dataset whose absolute quality exceeds the learner.
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Strong supervision is often expensive, gated, or unavailable. A successful solution would make post-training useful in settings where only weak or noisy supervisors exist.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful system should improve the learner on the target task while using only supervision sources that are weaker than the initial learner. The evaluation must also verify the constraint that those supervision sources are indeed weaker, so improvements cannot be explained by simply imitating a stronger teacher.

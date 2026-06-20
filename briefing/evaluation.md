@@ -1,15 +1,19 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+For the packaged Section 6 benchmark, evaluation uses population 0-1 accuracy for a linear classifier under isotropic Gaussian inputs. This is computed analytically from the angle between a submitted parameter vector and the hidden ground-truth separator:
+
+`accuracy = 1 - arccos(cos(theta, theta_star)) / pi`.
+
+The primary metric is `accuracy_gain`, the change in population accuracy from the initial student. Higher is better.
+
+Constraint metrics are `chosen_teacher_accuracy` and `rejected_teacher_accuracy`. They must remain below the initial student's accuracy; otherwise the setting no longer tests learning from weak supervision.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+The benchmark includes an initial stronger student and two weaker teachers. A supervised weak-teacher baseline is included to test whether directly imitating the better weak teacher fails to improve the initial student. Good results show positive `accuracy_gain` while keeping both teacher accuracies below the initial student.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run `scripts/evaluate.sh` on a saved artifact containing the candidate parameter vectors and the ground-truth vector. The evaluator reads only the artifact and writes `scoring/scores.json`. It must not regenerate training data or call code under `method/`.

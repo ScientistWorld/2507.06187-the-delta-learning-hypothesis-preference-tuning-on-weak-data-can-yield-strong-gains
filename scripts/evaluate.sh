@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+ARTIFACT="${1:-checkpoints/logistic_delta/artifacts.npz}"
+python eval/logistic_delta_eval.py --artifact "$ARTIFACT" --output scoring/scores.json

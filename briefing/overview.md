@@ -1,14 +1,16 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+- **Paper ID:** 2507.06187
+- **Title:** The Delta Learning Hypothesis: Preference Tuning on Weak Data can Yield Strong Gains
+- **Domain:** Language-model post-training / weak supervision
+- **TL;DR:** The paper argues that preference tuning can learn from the relative quality gap between weak and weaker data, even when direct imitation of the weak data hurts.
 
 ## Short Summary
 
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
+The paper studies how to improve models when strong supervision is scarce. Its central hypothesis is that the delta between paired weak examples can provide useful training signal despite low absolute example quality. Empirically, it tests this with DPO on weak-vs-weaker language-model responses and controlled settings; theoretically, it analyzes a logistic-regression setup where the teacher gap improves a stronger student. This workspace packages the Section 6 logistic-regression reproduction first, with scripts organized so richer LLM experiments can be added later.
 
 ## Key Results
 
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+- In the paper's UltraFeedback-Weak pilot, DPO improves average benchmark performance while SFT on the same weak chosen responses hurts.
+- In the bold-section control, DPO on 3-section-over-2-section pairs increases generated sections far beyond either training response, while reversed or zero-delta controls do not.
+- In the paper's main Tulu experiment, weak preference data from Qwen 2.5 3B over 1.5B matches the strongly supervised Tulu 3 preference recipe on average.

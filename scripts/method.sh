@@ -10,5 +10,5 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+python method/logistic_delta_train.py "$@"
+bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.npz
