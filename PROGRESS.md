@@ -15,16 +15,18 @@
 - Direct SFT/imitation of the chosen weak teacher scores `0.700000`, an accuracy gain of `-0.100000`.
 - Delta learning scores `0.801974`, an accuracy gain of `+0.001974`.
 - `python validate.py --compare` passes.
+- Compute-container verification job `7a53ee4c-8f8` completed with exit code `0` and reproduced the same scores inside Apptainer.
 
 ## Remaining
 
-- Submit a CPU test job to verify the same pure-Python path inside the compute container.
 - Higher milestones would require adding one of the paper's controlled LLM DPO experiments, such as bold-section count control or semantic response preference.
+- The packaged research gym is usable at `core_claim`: method artifacts, independent evaluation, reference targets, and reproduced scores are all present.
 
 ## Issues
 
 - The paper markdown says "GitHub Repo" but does not expose a repository URL.
 - The exact 8B LLM experiments require substantial model downloads and GPU time; this first package targets the paper's tractable theoretical experiment.
+- `trajectory/session.json` was removed by the system/job state and is on a read-only mount, so it could not be restored from this agent turn. It is not used by the reproduction code, scripts, scoring, or environment.
 
 ## Deviations from Paper
 

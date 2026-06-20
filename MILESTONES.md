@@ -14,4 +14,10 @@
 - Verified the core claim on the logistic setting: the initial student scores `0.800000`, weak-teacher SFT scores `0.700000`, and delta learning improves to `0.801974` while both teachers remain weaker than the initial student.
 - `python validate.py --compare` passes.
 
+### [2026-06-20 03:58] - core_claim
+- Compute-container job `7a53ee4c-8f8` completed with exit code `0`.
+- The Apptainer run reproduced the local scores and passed `python validate.py --compare`.
+
 ## Stop Justification
+- Stopped at `core_claim` after a successful container-verified reproduction of the paper's tractable Section 6 theorem setting.
+- Moving to higher milestones would require implementing and running LLM DPO experiments from the paper's empirical sections, which is a substantially larger extension beyond the verified reusable gym now packaged here.
