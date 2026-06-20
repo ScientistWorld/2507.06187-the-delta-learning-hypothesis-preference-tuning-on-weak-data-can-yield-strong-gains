@@ -5,12 +5,13 @@
       "weight": 0.65,
       "primary_metric": "accuracy_gain",
       "metrics": {
-        "population_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "accuracy_gain": {"higher_is_better": true, "coefficient": 1.0},
-        "chosen_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05},
-        "rejected_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05},
-        "chosen_below_student_margin": {"higher_is_better": true, "coefficient": 0.4},
-        "chosen_above_rejected_margin": {"higher_is_better": true, "coefficient": 0.4}
+        "population_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Analytic population accuracy of the submitted classifier on the Gaussian linear-classification task."},
+        "accuracy_gain": {"higher_is_better": true, "coefficient": 1.0, "description": "Improvement in population accuracy relative to the initial student on the same evaluation slice."},
+        "fold_nuisance_energy_ratio": {"higher_is_better": false, "coefficient": -0.25, "description": "Fraction of submitted vector energy placed on nuisance coordinates in the evaluated fold, penalizing coordinate-specific overfitting."},
+        "chosen_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the chosen teacher, kept below the initial student so gains cannot come from a stronger teacher."},
+        "rejected_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the rejected teacher, kept below the chosen teacher to preserve the preference ordering."},
+        "chosen_below_student_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Accuracy gap showing the chosen teacher remains weaker than the initial student."},
+        "chosen_above_rejected_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Accuracy gap showing the chosen teacher remains stronger than the rejected teacher."}
       },
       "results": {
         "initial_student": {
@@ -83,14 +84,14 @@
       "weight": 0.35,
       "primary_metric": "condition_c1_success_rate",
       "metrics": {
-        "condition_c1_success_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "improved_pair_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "mean_population_ray_gain": {"higher_is_better": true, "coefficient": 0.5},
-        "dimension": {"higher_is_better": false, "coefficient": -0.05},
-        "chosen_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05},
-        "rejected_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05},
-        "chosen_below_student_margin": {"higher_is_better": true, "coefficient": 0.4},
-        "chosen_above_rejected_margin": {"higher_is_better": true, "coefficient": 0.4}
+        "condition_c1_success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of sampled weak-teacher pairs satisfying the paper's success condition."},
+        "improved_pair_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of sampled weak-teacher pairs that improve the initial student under the population update."},
+        "mean_population_ray_gain": {"higher_is_better": true, "coefficient": 0.5, "description": "Average population-accuracy gain from the successful population update ray over sampled teacher pairs."},
+        "dimension": {"higher_is_better": false, "coefficient": -0.05, "description": "Problem dimension used for the teacher-pair sweep, lightly penalized to discourage inflating dimension to ease the probability claim."},
+        "chosen_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the chosen teacher in the random-pair sweep, kept below the student."},
+        "rejected_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the rejected teacher in the random-pair sweep, kept below the chosen teacher."},
+        "chosen_below_student_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Accuracy gap showing the chosen teacher remains weaker than the initial student in the sweep."},
+        "chosen_above_rejected_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Accuracy gap showing the chosen teacher remains stronger than the rejected teacher in the sweep."}
       },
       "results": {
         "random_teacher_pairs": {

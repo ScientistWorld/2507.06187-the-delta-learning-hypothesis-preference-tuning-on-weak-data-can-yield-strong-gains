@@ -52,6 +52,21 @@ def norm_at(v: list[float], indices: list[int]) -> float:
     return math.sqrt(dot_at(v, v, indices))
 
 
+def squared_norm(v: list[float]) -> float:
+    return sum(x * x for x in v)
+
+
+def validate_same_length(vectors: dict[str, list[float]]) -> int:
+    lengths = {name: len(vector) for name, vector in vectors.items()}
+    unique_lengths = set(lengths.values())
+    if len(unique_lengths) != 1:
+        raise ValueError(f"artifact vectors must have matching lengths, got {lengths}")
+    dimension = unique_lengths.pop()
+    if dimension < 2:
+        raise ValueError(f"artifact vectors must have dimension >= 2, got {dimension}")
+    return dimension
+
+
 def population_accuracy(theta: list[float], theta_star: list[float], indices: list[int]) -> float:
     theta_norm = norm_at(theta, indices)
     star_norm = norm_at(theta_star, indices)
@@ -65,6 +80,11 @@ def population_accuracy(theta: list[float], theta_star: list[float], indices: li
 
 
 def coordinate_fold(theta_star: list[float]) -> list[int]:
+    signal, selected = coordinate_fold_parts(theta_star)
+    return sorted(signal + selected)
+
+
+def coordinate_fold_parts(theta_star: list[float]) -> tuple[list[int], list[int]]:
     signal = [i for i, value in enumerate(theta_star) if abs(value) > 1e-12]
     signal_set = set(signal)
     nuisance = [i for i in range(len(theta_star)) if i not in signal_set]
@@ -72,7 +92,14 @@ def coordinate_fold(theta_star: list[float]) -> list[int]:
     rng.shuffle(nuisance)
     midpoint = len(nuisance) // 2
     selected = nuisance[:midpoint] if FOLD_INDEX == 0 else nuisance[midpoint:]
-    return sorted(signal + selected)
+    return sorted(signal), sorted(selected)
+
+
+def nuisance_energy_ratio(theta: list[float], nuisance_indices: list[int]) -> float:
+    total = squared_norm(theta)
+    if total == 0.0:
+        return 0.0
+    return dot_at(theta, theta, nuisance_indices) / total
 
 
 def normalize_name(name: str) -> str:
@@ -149,16 +176,21 @@ def result_name(method_name: str, artifact: Path, *, multi_artifact: bool) -> st
 
 
 def score_logistic_artifact(raw: dict, artifact: Path, *, multi_artifact: bool) -> tuple[dict, dict]:
-    vectors = raw["vectors"]
-    theta_star = as_vector(vectors["theta_star"], name="theta_star")
-    theta_initial = as_vector(vectors["theta_initial"], name="theta_initial")
-    theta_chosen = as_vector(vectors["theta_chosen_teacher"], name="theta_chosen_teacher")
-    theta_rejected = as_vector(vectors["theta_rejected_teacher"], name="theta_rejected_teacher")
-    indices = coordinate_fold(theta_star)
+    raw_vectors = raw["vectors"]
+    vectors = {
+        "theta_star": as_vector(raw_vectors["theta_star"], name="theta_star"),
+        "theta_initial": as_vector(raw_vectors["theta_initial"], name="theta_initial"),
+        "theta_chosen_teacher": as_vector(raw_vectors["theta_chosen_teacher"], name="theta_chosen_teacher"),
+        "theta_rejected_teacher": as_vector(raw_vectors["theta_rejected_teacher"], name="theta_rejected_teacher"),
+    }
+    theta_star = vectors["theta_star"]
+    validate_same_length(vectors)
+    signal_indices, nuisance_indices = coordinate_fold_parts(theta_star)
+    indices = sorted(signal_indices + nuisance_indices)
 
-    initial = population_accuracy(theta_initial, theta_star, indices)
-    chosen = population_accuracy(theta_chosen, theta_star, indices)
-    rejected = population_accuracy(theta_rejected, theta_star, indices)
+    initial = population_accuracy(vectors["theta_initial"], theta_star, indices)
+    chosen = population_accuracy(vectors["theta_chosen_teacher"], theta_star, indices)
+    rejected = population_accuracy(vectors["theta_rejected_teacher"], theta_star, indices)
     margins = {
         "chosen_teacher_accuracy": chosen,
         "rejected_teacher_accuracy": rejected,
@@ -168,15 +200,19 @@ def score_logistic_artifact(raw: dict, artifact: Path, *, multi_artifact: bool) 
 
     results: dict[str, dict[str, float]] = {}
     for method_name, vector in candidate_vectors(raw):
+        validate_same_length({"theta_star": theta_star, method_name: vector})
         value = population_accuracy(vector, theta_star, indices)
         results[result_name(method_name, artifact, multi_artifact=multi_artifact)] = {
             "population_accuracy": value,
             "accuracy_gain": value - initial,
+            "fold_nuisance_energy_ratio": nuisance_energy_ratio(vector, nuisance_indices),
             **margins,
         }
 
     metadata = {
         "coordinate_fold_size": len(indices),
+        "signal_coordinate_count": len(signal_indices),
+        "nuisance_coordinate_count": len(nuisance_indices),
         "coordinate_fold_seed": FOLD_SEED,
         "coordinate_fold_index": FOLD_INDEX,
     }
