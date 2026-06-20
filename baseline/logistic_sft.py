@@ -74,7 +74,7 @@ def main() -> None:
             "chosen_teacher": population_accuracy(list(problem["theta_c"]), theta_star),  # type: ignore[arg-type]
             "rejected_teacher": population_accuracy(list(problem["theta_r"]), theta_star),  # type: ignore[arg-type]
             "finite_step_sft_on_chosen": population_accuracy(theta_sft, theta_star),
-            "sft_on_chosen": population_accuracy(theta_teacher, theta_star),
+            "sft_converged_on_chosen": population_accuracy(theta_teacher, theta_star),
             "teacher_imitation_limit": population_accuracy(theta_teacher, theta_star),
         },
     }

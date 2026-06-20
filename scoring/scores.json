@@ -11,7 +11,16 @@
           "chosen_below_student_margin": 0.1000000000000002,
           "chosen_above_rejected_margin": 0.09999999999999998
         },
-        "sft_on_chosen": {
+        "finite_step_sft_on_chosen": {
+          "population_accuracy": 0.8087137422035454,
+          "accuracy_gain": 0.00871374220354526,
+          "fold_nuisance_energy_ratio": 0.3197008257616255,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6,
+          "chosen_below_student_margin": 0.1000000000000002,
+          "chosen_above_rejected_margin": 0.09999999999999998
+        },
+        "sft_converged_on_chosen": {
           "population_accuracy": 0.7,
           "accuracy_gain": -0.1000000000000002,
           "fold_nuisance_energy_ratio": 0.6545084971874736,

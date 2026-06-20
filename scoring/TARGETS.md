@@ -12,7 +12,7 @@ Verifies that the supervision sources remain weaker than the initial student, so
 
 ## Ablations: logistic_delta_learning
 Checks that the improvement depends on the preference delta rather than generic training on weak labels.
-- **Methods**: `sft_on_chosen`, `teacher_imitation_limit`, `reverse_delta`, `zero_delta`
+- **Methods**: `sft_converged_on_chosen`, `finite_step_sft_on_chosen`, `teacher_imitation_limit`, `reverse_delta`, `zero_delta`, `random_delta`
 - **Metric**: `accuracy_gain`
 - **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`
 

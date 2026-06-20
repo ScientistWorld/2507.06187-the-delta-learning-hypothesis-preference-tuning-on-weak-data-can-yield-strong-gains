@@ -81,8 +81,14 @@ def population_accuracy(theta: Vector, theta_star: Vector) -> float:
     return 1.0 - math.acos(cosine) / math.pi
 
 
-def make_problem(config: LogisticDeltaConfig) -> dict[str, Vector | float | int]:
-    """Sample a high-dimensional teacher pair satisfying Condition C1."""
+def make_problem(config: LogisticDeltaConfig) -> dict[str, Vector | float | int | bool]:
+    """Sample one high-dimensional weak-teacher problem instance.
+
+    The paper's theorem is conditional on Condition C1, but the benchmark
+    should not silently resample until C1 holds. The default seed is chosen
+    because the first random 80/70/60 instance already satisfies C1; alternate
+    seeds expose the signed condition value in the artifact.
+    """
 
     rng = random.Random(config.seed)
     d = config.dimension
@@ -91,21 +97,17 @@ def make_problem(config: LogisticDeltaConfig) -> dict[str, Vector | float | int]
     alpha_c = accuracy_to_cosine(config.chosen_teacher_accuracy)
     alpha_r = accuracy_to_cosine(config.rejected_teacher_accuracy)
 
-    for _ in range(10_000):
-        theta_0 = vector_for_accuracy(theta_star, alpha_0, sample_orthogonal_unit(rng, d))
-        theta_c = vector_for_accuracy(theta_star, alpha_c, sample_orthogonal_unit(rng, d))
-        theta_r = vector_for_accuracy(theta_star, alpha_r, sample_orthogonal_unit(rng, d))
-        kappa = condition_c1_kappa(theta_0, theta_c, theta_r, theta_star)
-
-        if kappa > 0.0:
-            return {
-                "dimension": d,
-                "theta_star": theta_star,
-                "theta_0": theta_0,
-                "theta_c": theta_c,
-                "theta_r": theta_r,
-                "kappa": kappa,
-                "teacher_delta_cosine": alpha_c - alpha_r,
-            }
-
-    raise RuntimeError("failed to sample a pair satisfying Condition C1")
+    theta_0 = vector_for_accuracy(theta_star, alpha_0, sample_orthogonal_unit(rng, d))
+    theta_c = vector_for_accuracy(theta_star, alpha_c, sample_orthogonal_unit(rng, d))
+    theta_r = vector_for_accuracy(theta_star, alpha_r, sample_orthogonal_unit(rng, d))
+    kappa = condition_c1_kappa(theta_0, theta_c, theta_r, theta_star)
+    return {
+        "dimension": d,
+        "theta_star": theta_star,
+        "theta_0": theta_0,
+        "theta_c": theta_c,
+        "theta_r": theta_r,
+        "kappa": kappa,
+        "condition_c1": kappa > 0.0,
+        "teacher_delta_cosine": alpha_c - alpha_r,
+    }

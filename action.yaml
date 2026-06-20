@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim_plus
-notes: "Final verification passed; standalone scores now include all nonzero metrics and documentation constraints are tightened."
+notes: "CPU test job regenerates the Section 6 logistic-delta artifact after fidelity fixes, then runs standalone/train/test evaluation and validate.py --compare."

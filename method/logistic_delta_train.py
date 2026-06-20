@@ -128,6 +128,7 @@ def train_delta_sgd(
     seed: int,
     reverse: bool = False,
     zero_delta: bool = False,
+    random_delta: bool = False,
 ) -> list[float]:
     """Empirical mini-batch SGD for Eq. 6-7 using fresh Gaussian covariates."""
 
@@ -144,6 +145,8 @@ def train_delta_sgd(
         yc = (x @ theta_c >= 0.0).astype(np.float64)
         yr = (x @ theta_r >= 0.0).astype(np.float64)
         label_delta = yc - yr
+        if random_delta:
+            label_delta = rng.choice(np.asarray([-1.0, 1.0]), size=batch_size)
         if reverse:
             label_delta = -label_delta
         theta += learning_rate * (label_delta @ x) / batch_size
@@ -222,6 +225,14 @@ def main() -> None:
         seed=args.seed + 300,
         zero_delta=True,
     )
+    theta_random = train_delta_sgd(
+        problem,
+        steps=args.sgd_steps,
+        batch_size=args.batch_size,
+        learning_rate=learning_rate,
+        seed=args.seed + 325,
+        random_delta=True,
+    )
     theta_sft = train_chosen_label_sft(
         problem,
         steps=args.sft_steps,
@@ -244,6 +255,7 @@ def main() -> None:
             "delta_learning_rate": learning_rate,
         },
         "condition_c1_kappa": problem["kappa"],
+        "condition_c1": problem["condition_c1"],
         "teacher_delta_cosine": problem["teacher_delta_cosine"],
         "pair_sweep": pair_sweep,
         "vectors": {
@@ -255,6 +267,7 @@ def main() -> None:
             "theta_delta_population": theta_delta_population,
             "theta_reverse_delta": theta_reverse,
             "theta_zero_delta": theta_zero,
+            "theta_random_delta": theta_random,
             "theta_sft": theta_sft,
             "theta_teacher_imitation_limit": theta_teacher_imitation_limit,
         },
@@ -266,8 +279,9 @@ def main() -> None:
             "delta_learning_population_reference": population_accuracy(theta_delta_population, theta_star),
             "reverse_delta": population_accuracy(theta_reverse, theta_star),
             "zero_delta": population_accuracy(theta_zero, theta_star),
+            "random_delta": population_accuracy(theta_random, theta_star),
             "finite_step_sft_on_chosen": population_accuracy(theta_sft, theta_star),
-            "sft_on_chosen": population_accuracy(theta_teacher_imitation_limit, theta_star),
+            "sft_converged_on_chosen": population_accuracy(theta_teacher_imitation_limit, theta_star),
             "teacher_imitation_limit": population_accuracy(theta_teacher_imitation_limit, theta_star),
         },
     }
