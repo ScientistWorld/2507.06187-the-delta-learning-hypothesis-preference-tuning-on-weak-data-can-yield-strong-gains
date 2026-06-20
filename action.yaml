@@ -1,9 +1,4 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "Improvements: added fold nuisance-energy constraint, artifact vector validation, metric descriptions, and design handoff. Notes: legacy evaluate.sh path may not emit the split-only metric."
+notes: "Run evaluate_train.sh and evaluate_test.sh against existing logistic_delta checkpoint; populate split score files."
