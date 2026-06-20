@@ -19,7 +19,7 @@ bash scripts/method.sh \
   --batch-size 2048 \
   --sft-steps 160 \
   --sft-learning-rate 0.01 \
-  --pair-sweep-size 128 \
+  --pair-sweep-size 512 \
   --seed 7
 
 python validate.py --compare
