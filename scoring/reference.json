@@ -32,6 +32,13 @@
           "chosen_teacher_accuracy": 0.70,
           "rejected_teacher_accuracy": 0.60
         },
+        "delta_learning_population_reference": {
+          "type": "proposed",
+          "population_accuracy": 0.800001,
+          "accuracy_gain": 0.000001,
+          "chosen_teacher_accuracy": 0.70,
+          "rejected_teacher_accuracy": 0.60
+        },
         "reverse_delta": {
           "type": "baseline",
           "population_accuracy": 0.799999,

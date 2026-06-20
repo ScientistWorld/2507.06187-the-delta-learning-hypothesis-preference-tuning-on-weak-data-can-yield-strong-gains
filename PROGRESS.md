@@ -5,17 +5,18 @@
 - Implemented the paper's Section 6 logistic-regression delta-learning procedure.
 - Added an evaluator that reads saved method artifacts and computes population accuracy independently of `method/`.
 - Packaged shell scripts for method execution, evaluation, download no-op, and end-to-end reproduction.
-- Removed the unnecessary NumPy dependency so the benchmark runs with the Python standard library.
+- Uses NumPy in `method/` for batched empirical SGD; `eval/` remains independent of `method/` and uses only the Python standard library.
 
 ## Results
 
-- Local verified run: `bash scripts/method.sh --dimension 2048 --horizon 0.20 --seed 7`.
+- Previous verified run: `bash scripts/method.sh --dimension 2048 --horizon 0.20 --seed 7`.
 - Initial student population accuracy: `0.800000`.
 - Chosen weak teacher population accuracy: `0.700000`; rejected weak teacher population accuracy: `0.600000`.
 - Direct SFT/imitation of the chosen weak teacher scores `0.700000`, an accuracy gain of `-0.100000`.
 - Delta learning scores `0.801974`, an accuracy gain of `+0.001974`.
 - `python validate.py --compare` passes.
 - Compute-container verification job `7a53ee4c-8f8` completed with exit code `0` and reproduced the same scores inside Apptainer.
+- Current audit added the empirical mini-batch SGD update from Eq. 6-7 plus reverse-delta and zero-delta controls; a high-dimensional CPU verification job is pending.
 
 ## Remaining
 
