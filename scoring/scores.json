@@ -5,6 +5,7 @@
         "initial_student": {
           "population_accuracy": 0.8000000000000002,
           "accuracy_gain": 0.0,
+          "fold_nuisance_energy_ratio": 0.3454915028125259,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
           "chosen_below_student_margin": 0.1000000000000002,
@@ -13,6 +14,7 @@
         "sft_on_chosen": {
           "population_accuracy": 0.7,
           "accuracy_gain": -0.1000000000000002,
+          "fold_nuisance_energy_ratio": 0.6545084971874736,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
           "chosen_below_student_margin": 0.1000000000000002,
@@ -21,6 +23,7 @@
         "teacher_imitation_limit": {
           "population_accuracy": 0.7,
           "accuracy_gain": -0.1000000000000002,
+          "fold_nuisance_energy_ratio": 0.6545084971874736,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
           "chosen_below_student_margin": 0.1000000000000002,
@@ -29,6 +32,7 @@
         "delta_learning": {
           "population_accuracy": 0.8006877106758032,
           "accuracy_gain": 0.0006877106758030882,
+          "fold_nuisance_energy_ratio": 0.34343818755354427,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
           "chosen_below_student_margin": 0.1000000000000002,
@@ -37,6 +41,7 @@
         "delta_learning_population_reference": {
           "population_accuracy": 0.800696116735709,
           "accuracy_gain": 0.0006961167357087961,
+          "fold_nuisance_energy_ratio": 0.3434131073724033,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
           "chosen_below_student_margin": 0.1000000000000002,
@@ -45,6 +50,7 @@
         "reverse_delta": {
           "population_accuracy": 0.7991573877422415,
           "accuracy_gain": -0.0008426122577586126,
+          "fold_nuisance_energy_ratio": 0.34801124045013815,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
           "chosen_below_student_margin": 0.1000000000000002,
@@ -53,6 +59,7 @@
         "zero_delta": {
           "population_accuracy": 0.8000000000000002,
           "accuracy_gain": 0.0,
+          "fold_nuisance_energy_ratio": 0.3454915028125259,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,
           "chosen_below_student_margin": 0.1000000000000002,
@@ -66,6 +73,7 @@
           "condition_c1_success_rate": 1.0,
           "improved_pair_rate": 1.0,
           "mean_population_ray_gain": 0.000704310713475151,
+          "mean_condition_kappa": 0.0962126396770301,
           "dimension": 2048.0,
           "chosen_teacher_accuracy": 0.7,
           "rejected_teacher_accuracy": 0.6,

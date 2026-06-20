@@ -18,5 +18,6 @@ Checks that the improvement depends on the preference delta rather than generic 
 
 ## Primary: teacher_pair_success_rate
 Tests the high-dimensional probability claim from Corollary 6.2 / Remark 6.2 by sampling random weak teacher pairs.
-- **Metrics**: `condition_c1_success_rate`, `improved_pair_rate`
+- **Primary metric**: `mean_population_ray_gain`
+- **Diagnostics**: `condition_c1_success_rate`, `improved_pair_rate`
 - **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`

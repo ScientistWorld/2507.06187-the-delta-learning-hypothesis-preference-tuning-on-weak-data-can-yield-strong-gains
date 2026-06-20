@@ -17,6 +17,15 @@ def norm(v: list[float]) -> float:
     return math.sqrt(dot(v, v))
 
 
+def nuisance_energy_ratio(theta: list[float], theta_star: list[float]) -> float:
+    total = dot(theta, theta)
+    if total == 0.0:
+        return 0.0
+    signal = {index for index, value in enumerate(theta_star) if abs(value) > 1e-12}
+    nuisance_energy = sum(value * value for index, value in enumerate(theta) if index not in signal)
+    return nuisance_energy / total
+
+
 def population_accuracy(theta: list[float], theta_star: list[float]) -> float:
     cosine = dot(theta, theta_star) / (norm(theta) * norm(theta_star))
     cosine = max(-1.0, min(1.0, cosine))
@@ -53,6 +62,7 @@ def main() -> None:
         "initial_student": {
             "population_accuracy": initial,
             "accuracy_gain": 0.0,
+            "fold_nuisance_energy_ratio": nuisance_energy_ratio(vectors["theta_initial"], theta_star),
             **weak_teacher_margins,
         }
     }
@@ -71,6 +81,7 @@ def main() -> None:
         logistic_results[method_name] = {
             "population_accuracy": value,
             "accuracy_gain": value - initial,
+            "fold_nuisance_energy_ratio": nuisance_energy_ratio(vectors[vector_name], theta_star),
             **weak_teacher_margins,
         }
 
@@ -86,6 +97,10 @@ def main() -> None:
                     "condition_c1_success_rate": float(pair_sweep["condition_c1_success_rate"]),
                     "improved_pair_rate": float(pair_sweep["improved_pair_rate"]),
                     "mean_population_ray_gain": float(pair_sweep["mean_population_ray_gain"]),
+                    "mean_condition_kappa": sum(
+                        float(record.get("kappa", 0.0)) for record in pair_sweep.get("records", [])
+                    )
+                    / max(len(pair_sweep.get("records", [])), 1),
                     "dimension": float(pair_sweep["dimension"]),
                     "chosen_teacher_accuracy": float(pair_sweep["chosen_teacher_accuracy"]),
                     "rejected_teacher_accuracy": float(pair_sweep["rejected_teacher_accuracy"]),
