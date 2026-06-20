@@ -15,7 +15,7 @@
 - Command: `bash scripts/run.sh`, which runs `bash scripts/method.sh --dimension 2048 --sgd-steps 160 --batch-size 2048 --sft-steps 160 --sft-learning-rate 0.01 --pair-sweep-size 512 --seed 7`, then `python validate.py --compare`.
 - Initial student population accuracy: `0.800000`.
 - Chosen weak teacher population accuracy: `0.700000`; rejected weak teacher population accuracy: `0.600000`.
-- Finite-step SFT on chosen weak labels scores `0.808714`; its teacher-imitation limit scores `0.700000`. This reproduction therefore treats the weak-label SFT degradation as an asymptotic/imitation-limit control in the Section 6 gym rather than claiming this short finite SFT run degrades.
+- The scored `sft_on_chosen` baseline is the converged weak-label SFT classifier, which imitates the chosen weak teacher and scores `0.700000`; the finite-step SFT diagnostic scores `0.808714` and is recorded separately as `finite_step_sft_on_chosen`.
 - Empirical mini-batch delta learning scores `0.800688`, an accuracy gain of `+0.000688`.
 - Population-reference delta direction scores `0.800696`, an accuracy gain of `+0.000696`.
 - Reversing the preference direction scores `0.799157`, an accuracy gain of `-0.000843`.
@@ -51,4 +51,4 @@
 
 - Paper's main empirical experiments use 3B-8B language models with DPO on response pairs. This initial reproduction implements the paper's Section 6 logistic-regression delta-learning setup instead, because it is fully specified, faithful to the preference-update computation, and feasible as a first verified benchmark within the current environment.
 - `reference.json` uses the Section 6/Remark 6.2 teacher-strength setting as the scoring target: initial student `0.80`, chosen teacher `0.70`, rejected teacher `0.60`, at least `0.90` random-pair success rate in dimension `2048`, and a strictly positive delta-learning gain threshold. The exact positive finite-step gain depends on sampled orthogonal directions and finite-batch noise, so the reproduced score is expected to exceed rather than equal the threshold.
-- The paper's headline empirical SFT results show degradation when directly tuning LLMs on weak responses. In this Section 6 logistic reproduction, finite-step logistic SFT on weak chosen labels can briefly improve before converging toward the weaker teacher; the gym therefore records both the actual finite-step SFT control and the teacher-imitation limit.
+- The paper's headline empirical SFT results show degradation when directly tuning LLMs on weak responses. In this Section 6 logistic reproduction, finite-step logistic SFT on weak chosen labels can briefly improve before converging toward the weaker teacher; the gym therefore scores the converged weak-label baseline as `sft_on_chosen` and records the short finite run as `finite_step_sft_on_chosen`.

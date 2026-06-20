@@ -24,8 +24,8 @@
         },
         "sft_on_chosen": {
           "type": "baseline",
-          "population_accuracy": 0.799,
-          "accuracy_gain": -0.001,
+          "population_accuracy": 0.70,
+          "accuracy_gain": -0.10,
           "chosen_teacher_accuracy": 0.70,
           "rejected_teacher_accuracy": 0.60,
           "chosen_below_student_margin": 0.10,

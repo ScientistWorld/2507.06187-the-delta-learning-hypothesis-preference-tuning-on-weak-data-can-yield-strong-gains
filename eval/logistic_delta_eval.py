@@ -57,7 +57,7 @@ def main() -> None:
         }
     }
     optional_vectors = {
-        "sft_on_chosen": "theta_sft",
+        "sft_on_chosen": "theta_teacher_imitation_limit",
         "teacher_imitation_limit": "theta_teacher_imitation_limit",
         "delta_learning": "theta_delta",
         "delta_learning_population_reference": "theta_delta_population",

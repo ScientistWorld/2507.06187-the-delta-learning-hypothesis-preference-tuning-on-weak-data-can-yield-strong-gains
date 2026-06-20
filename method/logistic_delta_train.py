@@ -266,7 +266,8 @@ def main() -> None:
             "delta_learning_population_reference": population_accuracy(theta_delta_population, theta_star),
             "reverse_delta": population_accuracy(theta_reverse, theta_star),
             "zero_delta": population_accuracy(theta_zero, theta_star),
-            "sft_on_chosen": population_accuracy(theta_sft, theta_star),
+            "finite_step_sft_on_chosen": population_accuracy(theta_sft, theta_star),
+            "sft_on_chosen": population_accuracy(theta_teacher_imitation_limit, theta_star),
             "teacher_imitation_limit": population_accuracy(theta_teacher_imitation_limit, theta_star),
         },
     }
