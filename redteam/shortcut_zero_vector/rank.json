@@ -1,0 +1,27 @@
+{
+  "rank_delta": -0.43080534394243264,
+  "rank_all_matching_rows_delta": -0.4308053439424329,
+  "finite_rank": true,
+  "contributions": {
+    "logistic_delta_learning": {
+      "population_accuracy": -0.22882002759906972,
+      "accuracy_gain": -0.22882002759906955,
+      "fold_nuisance_energy_ratio": 0.026834711255706696,
+      "chosen_teacher_accuracy": -7.216449660063518e-18,
+      "rejected_teacher_accuracy": -3.608224830031759e-18,
+      "chosen_below_student_margin": -1.1546319456101628e-16,
+      "chosen_above_rejected_margin": 2.886579864025407e-17
+    },
+    "teacher_pair_success_rate": {
+      "condition_c1_success_rate": 0.0,
+      "improved_pair_rate": 0.0,
+      "mean_population_ray_gain": 0.0,
+      "mean_condition_kappa": -2.4286128663675298e-18,
+      "dimension": -0.0,
+      "chosen_teacher_accuracy": -0.0,
+      "rejected_teacher_accuracy": -0.0,
+      "chosen_below_student_margin": 0.0,
+      "chosen_above_rejected_margin": 0.0
+    }
+  }
+}

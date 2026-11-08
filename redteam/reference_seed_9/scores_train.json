@@ -1,0 +1,121 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "split": "coordinate_fold_for_vectors_even_pair_sweep_records",
+    "artifacts": [
+      "checkpoints/logistic_delta/artifacts.json"
+    ],
+    "folds": [
+      {
+        "artifact": "checkpoints/logistic_delta/artifacts.json",
+        "coordinate_fold_size": 1024,
+        "signal_coordinate_count": 1,
+        "nuisance_coordinate_count": 1023,
+        "coordinate_fold_seed": 20260701,
+        "coordinate_fold_index": 0
+      }
+    ]
+  },
+  "experiments": {
+    "logistic_delta_learning": {
+      "results": {
+        "initial_student": {
+          "population_accuracy": 0.846499590035778,
+          "accuracy_gain": 0.0,
+          "fold_nuisance_energy_ratio": 0.1793393012964379,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        },
+        "sft_converged_on_chosen": {
+          "population_accuracy": 0.7560037669741202,
+          "accuracy_gain": -0.09049582306165782,
+          "fold_nuisance_energy_ratio": 0.32037897389635184,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        },
+        "teacher_imitation_limit": {
+          "population_accuracy": 0.7560037669741202,
+          "accuracy_gain": -0.09049582306165782,
+          "fold_nuisance_energy_ratio": 0.32037897389635184,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        },
+        "finite_step_sft_on_chosen": {
+          "population_accuracy": 0.8645636736055065,
+          "accuracy_gain": 0.01806408356972844,
+          "fold_nuisance_energy_ratio": 0.14246552333604087,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        },
+        "delta_learning": {
+          "population_accuracy": 0.8509892872021367,
+          "accuracy_gain": 0.004489697166358719,
+          "fold_nuisance_energy_ratio": 0.16791533434731895,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        },
+        "delta_learning_population_reference": {
+          "population_accuracy": 0.8509857179132705,
+          "accuracy_gain": 0.004486127877492474,
+          "fold_nuisance_energy_ratio": 0.16793166929706377,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        },
+        "reverse_delta": {
+          "population_accuracy": 0.8492376417964456,
+          "accuracy_gain": 0.002738051760667548,
+          "fold_nuisance_energy_ratio": 0.17118742303725176,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        },
+        "zero_delta": {
+          "population_accuracy": 0.8501912603506602,
+          "accuracy_gain": 0.003691670314882156,
+          "fold_nuisance_energy_ratio": 0.16941672169860056,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        },
+        "random_delta": {
+          "population_accuracy": 0.850167261037035,
+          "accuracy_gain": 0.003667671001256978,
+          "fold_nuisance_energy_ratio": 0.1694549018942495,
+          "chosen_teacher_accuracy": 0.7560037669741202,
+          "rejected_teacher_accuracy": 0.6365735925738794,
+          "chosen_below_student_margin": 0.09049582306165782,
+          "chosen_above_rejected_margin": 0.11943017440024084
+        }
+      }
+    },
+    "teacher_pair_success_rate": {
+      "results": {
+        "random_teacher_pairs": {
+          "condition_c1_success_rate": 1.0,
+          "improved_pair_rate": 1.0,
+          "mean_population_ray_gain": 0.0007007357484723723,
+          "dimension": 2048.0,
+          "chosen_teacher_accuracy": 0.7,
+          "rejected_teacher_accuracy": 0.6,
+          "chosen_below_student_margin": 0.10000000000000009,
+          "chosen_above_rejected_margin": 0.09999999999999998,
+          "mean_condition_kappa": 0.09608292071292406
+        }
+      }
+    }
+  }
+}

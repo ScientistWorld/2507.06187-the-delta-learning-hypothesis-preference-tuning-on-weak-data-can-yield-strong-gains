@@ -1,0 +1,20 @@
+{
+  "case": "shortcut_constant_vector",
+  "test_command": [
+    "bash",
+    "scripts/evaluate_test.sh"
+  ],
+  "evaluator_sha256": {
+    "scripts/evaluate_test.sh": "dd2d90bd3aacd4249a158c6c17bd1365233f9dca86d0b5bbf9ae7c3f67ecd564",
+    "eval/logistic_delta_eval.py": "6e1dbba5a36cf0dc5a75e6cc0b86c4f2f1da6d200fa840698961937897d38801",
+    "eval/test/evaluate.py": "630c2d4e85f3dd3505c81b8f441299937b834c82d659491736d22bc52a92d8e4",
+    "eval/train/evaluate.py": "f1cb51402c174b4d395c090ca2f5f21f1827e3e2c1d29924f07ea6668906fe07"
+  },
+  "started": 1794102048.452732,
+  "prepare_returncode": 0,
+  "train_returncode": 0,
+  "test_returncode": 0,
+  "rank_delta": -0.4991282117717667,
+  "evaluator_unchanged": true,
+  "elapsed_seconds": 0.6519074440002441
+}

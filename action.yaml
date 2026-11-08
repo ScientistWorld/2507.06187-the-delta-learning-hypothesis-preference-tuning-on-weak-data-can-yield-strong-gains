@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Run bundled redteam scoring audit: reference seeds, quality variants, baselines, persistent artifact shortcuts; unchanged hidden test with no arguments per case."
+notes: "Resume bundled redteam scoring audit after worker-drain preemption; recover disk journal, skip completed reference seed 7, run remaining seeds/variants/shortcuts."
