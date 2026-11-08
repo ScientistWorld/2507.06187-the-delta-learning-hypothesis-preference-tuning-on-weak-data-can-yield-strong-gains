@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies how to improve models when strong supervision is scarce. Its central hypothesis is that the delta between paired weak examples can provide useful training signal despite low absolute example quality. Empirically, it tests this with DPO on weak-vs-weaker language-model responses and controlled settings; theoretically, it analyzes a logistic-regression setup where the teacher gap improves a stronger student. This workspace packages the Section 6 logistic-regression reproduction first, with scripts organized so richer LLM experiments can be added later.
+The paper studies how to improve models when strong supervision is scarce. Its central hypothesis is that the delta between paired weak examples can provide useful training signal despite low absolute example quality. Empirically, it tests this with DPO on weak-vs-weaker language-model responses and controlled settings; theoretically, it analyzes a logistic-regression setup where the teacher gap improves a stronger student. This workspace packages the Section 6 logistic-regression reproduction as a held-out benchmark: many problem instances with hidden ground truth, in two regimes (weak sources sharing the learner's error, where imitation hurts; and the paper's random weak-source pairs).
 
 ## Key Results
 
@@ -21,15 +21,29 @@ The paper studies how to improve models when strong supervision is scarce. Its c
 
 ## Research Question
 
-Can a learner improve when the available supervision examples are individually weaker than the learner's current capability? The benchmark asks whether training signals can be extracted from weak data without requiring a teacher or dataset whose absolute quality exceeds the learner.
+Can a learner improve when every supervision source available to it is individually weaker than the learner itself? The benchmark asks whether useful training signal can be extracted from two weak pseudo-labelling sources — one known to be better than the other, both worse than the learner — without access to any stronger teacher or to clean labels.
 
 ## Why It Matters
 
-Strong supervision is often expensive, gated, or unavailable. A successful solution would make post-training useful in settings where only weak or noisy supervisors exist.
+Strong supervision is often expensive, gated, or unavailable. If weak sources can still improve a stronger model, post-training becomes possible where only weak or noisy supervisors exist.
+
+## The Setting
+
+Binary linear classification with Gaussian inputs `x ~ N(0, I_d)`, `d = 2048`, and labels `y = 1{<theta_star, x> >= 0}` from an unknown ground-truth separator. Each problem instance provides:
+
+- an initial learner `theta_0` (a linear classifier, roughly 75–85% accurate),
+- a better weak source `theta_c` and a worse weak source `theta_r` (linear classifiers, both less accurate than the learner, `theta_c` more accurate than `theta_r`). They can label any number of fresh Gaussian inputs; for each input the `theta_c` label is the one to be preferred over the `theta_r` label.
+
+The learner's task is to output an improved classifier for every instance. The ground truth `theta_star` and each instance's exact accuracies are not available (train instances include them for development).
+
+Two families of instances are used:
+
+1. **Shared-error sources** — the weak sources share part of the learner's own error pattern (as weaker members of the same model family would). Here simply imitating the better weak source makes the learner worse.
+2. **Independent random sources** — weak-source pairs whose errors are unrelated to the learner's, at fixed nominal strengths around 80% (learner) / 70% / 60%.
 
 ## Success Criteria
 
-A successful system should improve the learner on the target task while using only supervision sources that are weaker than the initial learner. The evaluation must also verify the constraint that those supervision sources are indeed weaker, so improvements cannot be explained by simply imitating a stronger teacher.
+A successful method improves the learner's accuracy on the target task, reliably across instances (at least 90% of instances improved), while using only the weak sources. The sources are fixed by the benchmark and always weaker than the learner, so improvements cannot come from imitating a stronger teacher.
 
 ---
 
@@ -37,47 +51,78 @@ A successful system should improve the learner on the target task while using on
 
 ## Key Contribution
 
-The paper formulates the delta learning hypothesis: paired weak examples can provide an improvement direction through their relative quality gap, even when neither example is strong enough to improve a learner by direct imitation.
+The delta learning hypothesis: paired weak examples carry an improvement direction through their relative quality gap, even when neither example is strong enough to improve the learner by direct imitation (supervised fine-tuning on the weak chosen data hurts or at best does not help).
 
-## Approach
+## Approach (as reproduced)
 
-In the language-model experiments, the paper constructs preference pairs where the chosen response comes from a weak model and the rejected response comes from an even weaker model. It then preference-tunes the learner with DPO, comparing against supervised finetuning on the chosen weak responses and against reversed or zero-delta controls.
+The paper's language-model experiments preference-tune with DPO on chosen-weak / rejected-weaker responses. This gym reproduces the paper's Section 6 logistic-regression analysis of the same computation:
 
-This reproduction first implements the paper's Section 6 logistic-regression version of the same computation. A stronger initial student, a weak chosen teacher, and a weaker rejected teacher are represented by high-dimensional linear separators. For each Gaussian input, the teachers produce pseudo-labels. The learner is updated with the paper's preference loss, whose stochastic gradient is proportional to `(chosen_label - rejected_label) * x`, pushing toward the stronger weak teacher and away from the weaker one.
+- Student `theta_0`, chosen teacher `theta_c`, rejected teacher `theta_r` are linear classifiers; teachers assign pseudo-labels `y_t = 1{<theta_t, x> >= 0}` to fresh Gaussian inputs.
+- The student minimizes the naive preference loss `L = -(log p(y_c|x) - log p(y_r|x))` (an unnormalized SimPO) with mini-batch SGD (Eq. 6–7). Its gradient is `-(y_c - y_r) x`, so in expectation every step moves along `v_delta = theta_c/|theta_c| - theta_r/|theta_r|` (Prop. F.1, Eq. 13–14).
+- Training length follows Theorem 6.1: `eta * T = kappa |theta_0| / (4 |v_delta|^2)` with `kappa` the Condition C1 margin. `kappa` needs the ground truth, so the reference estimates the horizon as the mean theorem horizon over each experiment's train instances and applies it to all instances; SGD uses `T = 160` steps of batch `B = 2048 = d` (the theorem's `B = Theta(d)`).
+- `delta_learning_population_reference` is the exact population ray at the same horizon.
+- Controls (paper Sections 3.1–3.2): reversed preference, zero delta (identical teachers), random preference; baseline: logistic SFT on the chosen teacher's labels with the same optimizer budget; converged SFT is the chosen teacher itself.
 
-The implementation also samples random teacher pairs at the paper's Remark 6.2 strengths (80% student, 70% chosen teacher, 60% rejected teacher) to estimate how often Condition C1 holds in high dimension, matching the corollary that most such pairs are useful.
+Code: `method/logistic_delta_train.py` (method and controls), `baseline/logistic_sft.py`.
 
 ## Main Claims
 
-Primary claim: a learner can improve from a quality delta between weak and weaker supervision sources, without observing individually stronger examples.
+- Theorem 6.1 / Remark 6.1: under Condition C1, delta learning improves a student that is stronger than both teachers; the gain is Θ(κ²), growing with the teacher gap.
+- Corollary 6.2 / Remark 6.2: for an 80% student and random 70%/60% teacher pairs in d > 2000, at least 90% of pairs improve the student.
+- Hypothesis condition 1: SFT on the weak chosen data does not help; reversed/zero deltas do not help.
 
-Constraint claim: direct supervised training on the weak chosen examples is not sufficient and can hurt when the chosen teacher is weaker than the learner.
+## Reproduction notes
 
-Secondary claims in the full paper include the phenomenon on controlled bold-section generation, semantic weak-vs-weaker LLM outputs, and large-scale Tulu-style post-training.
+The paper's LLM experiments (UltraFeedback-weak, bold-section control, semantic delta, Tulu 3 post-training) are not reproduced. In the paper's random-teacher geometry (errors independent of the student's), imitation of a weak teacher also improves the student in high dimension, so the benchmark's main experiment uses teachers that share part of the student's error direction — the regime of Figure 5 and of the hypothesis' condition 1, where imitation hurts and the delta still helps. The random-teacher geometry is kept as the second experiment.
 
 ---
 
 # Evaluation
 
+## Instances
+
+- `data/instances/train.json` — visible development instances (16 shared-error, 24 independent-pair), including `theta_star` and the true per-instance accuracies.
+- `data/instances/test_inputs.json` — held-out instances (32 shared-error, 48 independent-pair): `theta_0`, `theta_c`, `theta_r` only. Their ground truth lives with the hidden evaluator.
+
+Every instance has its own random dense `theta_star`, so nothing transfers between instances except the method. Load either split with `data.logistic_delta.load_split("train" | "test")` (vectors are stored as base64 little-endian float32).
+
+## What a method submits
+
+A method directory `checkpoints/<name>/` containing
+
+- `outputs_train.json` and `outputs_test.json`, each `{"outputs": {"<instance id>": [2048 numbers], ...}}` with one classifier per instance of that split.
+
+Nothing else in the directory is read. Every directory under `checkpoints/` with an outputs file becomes one result row named after the directory.
+
 ## Metrics
 
-For the packaged benchmark, evaluation uses population 0-1 accuracy for a linear classifier under isotropic Gaussian inputs. This is computed analytically from the angle between a submitted parameter vector and the ground-truth separator:
+For each instance the evaluator computes the analytic population 0-1 accuracy of the submitted classifier under `x ~ N(0, I)`, using all coordinates:
 
-`accuracy = 1 - arccos(cos(theta, theta_star)) / pi`.
+`accuracy = 1 - arccos(cos(theta, theta_star)) / pi`
 
-The primary metric is `accuracy_gain`, the change in population accuracy from the initial student. Higher is better.
+and its gain over the evaluator's own copy of the initial learner. Per experiment and row:
 
-Constraint metrics include `chosen_below_student_margin` and `chosen_above_rejected_margin`. They verify that the better supervision source is weaker than the initial learner but stronger than the worse supervision source; otherwise the setting no longer tests improvement from weak supervision.
+| metric | meaning | rank coefficient |
+| --- | --- | --- |
+| `accuracy_gain` (primary) | mean gain over instances | 1.0 |
+| `population_accuracy` | mean accuracy (reported) | 0.0 |
+| `improved_instance_rate` / `improved_pair_rate` | fraction of instances with gain > 1e-6 | 0.01 |
+| `success_criterion_met` | 1 if all outputs are valid, mean gain > 0 and ≥ 90% of instances improve | 1.0 |
 
-The expanded reliability experiment also reports `condition_c1_success_rate` and `improved_pair_rate` over random weak-source pairs in dimension 2048.
+Experiment weights: `logistic_delta_learning` (shared-error sources) 0.65, `teacher_pair_success_rate` (independent random pairs) 0.35. Rank = Σ weight × coefficient × (metric − reference metric). Because `success_criterion_met` carries coefficient 1.0, a run that fails the criterion in an experiment cannot outrank one that meets it through its other metrics.
 
-## Baselines and Targets
+An output that is missing, not a list of 2048 finite numbers (NaN/Infinity rejected), or all zeros makes the whole row invalid for that experiment: it is scored with floor values (`accuracy_gain = -1`, accuracy 0, rate 0, success 0). Accuracy is scale invariant, so only the direction of a classifier matters.
 
-The benchmark includes an initial learner and two weaker supervision sources. A direct-imitation baseline is included to test whether copying the better weak source explains the result. Good results show positive `accuracy_gain` while keeping both source accuracies below the initial learner.
+## Baselines
+
+The evaluator itself reports two fixed rows built from its own instances: `initial_student` (no change) and `sft_converged_on_chosen` (the better weak source itself, i.e. what direct imitation converges to). Packaged runs add a finite-step supervised baseline on the better source's labels and three controls with reversed, zero and random preference direction.
 
 ## Evaluation Protocol
 
-Run `scripts/evaluate.sh` on a saved artifact containing the candidate parameter vectors. The evaluator reconstructs the canonical benchmark context from `data/`, reads submitted vectors from the artifact, and writes `scoring/scores.json`. It must not call code under `method/`.
+- `bash scripts/evaluate.sh` / `bash scripts/evaluate_train.sh` — visible slice → `scoring/scores.json` / `scoring/scores_train.json`.
+- `bash scripts/evaluate_test.sh` — held-out slice → `scoring/scores_test.json`; with no arguments it scores every method directory on disk.
+
+The evaluators use only the Python standard library and never import `method/`. The scores metadata also reports evaluator-owned context per experiment (source accuracies, fraction of instances where the better source is below the learner, etc.).
 
 ---
 
@@ -328,6 +373,44 @@ Run `scripts/evaluate.sh` on a saved artifact containing the candidate parameter
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-06-20 04:07] - core_claim_plus
+- Final verification confirmed the `core_claim_plus` milestone remains justified.
+- Tightened evaluation integrity so standalone, train-slice, and test-slice evaluators rebuild the canonical benchmark context from `data/` instead of trusting method-submitted ground-truth or teacher vectors.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+
+### [2026-06-20 04:01] - core_claim_plus
+- Tightened the packaged benchmark before resubmission: the primary teacher pair is now sampled once instead of C1-filtered, SFT naming distinguishes finite-step training from converged weak-teacher imitation, and a random-preference control vector is generated by the method script.
+- Updated `scripts/run.sh` to regenerate the method artifact before running standalone, train-slice, and test-slice evaluations.
+
+### [2026-06-20 03:22] - core_claim_plus
+- Compute job `c6274d66-5d4` completed successfully and regenerated `scoring/scores.json` for the corrected Section 6 implementation.
+- Delta learning improved the 80% student to `0.800688` population accuracy while preserving the weak-data constraints: chosen teacher `0.70`, rejected teacher `0.60`, chosen below student by `0.10`, and chosen above rejected by `0.10`.
+- Negative controls behaved as expected: reverse-delta training decreased accuracy to `0.799157`, zero-delta pairs left accuracy at `0.800000`, and the chosen-teacher imitation limit remained `0.700000`.
+- The Corollary 6.2 random teacher-pair sweep over 512 pairs in dimension 2048 achieved `1.000` C1 success rate and `1.000` positive-improvement rate.
+
+### [2026-06-20 03:17] - core_claim
+- Prior compute job completed successfully and showed Section 6 delta learning improves an 80% student using 70% and 60% weak teachers.
+- Evaluation verified benefit metrics (`accuracy_gain`) and weak-supervision constraint metrics through `scripts/evaluate.sh`.
+
+### [2026-06-20 03:17] - method_runs
+- Implemented the Section 6 logistic-regression preference update and independent evaluator.
+- Training and evaluation run end-to-end on the packaged Gaussian benchmark.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 34m | **GPU**: 0.0h
+- **Jobs**: 2 total (1 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-11-08] - core_claim_plus (hardening)
+- Hardened the hidden test: held-out instances with ground truth only in `eval/test/`; the evaluator scores only submitted vectors and owns the comparison rows; validity floors and a success gate.
+- Main experiment moved to the delta-learning hypothesis regime (imitation hurts on 100% of instances, C1 holds on 100%). Reference delta-SGD improves 31 of 32 held-out instances (+0.00345); random-pair corollary 48 of 48 (+0.00072).
+- Every redteam shortcut now fails or ties; a better variant scores +0.0037 rank, about 250× the seed spread. Details in HARDENING.md.
 
 ### [2026-06-20 04:07] - core_claim_plus
 - Final verification confirmed the `core_claim_plus` milestone remains justified.

@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Resubmit hardening check (previous run preempted 4x): now resumable per instance. Reference delta-SGD, SFT baseline, controls on held-out instances; audit variants/alternatives/shortcuts through scripts/evaluate_test.sh; reference-only scores; validate."
+notes: "Hardened: held-out instances with hidden ground truth in eval/test, evaluator-owned comparisons, validity floors + >=90% success gate; reference delta-SGD +0.00345 (31/32) / +0.00072 (48/48), SFT hurts; better variant +0.0037 rank vs seed spread 1.5e-5; all redteam shortcuts fail or tie; closed-form nominal-accuracy projection left open (forbidden in CONSTRAINTS). See HARDENING.md."
