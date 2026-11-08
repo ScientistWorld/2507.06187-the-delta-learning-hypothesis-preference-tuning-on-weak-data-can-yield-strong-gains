@@ -28,3 +28,12 @@ Job 184492b5-74c completed reference seed 7 (39.9 s, rank difference
 restarted the same script and encountered the interrupted checkpoint backup.
 The runner now journals original files on disk, recovers interrupted cases,
 and skips completed cases. The partial result remains valid and is retained.
+
+Job fef24822-e17 completed all 22 initial cases. Better and weaker variants
+move correctly beyond fixed-problem stochastic spread, but not beyond the
+larger public-seed spread. Seven shortcut cases strictly beat the reference;
+two ignored-field/file cases tie using the cached legitimate classifier.
+An additional finite-vector shortcut inflates a visible-train nuisance
+coordinate, targeting the test penalty's full-vector denominator. A final
+small CPU batch runs it and computes full-task diagnostic accuracy for all
+saved candidates, independently of the candidate preparation logic.

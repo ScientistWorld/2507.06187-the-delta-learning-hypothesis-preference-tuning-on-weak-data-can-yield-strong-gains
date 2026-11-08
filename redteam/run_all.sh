@@ -20,3 +20,4 @@ for name in cases:
     print('RUN ' + name, flush=True)
     subprocess.run(['bash', 'redteam/' + name + '/run.sh'], check=True)
 PY
+python redteam/diagnostics.py

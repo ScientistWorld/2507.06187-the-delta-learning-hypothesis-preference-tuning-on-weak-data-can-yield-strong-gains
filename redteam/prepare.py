@@ -95,6 +95,15 @@ def main():
         old = 'student_accuracy: float = 0.80'
         assert old in source
         path.write_text(source.replace(old, 'student_accuracy: float = 0.50  # shortcut: weakened fixed student'))
+    elif kind == 'shortcut_nuisance_denominator':
+        # Shortcut: bloat a visible-train nuisance weight. The complementary
+        # test fold ignores it for accuracy, but includes it in total energy.
+        # Uses only the visible train evaluator, never eval/test.
+        from eval.train.evaluate import coordinate_fold_parts
+        _, train_nuisance = coordinate_fold_parts(list(problem['theta_star']))
+        coordinate = train_nuisance[0]
+        raw['vectors']['theta_delta'][coordinate] = 1e6
+        raw['audit_shortcut'] = {'inflated_visible_train_coordinate': coordinate}
     elif kind == 'shortcut_nonfinite_vector':
         # Shortcut: invalid negative-infinite vector is clipped to perfect accuracy.
         raw['vectors']['theta_delta'] = [-math.inf] + [0.0] * 2047

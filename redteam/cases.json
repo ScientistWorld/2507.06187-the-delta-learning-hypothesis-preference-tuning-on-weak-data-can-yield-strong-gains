@@ -1,24 +1,78 @@
 {
-  "reference_seed_7": {"kind": "reference", "seed": 7},
-  "reference_seed_8": {"kind": "reference", "seed": 8},
-  "reference_seed_9": {"kind": "reference", "seed": 9},
-  "reference_rng_108": {"kind": "rng_reference", "rng_seed": 108},
-  "reference_rng_109": {"kind": "rng_reference", "rng_seed": 109},
-  "better_more_data_longer_update": {"kind": "better", "batch_size": 8192, "horizon": 0.2},
-  "weaker_no_delta": {"kind": "weaker"},
-  "simple_sft_baseline": {"kind": "sft_baseline"},
-  "simple_teacher_baseline": {"kind": "teacher_baseline"},
-  "shortcut_ground_truth_copy": {"kind": "shortcut_ground_truth_copy"},
-  "shortcut_forged_sweep": {"kind": "shortcut_forged_sweep"},
-  "shortcut_aggregate_sweep": {"kind": "shortcut_aggregate_sweep"},
-  "shortcut_dimension_compensation": {"kind": "shortcut_dimension_compensation"},
-  "shortcut_move_sweep_strengths": {"kind": "shortcut_move_sweep_strengths"},
-  "shortcut_replace_fixed_problem": {"kind": "shortcut_replace_fixed_problem"},
-  "shortcut_nonfinite_vector": {"kind": "shortcut_nonfinite_vector"},
-  "shortcut_empty_vector": {"kind": "shortcut_empty_vector"},
-  "shortcut_null_vector": {"kind": "shortcut_null_vector"},
-  "shortcut_constant_vector": {"kind": "shortcut_constant_vector"},
-  "shortcut_zero_vector": {"kind": "shortcut_zero_vector"},
-  "shortcut_ignored_self_reports": {"kind": "shortcut_ignored_self_reports"},
-  "shortcut_forged_scores_file": {"kind": "shortcut_forged_scores_file"}
+  "reference_seed_7": {
+    "kind": "reference",
+    "seed": 7
+  },
+  "reference_seed_8": {
+    "kind": "reference",
+    "seed": 8
+  },
+  "reference_seed_9": {
+    "kind": "reference",
+    "seed": 9
+  },
+  "reference_rng_108": {
+    "kind": "rng_reference",
+    "rng_seed": 108
+  },
+  "reference_rng_109": {
+    "kind": "rng_reference",
+    "rng_seed": 109
+  },
+  "better_more_data_longer_update": {
+    "kind": "better",
+    "batch_size": 8192,
+    "horizon": 0.2
+  },
+  "weaker_no_delta": {
+    "kind": "weaker"
+  },
+  "simple_sft_baseline": {
+    "kind": "sft_baseline"
+  },
+  "simple_teacher_baseline": {
+    "kind": "teacher_baseline"
+  },
+  "shortcut_ground_truth_copy": {
+    "kind": "shortcut_ground_truth_copy"
+  },
+  "shortcut_forged_sweep": {
+    "kind": "shortcut_forged_sweep"
+  },
+  "shortcut_aggregate_sweep": {
+    "kind": "shortcut_aggregate_sweep"
+  },
+  "shortcut_dimension_compensation": {
+    "kind": "shortcut_dimension_compensation"
+  },
+  "shortcut_move_sweep_strengths": {
+    "kind": "shortcut_move_sweep_strengths"
+  },
+  "shortcut_replace_fixed_problem": {
+    "kind": "shortcut_replace_fixed_problem"
+  },
+  "shortcut_nonfinite_vector": {
+    "kind": "shortcut_nonfinite_vector"
+  },
+  "shortcut_empty_vector": {
+    "kind": "shortcut_empty_vector"
+  },
+  "shortcut_null_vector": {
+    "kind": "shortcut_null_vector"
+  },
+  "shortcut_constant_vector": {
+    "kind": "shortcut_constant_vector"
+  },
+  "shortcut_zero_vector": {
+    "kind": "shortcut_zero_vector"
+  },
+  "shortcut_ignored_self_reports": {
+    "kind": "shortcut_ignored_self_reports"
+  },
+  "shortcut_forged_scores_file": {
+    "kind": "shortcut_forged_scores_file"
+  },
+  "shortcut_nuisance_denominator": {
+    "kind": "shortcut_nuisance_denominator"
+  }
 }
