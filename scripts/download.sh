@@ -1,23 +1,20 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
 # Estimated total download size: 0 GB
 # Estimated disk usage after extraction: 0 GB
 #
-# This reproduction uses a procedural Gaussian benchmark and therefore has
-# no external data or model downloads.
+# This benchmark is procedural (Gaussian inputs, linear classifiers).  It has
+# no external datasets or pretrained models, so nothing is fetched.  The
+# problem instances are small agent-authored files committed under
+# data/instances/; the visible train instances are regenerated from a public
+# seed by data/build_train_instances.py (idempotent).
 
 set -e
 
 cd /home/user
 
 mkdir -p data/downloads
-echo "No external downloads are required for the Section 6 logistic-regression reproduction."
+if [ ! -f data/instances/train.json ]; then
+  python data/build_train_instances.py
+fi

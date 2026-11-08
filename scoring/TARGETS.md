@@ -1,23 +1,23 @@
 # Evaluation Targets
 
+All targets are scored by `bash scripts/evaluate_test.sh` (held-out) and mirrored on the visible slice by `bash scripts/evaluate_train.sh`; a method is a directory `checkpoints/<name>/` with `outputs_train.json` / `outputs_test.json`.
+
 ## Primary: logistic_delta_learning
-Tests whether a learner improves in the high-dimensional weak-supervision setting while using only teachers that are weaker than the learner.
-- **Metric**: `accuracy_gain` (higher is better)
-- **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`
+Improve the learner using only weak sources that share part of its error pattern.
+- **Metric**: `accuracy_gain` (higher is better; mean over 32 held-out instances).
+- **Paper target**: strictly positive gain (Theorem 6.1); the reference reproduction gains about +0.004 accuracy.
 
 ## Constraint: logistic_delta_learning
-Verifies that the supervision sources remain weaker than the initial student, so the result cannot be explained by simply imitating a stronger teacher.
-- **Metrics**: `chosen_below_student_margin`, `chosen_above_rejected_margin`
-- **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`
+Reliable improvement with weak-only supervision.
+- **Metrics**: `improved_instance_rate` (≥ 0.90 required) and `success_criterion_met` (must be 1: every output valid, positive mean gain, ≥ 90% of instances improved).
+- The sources' weakness (both below the learner, better source above worse source) is fixed by the evaluator and reported in the scores metadata.
 
 ## Ablations: logistic_delta_learning
-Checks that the improvement depends on the preference delta rather than generic training on weak labels.
-- **Methods**: `sft_converged_on_chosen`, `finite_step_sft_on_chosen`, `teacher_imitation_limit`, `reverse_delta`, `zero_delta`, `random_delta`
-- **Metric**: `accuracy_gain`
-- **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`
+Shows the improvement does not come from generic training on weak labels.
+- **Rows**: `initial_student`, `sft_converged_on_chosen` (evaluator-owned), `finite_step_sft_on_chosen`, `reverse_delta`, `zero_delta`, `random_delta`.
+- **Expected**: imitation of the better source lowers accuracy; reversed preference lowers it; zero and random preference do not improve reliably. None meet the success criterion.
 
 ## Primary: teacher_pair_success_rate
-Tests the high-dimensional probability claim from Corollary 6.2 / Remark 6.2 by sampling random weak teacher pairs.
-- **Primary metric**: `mean_population_ray_gain`
-- **Diagnostics**: `condition_c1_success_rate`, `improved_pair_rate`
-- **Run**: `bash scripts/evaluate.sh checkpoints/logistic_delta/artifacts.json`
+Improve the learner across randomly drawn weak-source pairs (paper: Corollary 6.2 / Remark 6.2).
+- **Metric**: `accuracy_gain` (mean over 48 held-out pairs).
+- **Constraint**: `improved_pair_rate` ≥ 0.90 (paper: at least 90% of 70%/60% pairs improve an 80% learner for d > 2000) and `success_criterion_met` = 1.

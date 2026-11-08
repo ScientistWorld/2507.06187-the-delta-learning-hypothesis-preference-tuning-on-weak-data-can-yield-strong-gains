@@ -1,6 +1,6 @@
 #!/bin/bash
-# Evaluate the visible train slice. Accepts zero or more artifact JSON files or
-# checkpoint directories; with no arguments it enumerates checkpoints/*/artifacts.json.
+# Evaluate the visible train slice.  With no arguments, scores every method
+# directory checkpoints/*/ containing outputs_train.json or outputs_test.json.
 
 set -e
 

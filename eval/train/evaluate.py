@@ -1,342 +1,296 @@
 #!/usr/bin/env python3
-"""Visible train-slice evaluator for logistic delta-learning artifacts.
+"""Visible train-slice evaluator for the weak-supervision linear benchmark.
 
-This evaluator reads saved method artifacts and computes scores only from the
-submitted vectors and saved teacher-pair sweep records. It does not import or
-execute method code.
+Self-contained (standard library only; imports nothing from method/ or
+eval/test/).  The train instances -- ground truth theta_star, the initial
+student theta_0 and the two weak sources -- are read from the public file
+data/instances/train.json.  The held-out slice uses different instances drawn
+from the same families and is scored by a separate evaluator.
+
+Every method directory ``checkpoints/<name>/`` that contains
+``outputs_train.json`` or ``outputs_test.json`` is scored as one result row
+named ``<name>``.  The outputs file must map each train instance id to the
+submitted classifier (a list of DIMENSION finite numbers):
+
+    {"outputs": {"ldl_train_000": [..2048 numbers..], ...}}
+
+Nothing else the method writes is read.  For each instance the evaluator
+computes the analytic population 0-1 accuracy under x ~ N(0, I):
+
+    accuracy = 1 - arccos(cos(theta, theta_star)) / pi
+
+and the gain over the evaluator's own initial student.  Per experiment a row
+reports the mean accuracy, the mean gain, the fraction of instances improved
+(gain > IMPROVEMENT_TOLERANCE) and ``success_criterion_met``: 1 only if every
+instance has a valid output, the mean gain is positive and at least
+SUCCESS_MIN_IMPROVED_RATE of instances improved.  A row with any missing or
+invalid output (wrong length, non-numeric, NaN/Infinity, all zeros) is scored
+as failed with floor values.
 """
 
 from __future__ import annotations
 
 import argparse
+import base64
 import json
 import math
-import random
 import re
+import struct
 from pathlib import Path
-from typing import Iterable
-
-from data.logistic_delta import LogisticDeltaConfig, make_problem
-
 
 SLICE = "train"
-FOLD_INDEX = 0
-FOLD_SEED = 20260701
-BENCHMARK_DIMENSION = 2048
-BENCHMARK_SEED = 7
+ROOT = Path(__file__).resolve().parents[2]
+INSTANCE_FILE = ROOT / "data" / "instances" / "train.json"
+OUTPUT_FILE = "outputs_train.json"
+ALL_OUTPUT_FILES = ("outputs_train.json", "outputs_test.json")
+DIMENSION = 2048
 
-KNOWN_METHOD_VECTORS = [
-    ("finite_step_sft_on_chosen", "theta_sft"),
-    ("delta_learning", "theta_delta"),
-    ("delta_learning_population_reference", "theta_delta_population"),
-    ("reverse_delta", "theta_reverse_delta"),
-    ("zero_delta", "theta_zero_delta"),
-    ("random_delta", "theta_random_delta"),
-]
+EXPERIMENTS = {
+    "logistic_delta_learning": "improved_instance_rate",
+    "teacher_pair_success_rate": "improved_pair_rate",
+}
+SUCCESS_MIN_IMPROVED_RATE = 0.90
+IMPROVEMENT_TOLERANCE = 1e-6
+FAILED_VALUES = {"population_accuracy": 0.0, "accuracy_gain": -1.0, "rate": 0.0, "success_criterion_met": 0.0}
 
-RESERVED_VECTOR_KEYS = {
-    "theta_star",
-    "theta_initial",
-    "theta_chosen_teacher",
-    "theta_rejected_teacher",
-    "theta_teacher_imitation_limit",
-    "theta_delta",
-    "theta_delta_population",
-    "theta_reverse_delta",
-    "theta_zero_delta",
-    "theta_random_delta",
-    "theta_sft",
+# Rows owned by the evaluator: classifiers it builds from its own instances.
+EVAL_OWNED_ROWS = {
+    "initial_student": "theta_0",
+    "sft_converged_on_chosen": "theta_c",
 }
 
 
-def dot_at(a: list[float], b: list[float], indices: list[int]) -> float:
-    return sum(a[i] * b[i] for i in indices)
+class InvalidOutput(ValueError):
+    pass
 
 
-def norm_at(v: list[float], indices: list[int]) -> float:
-    return math.sqrt(dot_at(v, v, indices))
+def _reject_constant(name: str):
+    raise InvalidOutput(f"non-finite JSON constant {name!r}")
 
 
-def squared_norm(v: list[float]) -> float:
-    return sum(x * x for x in v)
+def strict_json(path: Path):
+    return json.loads(path.read_text(), parse_constant=_reject_constant)
 
 
-def validate_same_length(vectors: dict[str, list[float]]) -> int:
-    lengths = {name: len(vector) for name, vector in vectors.items()}
-    unique_lengths = set(lengths.values())
-    if len(unique_lengths) != 1:
-        raise ValueError(f"artifact vectors must have matching lengths, got {lengths}")
-    dimension = unique_lengths.pop()
-    if dimension < 2:
-        raise ValueError(f"artifact vectors must have dimension >= 2, got {dimension}")
-    return dimension
+def decode(text: str) -> list[float]:
+    raw = base64.b64decode(text.encode("ascii"))
+    return list(struct.unpack(f"<{len(raw) // 4}f", raw))
 
 
-def population_accuracy(theta: list[float], theta_star: list[float], indices: list[int]) -> float:
-    theta_norm = norm_at(theta, indices)
-    star_norm = norm_at(theta_star, indices)
-    if theta_norm == 0.0:
-        return 0.5
-    if star_norm == 0.0:
-        raise ValueError("theta_star has zero norm on evaluation fold")
-    cosine = dot_at(theta, theta_star, indices) / (theta_norm * star_norm)
-    cosine = max(-1.0, min(1.0, cosine))
-    return 1.0 - math.acos(cosine) / math.pi
+def to_unit(value: object) -> list[float]:
+    if not isinstance(value, list):
+        raise InvalidOutput("output is not a list of numbers")
+    if len(value) != DIMENSION:
+        raise InvalidOutput(f"output has length {len(value)}, expected {DIMENSION}")
+    floats = []
+    for x in value:
+        if isinstance(x, bool) or not isinstance(x, (int, float)):
+            raise InvalidOutput("output contains a non-numeric entry")
+        try:
+            f = float(x)
+        except OverflowError as exc:
+            raise InvalidOutput("output entry overflows float") from exc
+        if not math.isfinite(f):
+            raise InvalidOutput("output contains a non-finite entry")
+        floats.append(f)
+    scale = max(abs(x) for x in floats)
+    if scale == 0.0:
+        raise InvalidOutput("output is the zero vector")
+    scaled = [x / scale for x in floats]
+    n = math.sqrt(math.fsum(x * x for x in scaled))
+    if not (math.isfinite(n) and n > 0.0):
+        raise InvalidOutput("output norm is not finite and positive")
+    return [x / n for x in scaled]
 
 
-def coordinate_fold(theta_star: list[float]) -> list[int]:
-    signal, selected = coordinate_fold_parts(theta_star)
-    return sorted(signal + selected)
+def cosine(u: list[float], v: list[float]) -> float:
+    return max(-1.0, min(1.0, math.fsum(a * b for a, b in zip(u, v))))
 
 
-def coordinate_fold_parts(theta_star: list[float]) -> tuple[list[int], list[int]]:
-    signal = [i for i, value in enumerate(theta_star) if abs(value) > 1e-12]
-    signal_set = set(signal)
-    nuisance = [i for i in range(len(theta_star)) if i not in signal_set]
-    rng = random.Random(FOLD_SEED)
-    rng.shuffle(nuisance)
-    midpoint = len(nuisance) // 2
-    selected = nuisance[:midpoint] if FOLD_INDEX == 0 else nuisance[midpoint:]
-    return sorted(signal), sorted(selected)
+def accuracy_from_cosine(c: float) -> float:
+    return 1.0 - math.acos(c) / math.pi
 
 
-def nuisance_energy_ratio(theta: list[float], nuisance_indices: list[int]) -> float:
-    total = squared_norm(theta)
-    if total == 0.0:
-        return 0.0
-    return dot_at(theta, theta, nuisance_indices) / total
+def load_instances() -> dict[str, list[dict]]:
+    raw = json.loads(INSTANCE_FILE.read_text())
+    grouped: dict[str, list[dict]] = {name: [] for name in EXPERIMENTS}
+    for item in raw["instances"]:
+        inst = {"id": item["id"]}
+        for key in ("theta_star", "theta_0", "theta_c", "theta_r"):
+            inst[key] = to_unit(decode(item[key]))
+        inst["initial_accuracy"] = accuracy_from_cosine(cosine(inst["theta_0"], inst["theta_star"]))
+        grouped[item["experiment"]].append(inst)
+    return grouped
 
 
 def normalize_name(name: str) -> str:
-    value = re.sub(r"^theta_(?:candidate_|method_)?", "", name)
-    value = re.sub(r"[^A-Za-z0-9_]+", "_", value).strip("_").lower()
-    return value or "candidate"
+    value = re.sub(r"[^A-Za-z0-9_]+", "_", name).strip("_").lower()
+    return value or "method"
 
 
-def as_vector(value: object, *, name: str) -> list[float]:
-    if not isinstance(value, list) or not all(isinstance(x, (int, float)) for x in value):
-        raise TypeError(f"{name} must be a list of numbers")
-    return [float(x) for x in value]
-
-
-def canonical_vectors() -> dict[str, list[float]]:
-    problem = make_problem(LogisticDeltaConfig(dimension=BENCHMARK_DIMENSION, seed=BENCHMARK_SEED))
-    return {
-        "theta_star": as_vector(problem["theta_star"], name="canonical.theta_star"),
-        "theta_initial": as_vector(problem["theta_0"], name="canonical.theta_0"),
-        "theta_chosen_teacher": as_vector(problem["theta_c"], name="canonical.theta_c"),
-        "theta_rejected_teacher": as_vector(problem["theta_r"], name="canonical.theta_r"),
-    }
-
-
-def candidate_vectors(raw: dict) -> list[tuple[str, list[float]]]:
-    vectors = raw.get("vectors", {})
-    if vectors is None:
-        vectors = {}
-    if not isinstance(vectors, dict):
-        raise TypeError("artifact['vectors'] must be a dict when present")
-
-    candidates: list[tuple[str, list[float]]] = []
-    seen: set[str] = set()
-    for method_name, vector_name in KNOWN_METHOD_VECTORS:
-        if vector_name in vectors:
-            candidates.append((method_name, as_vector(vectors[vector_name], name=vector_name)))
-            seen.add(method_name)
-
-    for container_name in ("candidate_vectors", "method_vectors"):
-        container = raw.get(container_name, {})
-        if isinstance(container, dict):
-            for method_name, vector in container.items():
-                normalized = normalize_name(str(method_name))
-                if normalized not in seen:
-                    candidates.append((normalized, as_vector(vector, name=f"{container_name}.{method_name}")))
-                    seen.add(normalized)
-
-    for vector_name, vector in vectors.items():
-        if vector_name in RESERVED_VECTOR_KEYS:
-            continue
-        if not (vector_name.startswith("theta_candidate_") or vector_name.startswith("theta_method_")):
-            continue
-        method_name = normalize_name(vector_name)
-        if method_name not in seen:
-            candidates.append((method_name, as_vector(vector, name=vector_name)))
-            seen.add(method_name)
-
-    return candidates
-
-
-def discover_artifacts(inputs: Iterable[str]) -> list[Path]:
-    raw_inputs = list(inputs)
-    paths: list[Path] = []
-    for raw in raw_inputs:
-        path = Path(raw)
-        if path.is_dir():
-            direct_artifact = path / "artifacts.json"
-            if direct_artifact.exists():
-                paths.append(direct_artifact)
-            else:
-                paths.extend(sorted(path.glob("*/artifacts.json")))
-        else:
-            paths.append(path)
-
-    if not paths and not raw_inputs:
-        paths = sorted(Path("checkpoints").glob("*/artifacts.json"))
-
-    if not paths:
-        raise FileNotFoundError(
-            "no artifact files found; supply artifact JSON files, checkpoint directories, "
-            "a checkpoint root containing */artifacts.json, or create checkpoints/*/artifacts.json"
-        )
-
-    missing = [str(path) for path in paths if not path.exists()]
-    if missing:
-        raise FileNotFoundError(f"missing artifact file(s): {', '.join(missing)}")
-    return paths
-
-
-def result_name(method_name: str, artifact: Path, *, multi_artifact: bool) -> str:
-    if not multi_artifact:
-        return method_name
-    run_name = normalize_name(artifact.parent.name)
-    return f"{run_name}__{method_name}"
-
-
-def score_logistic_artifact(raw: dict, artifact: Path, *, multi_artifact: bool) -> tuple[dict, dict]:
-    vectors = canonical_vectors()
-    theta_star = vectors["theta_star"]
-    validate_same_length(vectors)
-    signal_indices, nuisance_indices = coordinate_fold_parts(theta_star)
-    indices = sorted(signal_indices + nuisance_indices)
-
-    initial = population_accuracy(vectors["theta_initial"], theta_star, indices)
-    chosen = population_accuracy(vectors["theta_chosen_teacher"], theta_star, indices)
-    rejected = population_accuracy(vectors["theta_rejected_teacher"], theta_star, indices)
-    margins = {
-        "chosen_teacher_accuracy": chosen,
-        "rejected_teacher_accuracy": rejected,
-        "chosen_below_student_margin": initial - chosen,
-        "chosen_above_rejected_margin": chosen - rejected,
-    }
-
-    results: dict[str, dict[str, float]] = {}
-    for method_name, vector in (
-        ("initial_student", vectors["theta_initial"]),
-        ("sft_converged_on_chosen", vectors["theta_chosen_teacher"]),
-        ("teacher_imitation_limit", vectors["theta_chosen_teacher"]),
-    ):
-        value = population_accuracy(vector, theta_star, indices)
-        results[result_name(method_name, artifact, multi_artifact=multi_artifact)] = {
-            "population_accuracy": value,
-            "accuracy_gain": value - initial,
-            "fold_nuisance_energy_ratio": nuisance_energy_ratio(vector, nuisance_indices),
-            **margins,
-        }
-
-    for method_name, vector in candidate_vectors(raw):
-        validate_same_length({"theta_star": theta_star, method_name: vector})
-        key = result_name(method_name, artifact, multi_artifact=multi_artifact)
-        if key in results:
-            continue
-        value = population_accuracy(vector, theta_star, indices)
-        results[key] = {
-            "population_accuracy": value,
-            "accuracy_gain": value - initial,
-            "fold_nuisance_energy_ratio": nuisance_energy_ratio(vector, nuisance_indices),
-            **margins,
-        }
-
-    metadata = {
-        "coordinate_fold_size": len(indices),
-        "signal_coordinate_count": len(signal_indices),
-        "nuisance_coordinate_count": len(nuisance_indices),
-        "coordinate_fold_seed": FOLD_SEED,
-        "coordinate_fold_index": FOLD_INDEX,
-    }
-    return results, metadata
-
-
-def score_pair_sweep(raw: dict, artifact: Path, *, multi_artifact: bool) -> dict[str, dict[str, float]]:
-    pair_sweep = raw.get("pair_sweep")
-    if not isinstance(pair_sweep, dict):
-        return {}
-
-    records = pair_sweep.get("records")
-    if isinstance(records, list) and records:
-        selected = [record for offset, record in enumerate(records) if offset % 2 == FOLD_INDEX]
-        if not selected:
-            selected = records
-        successes = [record for record in selected if bool(record.get("condition_c1"))]
-        improved = [record for record in selected if float(record.get("population_ray_gain", 0.0)) > 0.0]
-        gains = [float(record.get("population_ray_gain", 0.0)) for record in selected]
-        kappas = [float(record.get("kappa", 0.0)) for record in selected]
-        condition_rate = len(successes) / len(selected)
-        improved_rate = len(improved) / len(selected)
-        mean_gain = sum(gains) / len(gains)
-        mean_condition_kappa = sum(kappas) / len(kappas)
+def discover_methods(inputs: list[str]) -> tuple[list[tuple[str, Path]], list[dict]]:
+    if inputs:
+        dirs = []
+        for raw in inputs:
+            path = Path(raw)
+            dirs.append(path.parent if path.is_file() else path)
     else:
-        condition_rate = float(pair_sweep["condition_c1_success_rate"])
-        improved_rate = float(pair_sweep["improved_pair_rate"])
-        mean_gain = float(pair_sweep["mean_population_ray_gain"])
-        mean_condition_kappa = pair_sweep.get("mean_condition_kappa")
+        root = ROOT / "checkpoints"
+        dirs = sorted(p for p in root.iterdir() if p.is_dir()) if root.is_dir() else []
+    methods: list[tuple[str, Path]] = []
+    notes: list[dict] = []
+    used: set[str] = set()
+    for directory in dirs:
+        if not any((directory / name).is_file() for name in ALL_OUTPUT_FILES):
+            continue
+        name = normalize_name(directory.name)
+        if name in EVAL_OWNED_ROWS:
+            notes.append({"directory": str(directory), "ignored": "name is reserved for an evaluator-owned row"})
+            continue
+        base, k = name, 2
+        while name in used:
+            name = f"{base}_{k}"
+            k += 1
+        used.add(name)
+        methods.append((name, directory))
+    return methods, notes
 
-    student_accuracy = float(pair_sweep["student_accuracy"])
-    chosen_accuracy = float(pair_sweep["chosen_teacher_accuracy"])
-    rejected_accuracy = float(pair_sweep["rejected_teacher_accuracy"])
-    name = result_name("random_teacher_pairs", artifact, multi_artifact=multi_artifact)
-    metrics = {
-        "condition_c1_success_rate": condition_rate,
-        "improved_pair_rate": improved_rate,
-        "mean_population_ray_gain": mean_gain,
-        "dimension": float(pair_sweep["dimension"]),
-        "chosen_teacher_accuracy": chosen_accuracy,
-        "rejected_teacher_accuracy": rejected_accuracy,
-        "chosen_below_student_margin": student_accuracy - chosen_accuracy,
-        "chosen_above_rejected_margin": chosen_accuracy - rejected_accuracy,
-    }
-    if mean_condition_kappa is not None:
-        metrics["mean_condition_kappa"] = float(mean_condition_kappa)
+
+def load_outputs(directory: Path) -> tuple[dict | None, str | None]:
+    path = directory / OUTPUT_FILE
+    if not path.is_file():
+        return None, f"missing {OUTPUT_FILE}"
+    try:
+        raw = strict_json(path)
+    except (InvalidOutput, ValueError) as exc:
+        return None, f"unreadable {OUTPUT_FILE}: {exc}"
+    outputs = raw.get("outputs") if isinstance(raw, dict) else None
+    if not isinstance(outputs, dict):
+        return None, f"{OUTPUT_FILE} has no 'outputs' mapping"
+    return outputs, None
+
+
+def failed_row(rate_metric: str) -> dict[str, float]:
     return {
-        name: metrics
+        "population_accuracy": FAILED_VALUES["population_accuracy"],
+        "accuracy_gain": FAILED_VALUES["accuracy_gain"],
+        rate_metric: FAILED_VALUES["rate"],
+        "success_criterion_met": FAILED_VALUES["success_criterion_met"],
+    }
+
+
+def summarize(accuracies: list[float], gains: list[float], rate_metric: str) -> dict[str, float]:
+    n = len(gains)
+    mean_gain = math.fsum(gains) / n
+    rate = sum(g > IMPROVEMENT_TOLERANCE for g in gains) / n
+    success = float(mean_gain > 0.0 and rate >= SUCCESS_MIN_IMPROVED_RATE)
+    return {
+        "population_accuracy": math.fsum(accuracies) / n,
+        "accuracy_gain": mean_gain,
+        rate_metric: rate,
+        "success_criterion_met": success,
+    }
+
+
+def score_vectors(instances: list[dict], outputs: dict | None, error: str | None, rate_metric: str):
+    if error is not None:
+        return failed_row(rate_metric), {"valid": False, "reason": error}, None
+    accuracies, gains = [], []
+    for inst in instances:
+        if inst["id"] not in outputs:
+            return failed_row(rate_metric), {"valid": False, "reason": f"missing output for {inst['id']}"}, None
+        try:
+            u = to_unit(outputs[inst["id"]])
+        except InvalidOutput as exc:
+            return failed_row(rate_metric), {"valid": False, "reason": f"{inst['id']}: {exc}"}, None
+        acc = accuracy_from_cosine(cosine(u, inst["theta_star"]))
+        accuracies.append(acc)
+        gains.append(acc - inst["initial_accuracy"])
+    return summarize(accuracies, gains, rate_metric), {"valid": True}, dict(zip((i["id"] for i in instances), gains))
+
+
+def instance_context(instances: list[dict]) -> dict:
+    acc = lambda v, s: accuracy_from_cosine(cosine(v, s))  # noqa: E731
+    student, chosen, rejected, c1, imitation_hurts = [], [], [], [], []
+    for inst in instances:
+        s, t0, tc, tr = inst["theta_star"], inst["theta_0"], inst["theta_c"], inst["theta_r"]
+        a0, ac, ar = cosine(t0, s), cosine(tc, s), cosine(tr, s)
+        student.append(acc(t0, s))
+        chosen.append(acc(tc, s))
+        rejected.append(acc(tr, s))
+        v = [c - r for c, r in zip(tc, tr)]
+        kappa = (ac - ar) - a0 * math.fsum(x * y for x, y in zip(t0, v))
+        c1.append(kappa > 0.0)
+        imitation_hurts.append(ac - a0 * cosine(t0, tc) < 0.0)
+    n = len(instances)
+    stats = lambda xs: {"mean": math.fsum(xs) / n, "min": min(xs), "max": max(xs)}  # noqa: E731
+    return {
+        "instances": n,
+        "student_accuracy": stats(student),
+        "chosen_source_accuracy": stats(chosen),
+        "rejected_source_accuracy": stats(rejected),
+        "fraction_chosen_below_student": sum(c < s for c, s in zip(chosen, student)) / n,
+        "fraction_rejected_below_chosen": sum(r < c for r, c in zip(rejected, chosen)) / n,
+        "fraction_condition_c1_holds": sum(c1) / n,
+        "fraction_where_imitating_chosen_lowers_accuracy": sum(imitation_hurts) / n,
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("artifacts", nargs="*", help="Artifact JSON files or checkpoint directories.")
-    parser.add_argument("--output", default="scoring/scores_train.json")
+    parser.add_argument("methods", nargs="*", help="Optional method directories (default: every checkpoints/*/).")
+    parser.add_argument("--output", default=str(ROOT / "scoring" / "scores_train.json"))
+    parser.add_argument("--details", default=None, help="Optional path for per-instance gains.")
     args = parser.parse_args()
 
-    artifact_paths = discover_artifacts(args.artifacts)
-    multi_artifact = len(artifact_paths) > 1
-    logistic_results: dict[str, dict[str, float]] = {}
-    pair_results: dict[str, dict[str, float]] = {}
-    fold_metadata: list[dict] = []
+    grouped = load_instances()
+    methods, notes = discover_methods(args.methods)
+    loaded = {name: load_outputs(directory) for name, directory in methods}
 
-    for artifact in artifact_paths:
-        raw = json.loads(artifact.read_text())
-        scored, metadata = score_logistic_artifact(raw, artifact, multi_artifact=multi_artifact)
-        logistic_results.update(scored)
-        pair_results.update(score_pair_sweep(raw, artifact, multi_artifact=multi_artifact))
-        fold_metadata.append({"artifact": str(artifact), **metadata})
+    experiments: dict[str, dict] = {}
+    status: dict[str, dict] = {}
+    details: dict[str, dict] = {}
+    context: dict[str, dict] = {}
+    for experiment, rate_metric in EXPERIMENTS.items():
+        instances = grouped[experiment]
+        context[experiment] = instance_context(instances)
+        results: dict[str, dict] = {}
+        exp_status: dict[str, dict] = {}
+        exp_details: dict[str, dict] = {}
+        for row, key in EVAL_OWNED_ROWS.items():
+            outputs = {inst["id"]: inst[key] for inst in instances}
+            results[row], exp_status[row], exp_details[row] = score_vectors(instances, outputs, None, rate_metric)
+            exp_status[row]["evaluator_owned"] = True
+        for name, _directory in methods:
+            outputs, error = loaded[name]
+            results[name], exp_status[name], exp_details[name] = score_vectors(instances, outputs, error, rate_metric)
+        experiments[experiment] = {"results": results}
+        status[experiment] = exp_status
+        details[experiment] = exp_details
 
     scores = {
         "_metadata": {
             "slice": SLICE,
-            "split": "coordinate_fold_for_vectors_even_pair_sweep_records",
-            "artifacts": [str(path) for path in artifact_paths],
-            "folds": fold_metadata,
+            "metric": "analytic population 0-1 accuracy under x ~ N(0, I), all coordinates",
+            "dimension": DIMENSION,
+            "success_min_improved_rate": SUCCESS_MIN_IMPROVED_RATE,
+            "improvement_tolerance": IMPROVEMENT_TOLERANCE,
+            "failed_row_values": FAILED_VALUES,
+            "methods": {name: str(directory) for name, directory in methods},
+            "ignored": notes,
+            "row_status": status,
+            "instance_context": context,
         },
-        "experiments": {
-            "logistic_delta_learning": {"results": logistic_results},
-        },
+        "experiments": experiments,
     }
-    if pair_results:
-        scores["experiments"]["teacher_pair_success_rate"] = {"results": pair_results}
-
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(scores, indent=2) + "\n")
-    print(json.dumps(scores, indent=2))
+    if args.details:
+        Path(args.details).write_text(json.dumps(details, indent=1) + "\n")
+    summary = {exp: {row: {k: round(v, 6) for k, v in vals.items()} for row, vals in data["results"].items()}
+               for exp, data in experiments.items()}
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":

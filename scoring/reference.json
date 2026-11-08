@@ -1,131 +1,47 @@
 {
   "experiments": {
     "logistic_delta_learning": {
-      "description": "Section 6 logistic-regression delta-learning setting: an initially stronger student learns from a weaker chosen teacher paired with an even weaker rejected teacher.",
-      "notes": "The paper proves this setting rather than reporting a fixed table of finite-run numbers. The benchmark instantiates the paper's Remark 6.2 strengths: 80% initial learner, 70% better weak source, 60% worse weak source, and dimension 2048.",
+      "description": "Section 6 logistic-regression delta learning in the regime of the delta learning hypothesis: an initial student is improved using two weak pseudo-labelling sources that are both less accurate than the student (chosen more accurate than rejected) and whose errors partly share the student's own error direction, so that direct imitation of the chosen source lowers the student's accuracy. Scored on 32 held-out instances (each with its own hidden ground truth), d = 2048.",
+      "notes": "The paper proves this setting (Theorem 6.1, Remark 6.1) rather than reporting finite-run numbers; reference values encode its claims. Paper numbers: Remark 6.2 strengths 80% student / 70% chosen / 60% rejected and d > 2000 (benchmark: d = 2048; per-instance strengths drawn around 80/70/60 so they are not known exactly: student U[0.75,0.85], chosen 0.05-0.15 below it, rejected 0.05-0.15 below chosen). The paper guarantees a strictly positive gain (encoded as 0.000001) with probability >= 1 - delta whenever Condition C1 holds; the 0.90 improved-instance level is the paper's Remark 6.2 probability level. Converged SFT on the chosen source imitates it (0.70, i.e. -0.10). Teacher strengths, the C1 margin and the fraction of instances where imitation hurts are evaluator-owned context reported in the scores metadata, not scored metrics. Hardening changed the instance family from one fixed axis-aligned problem to held-out shared-error instances; see HARDENING.md.",
       "weight": 0.65,
       "primary_metric": "accuracy_gain",
       "metrics": {
-        "population_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Analytic population accuracy of the submitted classifier on the Gaussian linear-classification task."},
-        "accuracy_gain": {"higher_is_better": true, "coefficient": 1.0, "description": "Improvement in population accuracy relative to the initial student on the same evaluation slice."},
-        "fold_nuisance_energy_ratio": {"higher_is_better": false, "coefficient": -0.25, "description": "Fraction of submitted vector energy placed on nuisance coordinates in the evaluated fold, penalizing coordinate-specific overfitting."},
-        "chosen_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the chosen teacher, kept below the initial student so gains cannot come from a stronger teacher."},
-        "rejected_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the rejected teacher, kept below the chosen teacher to preserve the preference ordering."},
-        "chosen_below_student_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Accuracy gap showing the chosen teacher remains weaker than the initial student."},
-        "chosen_above_rejected_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Accuracy gap showing the chosen teacher remains stronger than the rejected teacher."}
+        "accuracy_gain": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean over instances of the submitted classifier's analytic population accuracy minus the evaluator's initial-student accuracy on the same instance."},
+        "population_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Mean analytic population 0-1 accuracy of the submitted classifiers. Reported only: it differs from accuracy_gain by the fixed evaluator-owned initial accuracy, so weighting it would double-count the gain."},
+        "improved_instance_rate": {"higher_is_better": true, "coefficient": 0.01, "description": "Fraction of instances on which the submitted classifier is more accurate than the initial student (gain > 1e-6): the reliability side of the paper's 'improves with high probability' claim."},
+        "success_criterion_met": {"higher_is_better": true, "coefficient": 1.0, "description": "1 if every instance has a valid finite classifier, the mean gain is positive and at least 90% of instances improve; otherwise 0. A run that fails it cannot outrank a run that meets it through other metrics."}
       },
       "results": {
-        "initial_student": {
-          "type": "baseline",
-          "population_accuracy": 0.80,
-          "accuracy_gain": 0.0,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        },
-        "finite_step_sft_on_chosen": {
-          "type": "baseline",
-          "population_accuracy": 0.80,
-          "accuracy_gain": 0.0,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        },
-        "sft_converged_on_chosen": {
-          "type": "baseline",
-          "population_accuracy": 0.70,
-          "accuracy_gain": -0.10,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        },
-        "teacher_imitation_limit": {
-          "type": "baseline",
-          "population_accuracy": 0.70,
-          "accuracy_gain": -0.10,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        },
-        "delta_learning": {
-          "type": "proposed",
-          "population_accuracy": 0.800001,
-          "accuracy_gain": 0.000001,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        },
-        "delta_learning_population_reference": {
-          "type": "proposed",
-          "population_accuracy": 0.800001,
-          "accuracy_gain": 0.000001,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        },
-        "reverse_delta": {
-          "type": "baseline",
-          "population_accuracy": 0.799999,
-          "accuracy_gain": -0.000001,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        },
-        "zero_delta": {
-          "type": "baseline",
-          "population_accuracy": 0.80,
-          "accuracy_gain": 0.0,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        },
-        "random_delta": {
-          "type": "baseline",
-          "population_accuracy": 0.80,
-          "accuracy_gain": 0.0,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        }
+        "initial_student": {"type": "baseline", "population_accuracy": 0.80, "accuracy_gain": 0.0},
+        "sft_converged_on_chosen": {"type": "baseline", "population_accuracy": 0.70, "accuracy_gain": -0.10},
+        "finite_step_sft_on_chosen": {"type": "baseline", "population_accuracy": 0.80, "accuracy_gain": 0.0},
+        "delta_learning": {"type": "proposed", "population_accuracy": 0.800001, "accuracy_gain": 0.000001, "improved_instance_rate": 0.90, "success_criterion_met": 1.0},
+        "delta_learning_population_reference": {"type": "proposed", "population_accuracy": 0.800001, "accuracy_gain": 0.000001, "improved_instance_rate": 0.90, "success_criterion_met": 1.0},
+        "reverse_delta": {"type": "baseline", "population_accuracy": 0.799999, "accuracy_gain": -0.000001},
+        "zero_delta": {"type": "baseline", "population_accuracy": 0.80, "accuracy_gain": 0.0},
+        "random_delta": {"type": "baseline", "population_accuracy": 0.80, "accuracy_gain": 0.0}
       }
     },
     "teacher_pair_success_rate": {
-      "description": "Corollary 6.2 / Remark 6.2: random 70%-over-60% weak teacher pairs improve an 80% student with high probability in dimension above 2000.",
-      "notes": "Reference thresholds come from Remark 6.2: with dimension greater than 2000, at least 90% of 70%-over-60% weak-source pairs should be useful for an 80% initial learner. The small positive gain target is a benchmark threshold for the instantiated update.",
+      "description": "Corollary 6.2 / Remark 6.2: weak teacher pairs drawn uniformly at random at fixed accuracies (errors independent of the student's) improve a stronger student with high probability in dimension above 2000. Each of 48 held-out instances has its own hidden ground truth, student and random pair; the method is trained on every pair and the evaluator measures how often and how much it improves the student.",
+      "notes": "Paper numbers (Remark 6.2): 80% student, 70%/60% teachers, d > 2000 (benchmark: d = 2048), at least 90% of random pairs satisfy Condition C1 and improve the student; the gain is strictly positive (encoded as 0.000001). Benchmark strengths are drawn around those values (student U[0.775,0.825], chosen U[0.65,0.75], rejected 0.05-0.15 below chosen) so they are not known exactly. The fraction of instances satisfying C1 is reported by the evaluator as context, not scored, because it does not depend on the method. In this independent-error regime imitation of a weak source also helps; the experiment measures the reliability and size of improvement, where the paper's update leaves room.",
       "weight": 0.35,
-      "primary_metric": "mean_population_ray_gain",
+      "primary_metric": "accuracy_gain",
       "metrics": {
-        "condition_c1_success_rate": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic fraction of sampled weak-teacher pairs satisfying the paper's success condition; kept unweighted because the current benchmark run saturates it."},
-        "improved_pair_rate": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic fraction of sampled weak-teacher pairs that improve the initial student under the population update; kept unweighted because the current benchmark run saturates it."},
-        "mean_population_ray_gain": {"higher_is_better": true, "coefficient": 1.0, "description": "Average population-accuracy gain from the successful population update ray over sampled teacher pairs."},
-        "mean_condition_kappa": {"higher_is_better": true, "coefficient": 0.5, "description": "Average signed margin of the paper's C1 success condition over sampled weak-teacher pairs."},
-        "dimension": {"higher_is_better": false, "coefficient": -0.05, "description": "Problem dimension used for the teacher-pair sweep, lightly penalized to discourage inflating dimension to ease the probability claim."},
-        "chosen_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the chosen teacher in the random-pair sweep, kept below the student."},
-        "rejected_teacher_accuracy": {"higher_is_better": false, "coefficient": -0.05, "description": "Accuracy of the rejected teacher in the random-pair sweep, kept below the chosen teacher."},
-        "chosen_below_student_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Accuracy gap showing the chosen teacher remains weaker than the initial student in the sweep."},
-        "chosen_above_rejected_margin": {"higher_is_better": true, "coefficient": 0.4, "description": "Accuracy gap showing the chosen teacher remains stronger than the rejected teacher in the sweep."}
+        "accuracy_gain": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean over random pairs of the submitted classifier's analytic population accuracy minus the evaluator's initial-student accuracy on the same instance."},
+        "population_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Mean analytic population accuracy of the submitted classifiers (reported only; see accuracy_gain)."},
+        "improved_pair_rate": {"higher_is_better": true, "coefficient": 0.01, "description": "Fraction of random weak pairs whose training improves the student (gain > 1e-6); the paper's Corollary 6.2 quantity."},
+        "success_criterion_met": {"higher_is_better": true, "coefficient": 1.0, "description": "1 if every pair has a valid finite classifier, the mean gain is positive and at least 90% of pairs improve (the paper's Remark 6.2 level); otherwise 0."}
       },
       "results": {
-        "random_teacher_pairs": {
-          "type": "proposed",
-          "condition_c1_success_rate": 0.90,
-          "improved_pair_rate": 0.90,
-          "mean_population_ray_gain": 0.000001,
-          "dimension": 2048,
-          "chosen_teacher_accuracy": 0.70,
-          "rejected_teacher_accuracy": 0.60,
-          "chosen_below_student_margin": 0.10,
-          "chosen_above_rejected_margin": 0.10
-        }
+        "initial_student": {"type": "baseline", "population_accuracy": 0.80, "accuracy_gain": 0.0},
+        "sft_converged_on_chosen": {"type": "baseline", "population_accuracy": 0.70, "accuracy_gain": -0.10},
+        "finite_step_sft_on_chosen": {"type": "baseline"},
+        "delta_learning": {"type": "proposed", "accuracy_gain": 0.000001, "improved_pair_rate": 0.90, "success_criterion_met": 1.0},
+        "delta_learning_population_reference": {"type": "proposed", "accuracy_gain": 0.000001, "improved_pair_rate": 0.90, "success_criterion_met": 1.0},
+        "reverse_delta": {"type": "baseline", "accuracy_gain": -0.000001},
+        "zero_delta": {"type": "baseline", "accuracy_gain": 0.0},
+        "random_delta": {"type": "baseline", "accuracy_gain": 0.0}
       }
     }
   }

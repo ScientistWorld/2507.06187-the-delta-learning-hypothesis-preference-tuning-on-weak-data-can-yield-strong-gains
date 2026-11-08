@@ -1,37 +1,25 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Run the baselines and the paper's negative controls.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+#   finite_step_sft_on_chosen  logistic SFT on the chosen source's pseudo-labels
+#                              (same optimizer budget as the reference)
+#   reverse_delta              preference for the rejected source (negative delta)
+#   zero_delta                 identical sources (zero delta)
+#   random_delta               random preference direction
+#
+# The evaluator additionally reports two rows it builds itself:
+# initial_student and sft_converged_on_chosen (direct imitation of the chosen
+# source, i.e. converged SFT).
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh
 
 set -e
 
 cd /home/user
 
-python baseline/logistic_sft.py "$@"
-OUTPUT_DIR="checkpoints/logistic_sft"
-while [ "$#" -gt 0 ]; do
-  case "$1" in
-    --output-dir)
-      OUTPUT_DIR="$2"
-      shift 2
-      ;;
-    --output-dir=*)
-      OUTPUT_DIR="${1#*=}"
-      shift
-      ;;
-    *)
-      shift
-      ;;
-  esac
-done
-bash scripts/evaluate.sh "$OUTPUT_DIR/artifacts.json"
+python baseline/logistic_sft.py --name finite_step_sft_on_chosen
+python method/logistic_delta_train.py --name reverse_delta --variant reverse
+python method/logistic_delta_train.py --name zero_delta --variant zero
+python method/logistic_delta_train.py --name random_delta --variant random
+bash scripts/evaluate.sh

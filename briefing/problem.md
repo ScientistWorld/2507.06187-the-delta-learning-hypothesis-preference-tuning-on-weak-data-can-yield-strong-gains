@@ -2,12 +2,26 @@
 
 ## Research Question
 
-Can a learner improve when the available supervision examples are individually weaker than the learner's current capability? The benchmark asks whether training signals can be extracted from weak data without requiring a teacher or dataset whose absolute quality exceeds the learner.
+Can a learner improve when every supervision source available to it is individually weaker than the learner itself? The benchmark asks whether useful training signal can be extracted from two weak pseudo-labelling sources — one known to be better than the other, both worse than the learner — without access to any stronger teacher or to clean labels.
 
 ## Why It Matters
 
-Strong supervision is often expensive, gated, or unavailable. A successful solution would make post-training useful in settings where only weak or noisy supervisors exist.
+Strong supervision is often expensive, gated, or unavailable. If weak sources can still improve a stronger model, post-training becomes possible where only weak or noisy supervisors exist.
+
+## The Setting
+
+Binary linear classification with Gaussian inputs `x ~ N(0, I_d)`, `d = 2048`, and labels `y = 1{<theta_star, x> >= 0}` from an unknown ground-truth separator. Each problem instance provides:
+
+- an initial learner `theta_0` (a linear classifier, roughly 75–85% accurate),
+- a better weak source `theta_c` and a worse weak source `theta_r` (linear classifiers, both less accurate than the learner, `theta_c` more accurate than `theta_r`). They can label any number of fresh Gaussian inputs; for each input the `theta_c` label is the one to be preferred over the `theta_r` label.
+
+The learner's task is to output an improved classifier for every instance. The ground truth `theta_star` and each instance's exact accuracies are not available (train instances include them for development).
+
+Two families of instances are used:
+
+1. **Shared-error sources** — the weak sources share part of the learner's own error pattern (as weaker members of the same model family would). Here simply imitating the better weak source makes the learner worse.
+2. **Independent random sources** — weak-source pairs whose errors are unrelated to the learner's, at fixed nominal strengths around 80% (learner) / 70% / 60%.
 
 ## Success Criteria
 
-A successful system should improve the learner on the target task while using only supervision sources that are weaker than the initial learner. The evaluation must also verify the constraint that those supervision sources are indeed weaker, so improvements cannot be explained by simply imitating a stronger teacher.
+A successful method improves the learner's accuracy on the target task, reliably across instances (at least 90% of instances improved), while using only the weak sources. The sources are fixed by the benchmark and always weaker than the learner, so improvements cannot come from imitating a stronger teacher.

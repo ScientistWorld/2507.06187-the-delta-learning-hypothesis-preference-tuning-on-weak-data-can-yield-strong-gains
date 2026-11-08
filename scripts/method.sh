@@ -1,30 +1,18 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (Section 6 delta learning) on every benchmark instance.
 #
-# This script trains/runs the paper's method using code in method/.
+# Writes checkpoints/delta_learning/ (mini-batch SGD on the naive preference
+# loss, Theorem 6.1 horizon estimated on the train split) and
+# checkpoints/delta_learning_population_reference/ (exact population ray at
+# the same horizon), then scores the visible train slice into scoring/scores.json.
 #
 # Usage:
-#   bash scripts/method.sh
+#   bash scripts/method.sh [extra args for method/logistic_delta_train.py]
 
 set -e
 
 cd /home/user
 
-python method/logistic_delta_train.py "$@"
-OUTPUT_DIR="checkpoints/logistic_delta"
-while [ "$#" -gt 0 ]; do
-  case "$1" in
-    --output-dir)
-      OUTPUT_DIR="$2"
-      shift 2
-      ;;
-    --output-dir=*)
-      OUTPUT_DIR="${1#*=}"
-      shift
-      ;;
-    *)
-      shift
-      ;;
-  esac
-done
-bash scripts/evaluate.sh "$OUTPUT_DIR/artifacts.json"
+python method/logistic_delta_train.py --name delta_learning --variant delta "$@"
+python method/logistic_delta_train.py --name delta_learning_population_reference --variant population "$@"
+bash scripts/evaluate.sh
