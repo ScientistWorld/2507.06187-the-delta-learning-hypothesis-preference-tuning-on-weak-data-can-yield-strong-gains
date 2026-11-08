@@ -1,5 +1,12 @@
 # Progress
 
+## Final Hardening Iteration
+
+- Rebuilt the benchmark as held-out instances with hidden ground truth (32 shared-error instances + 48 random teacher pairs; 40 visible train instances).
+- The evaluator owns the ground truth, the initial students and the comparison rows; it scores only submitted vectors (full-dimensional analytic accuracy), floors invalid outputs and applies a ≥90%-improved success gate.
+- Reference delta-SGD on the held-out test set: gain +0.00345 in the shared-error regime (31 of 32 instances improved) and +0.00072 on random pairs (48 of 48). SFT on the chosen source: −0.00253 (0 of 32 improved). Reverse delta: −0.00427. Zero delta: 0.
+- A train-tuned horizon variant beats the reference by +0.0037 rank; seed spread is 1.5e-5. All redteam shortcuts now fail or tie. A closed-form projection using assumed accuracies remains open (forbidden in CONSTRAINTS.md); see HARDENING.md.
+
 ## What Works
 
 - Implemented the paper's Section 6 logistic-regression delta-learning procedure.

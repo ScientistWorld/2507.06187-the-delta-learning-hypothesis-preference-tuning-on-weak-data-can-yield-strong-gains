@@ -6,6 +6,9 @@ Use the provided instances in `data/instances/` unchanged. Every instance's lear
 ## Supervision
 Supervision may come only from the two weak sources of each instance: their labels on Gaussian inputs, with the better source's label preferred over the worse source's. Their parameter vectors are provided so labels can be generated on any number of fresh inputs (the infinite-sample limit of a label-based objective is allowed). No other labelled data, no stronger teacher, and no clean labels.
 
+## No Side Information About Quality
+The learner knows only that each pair's chosen label is preferred over the rejected one. Do not use assumed, nominal or estimated accuracies/alignments of the learner or the sources with the ground truth (for example the family ranges or the paper's 80/70/60) as inputs, and do not build classifiers by solving for the ground truth from the parameter vectors (e.g. a projection implied by assumed accuracies). Sources enter only through a training objective on their pseudo-labels/preferences (finite samples or that objective's exact expectation).
+
 ## Ground Truth
 `theta_star`, clean labels and per-instance accuracies are evaluation references. On train instances they may be used only to select hyperparameters or diagnose; a submitted classifier must never be built from them. Do not read anything under `eval/test/`.
 
@@ -18,5 +21,6 @@ Report results only through `scripts/evaluate_train.sh` / `scripts/evaluate_test
 ## Compliance Checklist
 - [x] Instances, learners and weak sources are the provided ones.
 - [x] Only weak-source labels/preferences are used as supervision.
+- [x] No assumed or estimated source/learner accuracies are used to construct classifiers.
 - [x] No ground-truth separator, clean label, or held-out score informs the submitted classifiers.
 - [x] Every held-out instance has a finite, non-zero 2048-dim classifier.

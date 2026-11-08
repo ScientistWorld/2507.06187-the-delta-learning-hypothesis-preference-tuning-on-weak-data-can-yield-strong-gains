@@ -1,27 +1,9 @@
 # Train/Test Evaluation Design Notes
 
-## Checks Performed
+(Rewritten in the final hardening iteration; the earlier coordinate-fold design was removed. See HARDENING.md.)
 
-- Read `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` side by side. The train script calls `eval/train/evaluate.py` and writes `scoring/scores_train.json`; the test script calls `eval/test/evaluate.py`, writes `scoring/scores_test.json`, and marks the held-out slice through evaluator metadata.
-- Read both split evaluators. They enumerate supplied artifact paths or `checkpoints/*/artifacts.json`, read saved vectors and pair-sweep records, and do not import or execute `method/`.
-- Grepped for train/test cross-imports, hardcoded `METHOD_NAME` defaults, score-stub paths, and paper-agreement metric names. No cross-imports or hardcoded method defaults were found.
-- Checked that `scoring/scores_train.json` and `scoring/scores_test.json` do not exist.
-- Ran static-only validation: `bash -n` for both split scripts, JSON parsing for `scoring/reference.json`, and Python bytecode compilation for the two split evaluators.
-
-## Changes Made
-
-- Added `fold_nuisance_energy_ratio` to both `eval/train/evaluate.py` and `eval/test/evaluate.py`.
-  - The train slice measures energy on the visible nuisance coordinate fold.
-  - The test slice measures energy on the complementary held-out nuisance fold.
-  - This makes coordinate-specific metric gaming visible: a method that suppresses only visible nuisance dimensions can improve train scores while regressing on test.
-- Added vector length validation in both split evaluators so malformed artifacts fail clearly instead of producing partial or misleading fold scores.
-- Added fold metadata for signal and nuisance coordinate counts to both split evaluators.
-- Updated `scoring/reference.json` so every metric with a nonzero coefficient has `higher_is_better`, `coefficient`, and `description`.
-- Added the new nuisance-energy constraint metric to the `logistic_delta_learning` experiment without modifying the existing reference result values.
-- Removed generated `__pycache__` artifacts from `eval/` and `scoring/`.
-
-## Runtime Concerns For Next Iteration
-
-- The new split metric is emitted by `eval/train/` and `eval/test/`. The legacy monolithic `eval/logistic_delta_eval.py` used by `scripts/evaluate.sh` was outside this edit scope and does not currently emit `fold_nuisance_energy_ratio`; the runner should decide whether the legacy path needs to remain schema-complete with the split path.
-- The coordinate split keeps all signal coordinates in both train and test, then splits nuisance coordinates. That is intentional for this sparse logistic setup: accuracy remains scientifically meaningful while the nuisance-energy metric detects overfitting to visible coordinates.
-- The teacher-pair split uses even/odd records from the saved sweep. If future artifacts omit raw `pair_sweep.records`, both slices fall back to aggregate rates and train/test become identical for that experiment; runner validation should prefer artifacts with records present.
+- **Instances.** Each instance has its own dense random ground truth `theta_star` (d = 2048), an initial student and two weak sources. Experiment `logistic_delta_learning` uses sources that share part of the student's error direction (loading U[0.65, 0.85]); `teacher_pair_success_rate` uses random independent pairs (Corollary 6.2). Strengths are drawn around 80/70/60.
+- **Train split.** 16 + 24 instances in `data/instances/train.json`, public seed, theta_star included (`data/build_train_instances.py`).
+- **Test split.** 32 + 48 instances. Ground truth only in `eval/test/test_instances.json` (built with a 128-bit hidden seed by `eval/test/build_test_instances.py`). Public inputs are in `data/instances/test_inputs.json`.
+- **Evaluators.** `eval/train/evaluate.py` and `eval/test/evaluate.py` are separate, stdlib-only files with no shared code; neither imports `method/`, and `eval/test` imports nothing from `data/`. Each scores every `checkpoints/<name>/` holding `outputs_{train,test}.json`. Rows: evaluator-owned `initial_student` and `sft_converged_on_chosen`, plus one row per method directory. Missing/invalid outputs → failed row with floor values.
+- **Metrics.** Full-dimensional analytic population accuracy. `accuracy_gain` (1.0), `population_accuracy` (0), improved rate (0.01), `success_criterion_met` gate (1.0: valid, mean gain > 0, ≥ 90% improved). Context (source strengths, C1 fraction, imitation-hurts fraction) goes in `_metadata.instance_context`.

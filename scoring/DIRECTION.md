@@ -16,5 +16,6 @@ Where the paper's method leaves room:
 
 ## Out of Bounds
 - Using the ground-truth separator, clean labels or held-out scores to build or tune classifiers.
+- Closed-form combinations of the learner and source vectors driven by assumed source accuracies (side information the setting does not provide), instead of learning from the pairs.
 - Replacing the weak sources with stronger teachers or editing the instances.
 - Altering the evaluator or the comparison rows.

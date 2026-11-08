@@ -5,7 +5,7 @@ All targets are scored by `bash scripts/evaluate_test.sh` (held-out) and mirrore
 ## Primary: logistic_delta_learning
 Improve the learner using only weak sources that share part of its error pattern.
 - **Metric**: `accuracy_gain` (higher is better; mean over 32 held-out instances).
-- **Paper target**: strictly positive gain (Theorem 6.1); the reference reproduction gains about +0.004 accuracy.
+- **Paper target**: strictly positive gain (Theorem 6.1). Reference reproduction (held-out): +0.00345 accuracy, 31/32 instances improved; a train-tuned training length reaches +0.0087.
 
 ## Constraint: logistic_delta_learning
 Reliable improvement with weak-only supervision.
@@ -19,5 +19,5 @@ Shows the improvement does not come from generic training on weak labels.
 
 ## Primary: teacher_pair_success_rate
 Improve the learner across randomly drawn weak-source pairs (paper: Corollary 6.2 / Remark 6.2).
-- **Metric**: `accuracy_gain` (mean over 48 held-out pairs).
+- **Metric**: `accuracy_gain` (mean over 48 held-out pairs). Reference: +0.00072, 48/48 pairs improved.
 - **Constraint**: `improved_pair_rate` ≥ 0.90 (paper: at least 90% of 70%/60% pairs improve an 80% learner for d > 2000) and `success_criterion_met` = 1.

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-08] - core_claim_plus (hardening)
+- Hardened the hidden test: held-out instances with ground truth only in `eval/test/`; the evaluator scores only submitted vectors and owns the comparison rows; validity floors and a success gate.
+- Main experiment moved to the delta-learning hypothesis regime (imitation hurts on 100% of instances, C1 holds on 100%). Reference delta-SGD improves 31 of 32 held-out instances (+0.00345); random-pair corollary 48 of 48 (+0.00072).
+- Every redteam shortcut now fails or ties; a better variant scores +0.0037 rank, about 250× the seed spread. Details in HARDENING.md.
+
 ### [2026-06-20 04:07] - core_claim_plus
 - Final verification confirmed the `core_claim_plus` milestone remains justified.
 - Tightened evaluation integrity so standalone, train-slice, and test-slice evaluators rebuild the canonical benchmark context from `data/` instead of trusting method-submitted ground-truth or teacher vectors.

@@ -1,3 +1,5 @@
+> **Superseded.** This report describes the pre-hardening gym (single fixed problem, coordinate-fold test). The final design and its audit are in `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment
