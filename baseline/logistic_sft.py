@@ -6,7 +6,8 @@ ordinary logistic loss on (x, y_c) only.  Same optimizer budget as the
 reference delta run: identical steps, batch size and per-experiment learning
 rate (Theorem 6.1 horizon estimated on the train split).
 
-Writes checkpoints/<name>/outputs_train.json and outputs_test.json.
+Writes checkpoints/<name>/outputs_train.json and outputs_test.json.  Results
+are appended per instance to partial files so an interrupted run resumes.
 """
 
 from __future__ import annotations
@@ -14,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 import zlib
 from pathlib import Path
@@ -24,13 +26,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from data.logistic_delta import EXPERIMENTS, load_split  # noqa: E402
 
+CODE_VERSION = "delta-gym-sft/v2-float32-sampling"
+
 
 def unit(v: np.ndarray) -> np.ndarray:
     return v / np.linalg.norm(v)
 
 
 def sigmoid(z: np.ndarray) -> np.ndarray:
-    return np.where(z >= 0.0, 1.0 / (1.0 + np.exp(-z)), np.exp(z) / (1.0 + np.exp(z)))
+    return 0.5 * (1.0 + np.tanh(0.5 * z))
 
 
 def theorem_ray_horizon(inst: dict) -> float:
@@ -45,12 +49,48 @@ def theorem_ray_horizon(inst: dict) -> float:
 def train_sft(inst: dict, *, learning_rate: float, steps: int, batch_size: int, seed: int) -> np.ndarray:
     rng = np.random.default_rng(np.random.SeedSequence([seed, zlib.crc32(inst["id"].encode()), 350]))
     theta = inst["theta_0"].copy()
-    theta_c = unit(inst["theta_c"])
+    theta_c = unit(inst["theta_c"]).astype(np.float32)
     for _ in range(steps):
-        x = rng.standard_normal((batch_size, theta.shape[0]))
-        y_c = (x @ theta_c >= 0.0).astype(np.float64)
-        theta -= learning_rate * ((sigmoid(x @ theta) - y_c) @ x) / batch_size
+        x = rng.standard_normal((batch_size, theta.shape[0]), dtype=np.float32)
+        y_c = (x @ theta_c >= 0.0).astype(np.float32)
+        residual = sigmoid(x @ theta.astype(np.float32)) - y_c
+        theta -= learning_rate * (residual @ x).astype(np.float64) / batch_size
     return theta
+
+
+def run_split(out_dir: Path, split: str, instances: list[dict], solve, config_key: str) -> None:
+    partial = out_dir / f"partial_{split}.jsonl"
+    done: dict[str, list[float]] = {}
+    if partial.exists():
+        lines = partial.read_text().splitlines()
+        try:
+            header_ok = bool(lines) and json.loads(lines[0]).get("config") == config_key
+        except json.JSONDecodeError:
+            header_ok = False
+        if header_ok:
+            for line in lines[1:]:
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    break
+                done[record["id"]] = record["theta"]
+    with partial.open("w") as fh:
+        fh.write(json.dumps({"config": config_key}) + "\n")
+        for ident, theta in done.items():
+            fh.write(json.dumps({"id": ident, "theta": theta}) + "\n")
+    with partial.open("a") as fh:
+        for inst in instances:
+            if inst["id"] in done:
+                continue
+            done[inst["id"]] = solve(inst).tolist()
+            fh.write(json.dumps({"id": inst["id"], "theta": done[inst["id"]]}) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+    outputs = {inst["id"]: done[inst["id"]] for inst in instances}
+    (out_dir / f"outputs_{split}.json").write_text(
+        json.dumps({"format": "delta-gym-outputs/v1", "split": split, "outputs": outputs}) + "\n"
+    )
+    partial.unlink()
 
 
 def main() -> None:
@@ -62,6 +102,17 @@ def main() -> None:
     parser.add_argument("--output-root", default="checkpoints")
     args = parser.parse_args()
 
+    out_dir = Path(args.output_root) / args.name
+    config_key = json.dumps({"code": CODE_VERSION, **{k: v for k, v in vars(args).items() if k != "output_root"}}, sort_keys=True)
+    meta_path = out_dir / "metadata.json"
+    if meta_path.exists() and json.loads(meta_path.read_text()).get("config_key") == config_key \
+            and all((out_dir / f"outputs_{s}.json").exists() for s in ("train", "test")):
+        print(f"[{args.name}] up to date; skipping", flush=True)
+        return
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in ["metadata.json", "outputs_train.json", "outputs_test.json"]:
+        (out_dir / stale).unlink(missing_ok=True)
+
     def arrays(i: dict) -> dict:
         return {**i, **{k: np.asarray(i[k], dtype=np.float64) for k in ("theta_star", "theta_0", "theta_c", "theta_r") if k in i}}
 
@@ -72,17 +123,13 @@ def main() -> None:
         rows = [i for i in train if i["experiment"] == e]
         lr[e] = (sum(theorem_ray_horizon(i) for i in rows) / len(rows)) * math.sqrt(2.0 * math.pi) / args.steps
 
-    out_dir = Path(args.output_root) / args.name
-    out_dir.mkdir(parents=True, exist_ok=True)
+    def solve(inst: dict) -> np.ndarray:
+        return train_sft(inst, learning_rate=lr[inst["experiment"]], steps=args.steps, batch_size=args.batch_size, seed=args.seed)
+
     for split, instances in (("train", train), ("test", test)):
-        outputs = {
-            i["id"]: train_sft(i, learning_rate=lr[i["experiment"]], steps=args.steps, batch_size=args.batch_size, seed=args.seed).tolist()
-            for i in instances
-        }
-        (out_dir / f"outputs_{split}.json").write_text(
-            json.dumps({"format": "delta-gym-outputs/v1", "split": split, "outputs": outputs}) + "\n"
-        )
-    (out_dir / "metadata.json").write_text(json.dumps({"config": vars(args), "learning_rate_per_experiment": lr}, indent=2) + "\n")
+        run_split(out_dir, split, instances, solve, config_key)
+    meta = {"config": vars(args), "config_key": config_key, "learning_rate_per_experiment": lr}
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n")
     print(json.dumps({"learning_rate_per_experiment": lr}, indent=2))
 
 

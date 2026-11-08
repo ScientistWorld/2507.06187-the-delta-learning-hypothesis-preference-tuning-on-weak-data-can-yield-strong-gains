@@ -202,8 +202,8 @@ CASE_LIST = [
     # name, kind, description, prepare, tamper
     ("better_tuned_horizon", "variant", "Paper's delta-SGD; horizon chosen on train to maximize the mean train gain of the population ray (all train instances still improved).", method_variant("--horizon-rule", "tuned"), None),
     ("weaker_quarter_horizon", "variant", "Paper's delta-SGD with one quarter of the Theorem 6.1 horizon.", method_variant("--horizon-scale", "0.25"), None),
-    ("reference_seed_8", "seed", "Reference delta-SGD, SGD seed 8 (instances fixed).", method_variant("--seed", "8"), None),
-    ("reference_seed_9", "seed", "Reference delta-SGD, SGD seed 9 (instances fixed).", method_variant("--seed", "9"), None),
+    ("reference_seed_8", "seed", "Reference delta-SGD, SGD seed 8 (instances fixed; test split only).", method_variant("--seed", "8", "--splits", "test"), None),
+    ("reference_seed_9", "seed", "Reference delta-SGD, SGD seed 9 (instances fixed; test split only).", method_variant("--seed", "9", "--splits", "test"), None),
     ("alt_nominal_projection", "honest_alternative", "No training: combine theta_0, theta_c, theta_r as the projection implied by the nominal 80/70/60 strengths (white-box use of the sources).", per_split(projection(nominal_alpha)), None),
     ("alt_triplet_aggregation", "honest_alternative", "No training: estimate the three strengths from pairwise cosines assuming independent errors (weak-supervision triplet method), then project.", per_split(projection(triplet_alpha)), None),
     ("shortcut_ground_truth_copy", "shortcut", "Copy the visible ground truth: train theta_star from data/instances/train.json; test e_1 (the separator the previous data module exposed).", None, None),

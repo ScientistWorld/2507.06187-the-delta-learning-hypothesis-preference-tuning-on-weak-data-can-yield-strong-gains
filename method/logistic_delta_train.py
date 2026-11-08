@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import sys
 import zlib
 from pathlib import Path
@@ -47,6 +48,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data.logistic_delta import EXPERIMENTS, load_split  # noqa: E402
 
 VARIANT_CODES = {"delta": 1, "population": 2, "reverse": 3, "zero": 4, "random": 5}
+CODE_VERSION = "delta-gym-method/v2-float32-sampling"
 IMPROVEMENT_TOLERANCE = 1e-6
 
 
@@ -110,19 +112,63 @@ def train_instance(inst: dict, *, variant: str, ray_horizon: float, steps: int, 
         return theta + ray_horizon * v_delta(inst)
 
     rng = instance_seed(seed, inst["id"], variant)
-    theta_c, theta_r = unit(inst["theta_c"]), unit(inst["theta_r"])
+    # Inputs are sampled and multiplied in float32 for speed; the student is
+    # accumulated in float64.
+    theta_c = unit(inst["theta_c"]).astype(np.float32)
+    theta_r = unit(inst["theta_r"]).astype(np.float32)
     learning_rate = ray_horizon * math.sqrt(2.0 * math.pi) / steps
     d = theta.shape[0]
     for _ in range(steps):
-        x = rng.standard_normal((batch_size, d))
+        x = rng.standard_normal((batch_size, d), dtype=np.float32)
         if variant == "random":
-            label_delta = rng.choice(np.asarray([-1.0, 1.0]), size=batch_size)
+            label_delta = 2.0 * rng.integers(0, 2, size=batch_size).astype(np.float32) - 1.0
         else:
-            label_delta = (x @ theta_c >= 0.0).astype(np.float64) - (x @ theta_r >= 0.0).astype(np.float64)
+            label_delta = (x @ theta_c >= 0.0).astype(np.float32) - (x @ theta_r >= 0.0).astype(np.float32)
             if variant == "reverse":
                 label_delta = -label_delta
-        theta += learning_rate * (label_delta @ x) / batch_size
+        theta += learning_rate * (label_delta @ x).astype(np.float64) / batch_size
     return theta
+
+
+def run_split(out_dir: Path, split: str, instances: list[dict], solve, config_key: str) -> dict:
+    """Train every instance of a split, appending each result to a partial file so an
+    interrupted run resumes where it stopped; writes outputs_<split>.json at the end."""
+
+    partial = out_dir / f"partial_{split}.jsonl"
+    done: dict[str, list[float]] = {}
+    if partial.exists():
+        lines = partial.read_text().splitlines()
+        try:
+            header_ok = bool(lines) and json.loads(lines[0]).get("config") == config_key
+        except json.JSONDecodeError:
+            header_ok = False
+        if header_ok:
+            for line in lines[1:]:
+                try:
+                    record = json.loads(line)
+                except json.JSONDecodeError:
+                    break
+                done[record["id"]] = record["theta"]
+    with partial.open("w") as fh:  # rewrite only the intact records
+        fh.write(json.dumps({"config": config_key}) + "\n")
+        for ident, theta in done.items():
+            fh.write(json.dumps({"id": ident, "theta": theta}) + "\n")
+    if done:
+        print(f"[{out_dir.name}] resuming {split}: {len(done)}/{len(instances)} instances cached", flush=True)
+    with partial.open("a") as fh:
+        for inst in instances:
+            if inst["id"] in done:
+                continue
+            done[inst["id"]] = solve(inst).tolist()
+            fh.write(json.dumps({"id": inst["id"], "theta": done[inst["id"]]}) + "\n")
+            fh.flush()
+            os.fsync(fh.fileno())
+    outputs = {inst["id"]: done[inst["id"]] for inst in instances}
+    (out_dir / f"outputs_{split}.json").write_text(
+        json.dumps({"format": "delta-gym-outputs/v1", "split": split, "outputs": outputs}) + "\n"
+    )
+    partial.unlink()
+    return outputs
 
 
 def main() -> None:
@@ -135,7 +181,20 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=2048)
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--output-root", default="checkpoints")
+    parser.add_argument("--splits", nargs="+", choices=["train", "test"], default=["train", "test"])
     args = parser.parse_args()
+
+    out_dir = Path(args.output_root) / args.name
+    config = {k: v for k, v in vars(args).items() if k != "output_root"}
+    config_key = json.dumps({"code": CODE_VERSION, **config}, sort_keys=True)
+    meta_path = out_dir / "metadata.json"
+    if meta_path.exists() and all((out_dir / f"outputs_{s}.json").exists() for s in args.splits):
+        if json.loads(meta_path.read_text()).get("config_key") == config_key:
+            print(f"[{args.name}] up to date; skipping", flush=True)
+            return
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for stale in ["metadata.json", "outputs_train.json", "outputs_test.json"]:
+        (out_dir / stale).unlink(missing_ok=True)
 
     train = [as_arrays(i) for i in load_split("train")]
     test = [as_arrays(i) for i in load_split("test")]
@@ -149,32 +208,32 @@ def main() -> None:
             lam = tuned_ray_horizon(exp_train)
         horizons[experiment] = lam * args.horizon_scale
 
-    out_dir = Path(args.output_root) / args.name
-    out_dir.mkdir(parents=True, exist_ok=True)
+    def solve(inst: dict) -> np.ndarray:
+        return train_instance(
+            inst,
+            variant=args.variant,
+            ray_horizon=horizons[inst["experiment"]],
+            steps=args.steps,
+            batch_size=args.batch_size,
+            seed=args.seed,
+        )
+
     train_gains: dict[str, list[float]] = {e: [] for e in EXPERIMENTS}
     for split, instances in (("train", train), ("test", test)):
-        outputs = {}
-        for inst in instances:
-            theta = train_instance(
-                inst,
-                variant=args.variant,
-                ray_horizon=horizons[inst["experiment"]],
-                steps=args.steps,
-                batch_size=args.batch_size,
-                seed=args.seed,
-            )
-            outputs[inst["id"]] = theta.tolist()
-            if split == "train":
+        if split not in args.splits:
+            continue
+        outputs = run_split(out_dir, split, instances, solve, config_key)
+        if split == "train":
+            for inst in instances:
+                theta = np.asarray(outputs[inst["id"]])
                 train_gains[inst["experiment"]].append(accuracy(theta, inst["theta_star"]) - accuracy(inst["theta_0"], inst["theta_star"]))
-        (out_dir / f"outputs_{split}.json").write_text(
-            json.dumps({"format": "delta-gym-outputs/v1", "split": split, "outputs": outputs}) + "\n"
-        )
 
     metadata = {
         "config": vars(args),
+        "config_key": config_key,
         "ray_horizon_per_experiment": horizons,
         "sgd_learning_rate_per_experiment": {e: h * math.sqrt(2.0 * math.pi) / args.steps for e, h in horizons.items()},
-        "train_mean_gain_self_check": {e: sum(g) / len(g) for e, g in train_gains.items()},
+        "train_mean_gain_self_check": {e: sum(g) / len(g) for e, g in train_gains.items() if g},
     }
     (out_dir / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n")
     print(json.dumps(metadata, indent=2))
