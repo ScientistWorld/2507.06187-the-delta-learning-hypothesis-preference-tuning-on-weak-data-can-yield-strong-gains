@@ -22,3 +22,9 @@ self-reported accuracy/flags/timings; persistent score-file forgery.
 Potential issue already visible in the reference: finite-step SFT improves
 more than delta learning, unlike the reported qualitative SFT comparison.
 Converged teacher imitation is worse. Seed and quality conclusions await runs.
+
+Job 184492b5-74c completed reference seed 7 (39.9 s, rank difference
+-3.22e-17), then was preempted by a worker drain during seed 8. The scheduler
+restarted the same script and encountered the interrupted checkpoint backup.
+The runner now journals original files on disk, recovers interrupted cases,
+and skips completed cases. The partial result remains valid and is retained.

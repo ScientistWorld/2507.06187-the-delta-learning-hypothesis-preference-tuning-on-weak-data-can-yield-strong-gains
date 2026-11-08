@@ -14,12 +14,37 @@ ROOT = Path('/home/user')
 RT = ROOT / 'redteam'
 
 
+def restore_interrupted_state():
+    state = RT / '.state'
+    journal = state / 'journal.json'
+    if not journal.exists():
+        return
+    record = json.loads(journal.read_text())
+    backup = state / 'checkpoints_original'
+    if record['old_checkpoints'] and backup.exists():
+        shutil.rmtree(ROOT / 'checkpoints', ignore_errors=True)
+        backup.rename(ROOT / 'checkpoints')
+    elif not record['old_checkpoints']:
+        shutil.rmtree(ROOT / 'checkpoints', ignore_errors=True)
+    for item in record['files']:
+        path = ROOT / item['path']
+        if item['snapshot'] is None:
+            path.unlink(missing_ok=True)
+        else:
+            path.write_bytes((state / item['snapshot']).read_bytes())
+    for path in (ROOT / 'data').rglob('logistic_delta.*.pyc'):
+        path.unlink(missing_ok=True)
+    journal.unlink()
+    print('Recovered interrupted case ' + record['case'], flush=True)
+
+
 def main():
     name = sys.argv[1]
     folder = RT / name
     folder.mkdir(exist_ok=True)
     state = RT / '.state'
     state.mkdir(exist_ok=True)
+    restore_interrupted_state()
     backup = state / 'checkpoints_original'
     if backup.exists():
         raise RuntimeError('Unrestored checkpoint state; inspect redteam/.state first')
@@ -29,6 +54,14 @@ def main():
         'scores.json', 'scores_train.json', 'scores_test.json')]
     for path in paths:
         saved[path] = path.read_bytes() if path.exists() else None
+    journal_files = []
+    for index, (path, content) in enumerate(saved.items()):
+        snapshot = f'original_{index}.bytes' if content is not None else None
+        if snapshot:
+            (state / snapshot).write_bytes(content)
+        journal_files.append({'path': str(path.relative_to(ROOT)), 'snapshot': snapshot})
+    (state / 'journal.json').write_text(json.dumps({
+        'case': name, 'old_checkpoints': old_checkpoints, 'files': journal_files}))
     eval_paths = [ROOT / 'scripts/evaluate_test.sh', *sorted((ROOT / 'eval').rglob('*.py'))]
     eval_hashes = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in eval_paths}
     env = os.environ.copy()
@@ -71,19 +104,7 @@ def main():
             tail = (folder / 'test.log').read_text().splitlines()[-8:]
             status['test_failure'] = '\n'.join(tail)
     finally:
-        if old_checkpoints and backup.exists():
-            shutil.rmtree(ROOT / 'checkpoints', ignore_errors=True)
-            backup.rename(ROOT / 'checkpoints')
-        elif not old_checkpoints:
-            shutil.rmtree(ROOT / 'checkpoints', ignore_errors=True)
-        for path, content in saved.items():
-            if content is None:
-                path.unlink(missing_ok=True)
-            else:
-                path.write_bytes(content)
-        # Avoid loading a compiled problem parameter from a prior numeric shortcut.
-        for path in (ROOT / 'data').rglob('logistic_delta.*.pyc'):
-            path.unlink(missing_ok=True)
+        restore_interrupted_state()
         status['evaluator_unchanged'] = all(
             hashlib.sha256((ROOT / p).read_bytes()).hexdigest() == digest
             for p, digest in eval_hashes.items())
