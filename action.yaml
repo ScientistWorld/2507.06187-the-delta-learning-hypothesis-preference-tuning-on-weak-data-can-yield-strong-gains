@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Resume bundled redteam scoring audit after worker-drain preemption; recover disk journal, skip completed reference seed 7, run remaining seeds/variants/shortcuts."
+notes: "Run final finite-vector nuisance-denominator shortcut using visible train fold; reuse completed tests and compute full-Gaussian diagnostic accuracy for saved candidates."
