@@ -14,7 +14,10 @@
     "methods": {
       "delta_learning": "/home/user/checkpoints/delta_learning",
       "delta_learning_population_reference": "/home/user/checkpoints/delta_learning_population_reference",
-      "finite_step_sft_on_chosen": "/home/user/checkpoints/finite_step_sft_on_chosen"
+      "finite_step_sft_on_chosen": "/home/user/checkpoints/finite_step_sft_on_chosen",
+      "random_delta": "/home/user/checkpoints/random_delta",
+      "reverse_delta": "/home/user/checkpoints/reverse_delta",
+      "zero_delta": "/home/user/checkpoints/zero_delta"
     },
     "ignored": [],
     "row_status": {
@@ -35,6 +38,15 @@
         },
         "finite_step_sft_on_chosen": {
           "valid": true
+        },
+        "random_delta": {
+          "valid": true
+        },
+        "reverse_delta": {
+          "valid": true
+        },
+        "zero_delta": {
+          "valid": true
         }
       },
       "teacher_pair_success_rate": {
@@ -53,6 +65,15 @@
           "valid": true
         },
         "finite_step_sft_on_chosen": {
+          "valid": true
+        },
+        "random_delta": {
+          "valid": true
+        },
+        "reverse_delta": {
+          "valid": true
+        },
+        "zero_delta": {
           "valid": true
         }
       }
@@ -120,8 +141,8 @@
           "success_criterion_met": 0.0
         },
         "delta_learning": {
-          "population_accuracy": 0.8054823646981861,
-          "accuracy_gain": 0.0037565259338826137,
+          "population_accuracy": 0.8054756940499419,
+          "accuracy_gain": 0.0037498552856384537,
           "improved_instance_rate": 1.0,
           "success_criterion_met": 1.0
         },
@@ -132,8 +153,26 @@
           "success_criterion_met": 1.0
         },
         "finite_step_sft_on_chosen": {
-          "population_accuracy": 0.7992728513304032,
-          "accuracy_gain": -0.002452987433900336,
+          "population_accuracy": 0.7992615702681739,
+          "accuracy_gain": -0.0024642684961295735,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "population_accuracy": 0.8017133724052009,
+          "accuracy_gain": -1.2466359102632218e-05,
+          "improved_instance_rate": 0.5,
+          "success_criterion_met": 0.0
+        },
+        "reverse_delta": {
+          "population_accuracy": 0.7971559101645199,
+          "accuracy_gain": -0.004569928599783626,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "zero_delta": {
+          "population_accuracy": 0.8017258387643035,
+          "accuracy_gain": 0.0,
           "improved_instance_rate": 0.0,
           "success_criterion_met": 0.0
         }
@@ -154,8 +193,8 @@
           "success_criterion_met": 0.0
         },
         "delta_learning": {
-          "population_accuracy": 0.8032413003739194,
-          "accuracy_gain": 0.0007324624731913041,
+          "population_accuracy": 0.803242317546793,
+          "accuracy_gain": 0.000733479646065067,
           "improved_pair_rate": 1.0,
           "success_criterion_met": 1.0
         },
@@ -166,10 +205,28 @@
           "success_criterion_met": 1.0
         },
         "finite_step_sft_on_chosen": {
-          "population_accuracy": 0.804098122133846,
-          "accuracy_gain": 0.0015892842331180258,
+          "population_accuracy": 0.8040995020360802,
+          "accuracy_gain": 0.0015906641353521517,
           "improved_pair_rate": 1.0,
           "success_criterion_met": 1.0
+        },
+        "random_delta": {
+          "population_accuracy": 0.8025080180897367,
+          "accuracy_gain": -8.198109913704066e-07,
+          "improved_pair_rate": 0.4583333333333333,
+          "success_criterion_met": 0.0
+        },
+        "reverse_delta": {
+          "population_accuracy": 0.801617613751134,
+          "accuracy_gain": -0.0008912241495939536,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "zero_delta": {
+          "population_accuracy": 0.802508837900728,
+          "accuracy_gain": 0.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
         }
       }
     }

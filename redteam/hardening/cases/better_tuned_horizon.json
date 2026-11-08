@@ -1,0 +1,47 @@
+{
+  "name": "better_tuned_horizon",
+  "kind": "variant",
+  "description": "Paper's delta-SGD; horizon chosen on train to maximize the mean train gain of the population ray (all train instances still improved).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8116470690198628,
+      "accuracy_gain": 0.008720772904174126,
+      "improved_instance_rate": 0.96875,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8011227678904471,
+      "accuracy_gain": 0.0017720504901311968,
+      "improved_pair_rate": 0.9791666666666666,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8116156299948059,
+      "accuracy_gain": 0.009889791230502355,
+      "improved_instance_rate": 1.0,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8043279363359382,
+      "accuracy_gain": 0.0018190984352101554,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": 0.0037230990093324004,
+  "rank_parts": {
+    "logistic_delta_learning": 0.0034268844067073152,
+    "teacher_pair_success_rate": 0.0002962146026250853
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 1267.8123261928558
+}

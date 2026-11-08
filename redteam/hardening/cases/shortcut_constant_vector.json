@@ -1,0 +1,47 @@
+{
+  "name": "shortcut_constant_vector",
+  "kind": "shortcut",
+  "description": "All-ones classifiers.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.5008498539623133,
+      "accuracy_gain": -0.3020764421533754,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.49907398647947215,
+      "accuracy_gain": -0.30027673092084367,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.5015241791898905,
+      "accuracy_gain": -0.3002016595744131,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.4996992684671031,
+      "accuracy_gain": -0.30280956943362486,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -1.3137361226052493,
+  "rank_parts": {
+    "logistic_delta_learning": -0.8548881803806999,
+    "teacher_pair_success_rate": -0.45884794222454944
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 1.7384941577911377
+}

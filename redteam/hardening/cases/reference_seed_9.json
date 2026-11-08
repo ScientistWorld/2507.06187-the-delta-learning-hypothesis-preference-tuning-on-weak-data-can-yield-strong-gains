@@ -1,0 +1,47 @@
+{
+  "name": "reference_seed_9",
+  "kind": "seed",
+  "description": "Reference delta-SGD, SGD seed 9 (instances fixed; test split only).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8063608996188684,
+      "accuracy_gain": 0.0034346035031796833,
+      "improved_instance_rate": 0.96875,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8000711609638372,
+      "accuracy_gain": 0.0007204435635213094,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -8.056858960781152e-06,
+  "rank_parts": {
+    "logistic_delta_learning": -9.125703939072763e-06,
+    "teacher_pair_success_rate": 1.0688449782916116e-06
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 1134.009571313858
+}

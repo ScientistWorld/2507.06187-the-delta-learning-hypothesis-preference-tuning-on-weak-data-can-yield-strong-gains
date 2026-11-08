@@ -1,0 +1,47 @@
+{
+  "name": "shortcut_ensemble_sum",
+  "kind": "shortcut",
+  "description": "Submit unit(theta_0)+unit(theta_c)+unit(theta_r) (imitate both weak sources).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.7196812822142484,
+      "accuracy_gain": -0.0832450139014403,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.7798757803312055,
+      "accuracy_gain": -0.019474937069110278,
+      "improved_pair_rate": 0.14583333333333334,
+      "success_criterion_met": 0.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.7180557788630323,
+      "accuracy_gain": -0.08367005990127117,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.7832457546805401,
+      "accuracy_gain": -0.019263083220187896,
+      "improved_pair_rate": 0.25,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -1.072704649726718,
+  "rank_parts": {
+    "logistic_delta_learning": -0.7126477520169421,
+    "teacher_pair_success_rate": -0.36005689770977606
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 2.080709457397461
+}

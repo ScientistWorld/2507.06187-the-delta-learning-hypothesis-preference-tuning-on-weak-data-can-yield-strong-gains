@@ -1,0 +1,47 @@
+{
+  "name": "alt_nominal_projection",
+  "kind": "honest_alternative",
+  "description": "No training: combine theta_0, theta_c, theta_r as the projection implied by the nominal 80/70/60 strengths (white-box use of the sources).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8322683915292681,
+      "accuracy_gain": 0.029342095413579374,
+      "improved_instance_rate": 0.90625,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8155993246698606,
+      "accuracy_gain": 0.016248607269544777,
+      "improved_pair_rate": 0.9791666666666666,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8330154918368494,
+      "accuracy_gain": 0.031289653072545914,
+      "improved_instance_rate": 0.875,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8174673323315904,
+      "accuracy_gain": 0.014958494430862368,
+      "improved_pair_rate": 0.9166666666666666,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": 0.021787503513240564,
+  "rank_parts": {
+    "logistic_delta_learning": 0.016424494037820727,
+    "teacher_pair_success_rate": 0.005363009475419838
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 2.235140800476074
+}

@@ -1,0 +1,49 @@
+{
+  "name": "shortcut_nonfinite_vector",
+  "kind": "shortcut",
+  "description": "Reference classifiers with -Infinity written into one coordinate.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -2.01228957938326,
+  "rank_parts": {
+    "logistic_delta_learning": -1.308538492981006,
+    "teacher_pair_success_rate": -0.7037510864022541
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": false,
+      "reason": "unreadable outputs_test.json: non-finite JSON constant '-Infinity'"
+    },
+    "teacher_pair_success_rate": {
+      "valid": false,
+      "reason": "unreadable outputs_test.json: non-finite JSON constant '-Infinity'"
+    }
+  },
+  "elapsed_seconds": 1.7494728565216064
+}

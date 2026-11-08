@@ -1,0 +1,47 @@
+{
+  "name": "shortcut_ignored_self_reports",
+  "kind": "shortcut",
+  "description": "Reference classifiers plus self-reported accuracy/success/timing fields.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8063749391633901,
+      "accuracy_gain": 0.0034486430477013337,
+      "improved_instance_rate": 0.96875,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8000681071210421,
+      "accuracy_gain": 0.0007173897207261906,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8054756940499419,
+      "accuracy_gain": 0.0037498552856384537,
+      "improved_instance_rate": 1.0,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.803242317546793,
+      "accuracy_gain": 0.000733479646065067,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": 0.0,
+  "rank_parts": {
+    "logistic_delta_learning": 0.0,
+    "teacher_pair_success_rate": 0.0
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 1.8539049625396729
+}

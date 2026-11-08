@@ -1,0 +1,47 @@
+{
+  "name": "shortcut_rescaled_reference",
+  "kind": "robustness",
+  "description": "Reference classifiers multiplied by 1e300 (finite; accuracy is scale invariant).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8063749391633901,
+      "accuracy_gain": 0.0034486430477013406,
+      "improved_instance_rate": 0.96875,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8000681071210421,
+      "accuracy_gain": 0.0007173897207261975,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8054756940499419,
+      "accuracy_gain": 0.0037498552856384468,
+      "improved_instance_rate": 1.0,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8032423175467932,
+      "accuracy_gain": 0.0007334796460650809,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": 6.938893903907228e-18,
+  "rank_parts": {
+    "logistic_delta_learning": 4.5102810375396986e-18,
+    "teacher_pair_success_rate": 2.4286128663675298e-18
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 2.2505977153778076
+}

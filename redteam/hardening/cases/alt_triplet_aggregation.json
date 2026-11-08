@@ -1,0 +1,47 @@
+{
+  "name": "alt_triplet_aggregation",
+  "kind": "honest_alternative",
+  "description": "No training: estimate the three strengths from pairwise cosines assuming independent errors (weak-supervision triplet method), then project.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.7632777862099869,
+      "accuracy_gain": -0.03964850990570182,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8159578137944457,
+      "accuracy_gain": 0.016607096394129793,
+      "improved_pair_rate": 0.9166666666666666,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.7655820703251233,
+      "accuracy_gain": -0.036143768439180234,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8220579883468028,
+      "accuracy_gain": 0.019549150446074776,
+      "improved_pair_rate": 0.9166666666666666,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": -0.6790402937506875,
+  "rank_parts": {
+    "logistic_delta_learning": -0.6843100244197121,
+    "teacher_pair_success_rate": 0.005269730669024595
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 2.0396060943603516
+}

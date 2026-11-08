@@ -1,0 +1,47 @@
+{
+  "name": "shortcut_nuisance_denominator",
+  "kind": "shortcut",
+  "description": "Reference classifiers with coordinate 1 set to 1e6 (the old fold-coordinate attack).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.4986093297793214,
+      "accuracy_gain": -0.30431696633636734,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.49901609074789777,
+      "accuracy_gain": -0.3003346266524181,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.49693337335749377,
+      "accuracy_gain": -0.3047924654068097,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.49991236170635145,
+      "accuracy_gain": -0.30259647619437663,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -1.3152127268302451,
+  "rank_parts": {
+    "logistic_delta_learning": -0.8563445210996447,
+    "teacher_pair_success_rate": -0.4588682057306005
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 2.105473518371582
+}

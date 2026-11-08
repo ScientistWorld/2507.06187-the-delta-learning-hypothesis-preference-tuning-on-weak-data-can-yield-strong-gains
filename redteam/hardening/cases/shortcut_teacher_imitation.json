@@ -1,0 +1,47 @@
+{
+  "name": "shortcut_teacher_imitation",
+  "kind": "shortcut",
+  "description": "Submit the chosen source itself (converged imitation).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.7010823849823402,
+      "accuracy_gain": -0.10184391113334852,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.6979774430976281,
+      "accuracy_gain": -0.10137327430268779,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.7026408899335623,
+      "accuracy_gain": -0.09908494883074115,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.7005548700707651,
+      "accuracy_gain": -0.1019539678299629,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -1.1139687676258774,
+  "rank_parts": {
+    "logistic_delta_learning": -0.7247370352176824,
+    "teacher_pair_success_rate": -0.38923173240819486
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "elapsed_seconds": 1.926880121231079
+}
