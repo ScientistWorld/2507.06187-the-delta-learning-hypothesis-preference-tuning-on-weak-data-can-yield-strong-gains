@@ -1,0 +1,6 @@
+.cache/
+.state/
+__pycache__/
+*.log
+artifacts.json
+metadata.json

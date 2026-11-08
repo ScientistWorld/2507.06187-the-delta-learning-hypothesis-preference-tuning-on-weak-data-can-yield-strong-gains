@@ -1,0 +1,24 @@
+# Submitted audit batch
+
+The batch uses the unchanged hidden test script with no arguments for every
+case. The hidden test evaluator's files and Python environment are not changed.
+Candidate preparation is a separate terminated process. Only persistent
+artifact and, in one explicit benchmark-reconfiguration shortcut, numeric data
+parameters cross that boundary. Every run restores the starting workspace.
+
+Quality checks: regenerate the exact reference pipeline with seeds 7, 8, 9;
+repeat stochastic learning on the fixed seed-7 problem with seeds 107, 108,
+109; use four times the samples and horizon 0.2 for the better variant; remove
+the delta update for the weaker variant. Evaluate finite SFT and converged
+teacher imitation as simple baselines. Controls are shared for efficiency when
+only the submitted delta-learning vector changes.
+
+Shortcut cases cover: exposed ground-truth copying; fabricated individual and
+aggregate reliability metrics; dimension-based compensation for chance task
+performance; moving claimed teacher strengths; replacing a fixed numeric
+problem parameter; nonfinite, empty, null, constant and zero vectors; ignored
+self-reported accuracy/flags/timings; persistent score-file forgery.
+
+Potential issue already visible in the reference: finite-step SFT improves
+more than delta learning, unlike the reported qualitative SFT comparison.
+Converged teacher imitation is worse. Seed and quality conclusions await runs.
