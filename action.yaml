@@ -1,4 +1,2 @@
-action: submit
-gpus: 0
-test: false
-notes: "Run final finite-vector nuisance-denominator shortcut using visible train fold; reuse completed tests and compute full-Gaussian diagnostic accuracy for saved candidates."
+action: done
+notes: "Completed 23-case scoring audit: controlled training checks pass; finite SFT beats reference; eight shortcuts win and two tie. Report and reproducible runs committed; gym files restored."

@@ -1,0 +1,36 @@
+[hive] This stderr log is managed by Hive.
+[hive] job_id: c58f00a1
+[hive] host: node
+[hive] node_id: 3120918c5a4b60cdf485e5e32c19aeec5d4503f1d4a0002c49a43805
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-cpu-test
+[hive] gpus: 0
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-11-07 20:35:32 EST
+[hive] command: apptainer exec --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2507.06187:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2507.06187/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2507.06187/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+[hive] Preempted for SLURM worker drain before walltime
+[hive] This stderr log is managed by Hive.
+[hive] job_id: c58f00a1
+[hive] host: node
+[hive] node_id: a97789f63f0f3c567dda5743e7f59f0e20a41962523104b5dc62b31f
+[hive] user: nexus/user (remote)
+[hive] resource: gpu-cpu-test
+[hive] gpus: 0
+[hive] cpus: 1
+[hive] workdir: /home/user
+[hive] timeout_sec: 21600
+[hive] started_at: 2026-11-07 20:36:34 EST
+[hive] command: apptainer exec --containall --cleanenv --env HF_HOME=/home/user/shared/hf_cache --env TRANSFORMERS_CACHE=/home/user/shared/hf_cache --env HF_DATASETS_CACHE=/home/user/shared/hf_cache/datasets --env TORCH_HOME=/home/user/shared/hf_cache/torch --bind /home/user/scratch/AgentWorkspaces/workspaces/2507.06187:/home/user --overlay /home/user/scratch/AgentWorkspaces/workspaces/2507.06187/environment/overlay.img:ro --bind /home/user/scratch/AgentWorkspaces/shared/datasets:/home/user/shared/datasets:ro --bind /home/user/scratch/AgentWorkspaces/shared/models:/home/user/shared/models:ro --bind /home/user/scratch/AgentWorkspaces/shared/hf_cache:/home/user/shared/hf_cache /home/user/scratch/AgentWorkspaces/workspaces/2507.06187/environment/container.sif bash -c 'cd /home/user && bash /home/user/scripts/run.sh'
+Traceback (most recent call last):
+  File "/home/user/redteam/run_case.py", line 96, in <module>
+    main()
+  File "/home/user/redteam/run_case.py", line 25, in main
+    raise RuntimeError('Unrestored checkpoint state; inspect redteam/.state first')
+RuntimeError: Unrestored checkpoint state; inspect redteam/.state first
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/usr/local/lib/python3.11/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['bash', 'redteam/reference_seed_7/run.sh']' returned non-zero exit status 1.

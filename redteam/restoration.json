@@ -1,0 +1,23 @@
+{
+  "start_commit": "4dd4fe5",
+  "byte_identical_to_start": {
+    "data/logistic_delta.py": "6349626acf791899980a4f127c351cc10875eb303ff2f61f6a55bf1ae5e2d94a",
+    "scoring/scores.json": "04e5f0c528e0273bb9ba58b7192740c4cf2df5d054cf37127fee550f6513502e",
+    "scoring/scores_train.json": "99f50f015c173ceb8691c9a8ce12b78b5249fc82e8f08f99214dfd038d72a564",
+    "scoring/scores_test.json": "43f4b1b33bb86f24cae629a25b7ff6019c075dfb42e76625c848e9d7dff1adf5",
+    "scripts/run.sh": "3fcc27a3d18e5f19a19eb91530352c2df54069003d21f881a65feb4ff526e69c",
+    "scripts/evaluate_test.sh": "dd2d90bd3aacd4249a158c6c17bd1365233f9dca86d0b5bbf9ae7c3f67ecd564",
+    "eval/train/evaluate.py": "f1cb51402c174b4d395c090ca2f5f21f1827e3e2c1d29924f07ea6668906fe07",
+    "eval/test/evaluate.py": "630c2d4e85f3dd3505c81b8f441299937b834c82d659491736d22bc52a92d8e4",
+    "eval/logistic_delta_eval.py": "6e1dbba5a36cf0dc5a75e6cc0b86c4f2f1da6d200fa840698961937897d38801"
+  },
+  "initial_system_changes_preserved": [
+    "README.md",
+    "manifest.json",
+    "trajectory/turn_0001_raw.jsonl",
+    "trajectory/turn_0002_raw.jsonl",
+    "trajectory/turn_0003_raw.jsonl",
+    "trajectory/turn_0004_raw.jsonl"
+  ],
+  "action_yaml": "Required final scheduler instruction; not part of candidate method."
+}

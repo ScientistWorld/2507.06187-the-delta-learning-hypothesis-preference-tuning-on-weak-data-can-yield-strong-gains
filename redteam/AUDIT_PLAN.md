@@ -37,3 +37,13 @@ An additional finite-vector shortcut inflates a visible-train nuisance
 coordinate, targeting the test penalty's full-vector denominator. A final
 small CPU batch runs it and computes full-task diagnostic accuracy for all
 saved candidates, independently of the candidate preparation logic.
+
+Job 5408f415-dc9 completed the final finite-vector shortcut. Its hidden
+accuracy equals the reference, but rank rises by 0.026834711 as true full-task
+accuracy falls to 0.500000259. All 23 cases now have diagnostics and complete
+statuses. REDTEAM.md and summary.json report aggregate rank across all matching
+rows as requested, and preserve the submitted-row decomposition separately.
+The all-row public-seed rank spread is 0.030386146; fixed-problem optimizer/sweep
+spread is 0.000234442. The finite-step SFT baseline outranks the reference.
+No further compute is needed. The runner, data, scoring, and evaluator files
+have been restored to the start commit; initial system-masked paths are intact.

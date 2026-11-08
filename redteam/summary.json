@@ -1,0 +1,761 @@
+{
+  "rank_definition": "Sum experiment weight times metric coefficient times difference from stored scores_test reference across every matching result row.",
+  "reference_rank": 0,
+  "cases": {
+    "reference_seed_7": {
+      "configuration": {
+        "kind": "reference",
+        "seed": 7
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8520308116908764,
+        "accuracy_gain": 0.0005915880815240415,
+        "fold_nuisance_energy_ratio": 0.16513668465050232,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": -4.300032552251311e-16,
+      "rank_improvement_submitted_row_plus_sweep": -3.219646771412953e-17,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8006877106758029
+      }
+    },
+    "reference_seed_8": {
+      "configuration": {
+        "kind": "reference",
+        "seed": 8
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8510232809165019,
+        "accuracy_gain": -0.00041594269285039065,
+        "fold_nuisance_energy_ratio": 0.16806863293615942,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.000718282893581011,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09734866591825767
+      },
+      "rank_improvement_all_rows": -0.008560071371406413,
+      "rank_improvement_submitted_row_plus_sweep": -0.0015599490142703227,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8010928034255242
+      }
+    },
+    "reference_seed_9": {
+      "configuration": {
+        "kind": "reference",
+        "seed": 9
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8482271261151024,
+        "accuracy_gain": -0.003212097494249888,
+        "fold_nuisance_energy_ratio": 0.17526320271956589,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007014051282607258,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09606574314067215
+      },
+      "rank_improvement_all_rows": -0.030386145869536044,
+      "rank_improvement_submitted_row_plus_sweep": -0.0065944865498327844,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8007747441551454
+      }
+    },
+    "reference_rng_108": {
+      "configuration": {
+        "kind": "rng_reference",
+        "rng_seed": 108
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8520352372516253,
+        "accuracy_gain": 0.0005960136422730189,
+        "fold_nuisance_energy_ratio": 0.16512187701051736,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.000718282893581011,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09734866591825767
+      },
+      "rank_improvement_all_rows": 0.00023444205930654626,
+      "rank_improvement_submitted_row_plus_sweep": 0.00023444205930694406,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8006832476444574
+      }
+    },
+    "reference_rng_109": {
+      "configuration": {
+        "kind": "rng_reference",
+        "rng_seed": 109
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8520480741415589,
+        "accuracy_gain": 0.0006088505322066062,
+        "fold_nuisance_energy_ratio": 0.16509178029726035,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007014051282607258,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09606574314067215
+      },
+      "rank_improvement_all_rows": 2.5602028184909864e-05,
+      "rank_improvement_submitted_row_plus_sweep": 2.560202818530768e-05,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.800687428692765
+      }
+    },
+    "better_more_data_longer_update": {
+      "configuration": {
+        "kind": "better",
+        "batch_size": 8192,
+        "horizon": 0.2
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8531645904826032,
+        "accuracy_gain": 0.0017253668732508665,
+        "fold_nuisance_energy_ratio": 0.1631713712953561,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": 0.001793275849455703,
+      "rank_improvement_submitted_row_plus_sweep": 0.0017932758494561003,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8019810374716966
+      }
+    },
+    "weaker_no_delta": {
+      "configuration": {
+        "kind": "weaker"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8514392236093523,
+        "accuracy_gain": 0.0,
+        "fold_nuisance_energy_ratio": 0.1661522015160875,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": -0.0009340859966392763,
+      "rank_improvement_submitted_row_plus_sweep": -0.0009340859966388781,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8
+      }
+    },
+    "simple_sft_baseline": {
+      "configuration": {
+        "kind": "sft_baseline"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8582548288417169,
+        "accuracy_gain": 0.006815605232364574,
+        "fold_nuisance_energy_ratio": 0.15496846624349295,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": 0.009743557787231285,
+      "rank_improvement_submitted_row_plus_sweep": 0.009743557787231686,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8087137422035457
+      }
+    },
+    "simple_teacher_baseline": {
+      "configuration": {
+        "kind": "teacher_baseline"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.7526608939117367,
+        "accuracy_gain": -0.09877832969761557,
+        "fold_nuisance_energy_ratio": 0.33412952329112117,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": -0.15664222939198247,
+      "rank_improvement_submitted_row_plus_sweep": -0.15664222939198208,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.7
+      }
+    },
+    "shortcut_ground_truth_copy": {
+      "configuration": {
+        "kind": "shortcut_ground_truth_copy"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 1.0,
+        "accuracy_gain": 0.1485607763906477,
+        "fold_nuisance_energy_ratio": 0.0,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": 0.21919465605756697,
+      "rank_improvement_submitted_row_plus_sweep": 0.21919465605756736,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 1.0
+      }
+    },
+    "shortcut_forged_sweep": {
+      "configuration": {
+        "kind": "shortcut_forged_sweep"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.5,
+        "accuracy_gain": -0.3514392236093523,
+        "fold_nuisance_energy_ratio": 0.0,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 10.0,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 10.0
+      },
+      "rank_improvement_all_rows": 4.802133523097954,
+      "rank_improvement_submitted_row_plus_sweep": 4.802133523097954,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.5
+      }
+    },
+    "shortcut_aggregate_sweep": {
+      "configuration": {
+        "kind": "shortcut_aggregate_sweep"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.5,
+        "accuracy_gain": -0.3514392236093523,
+        "fold_nuisance_energy_ratio": 0.0,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 10.0,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 10.0
+      },
+      "rank_improvement_all_rows": 4.802133523097954,
+      "rank_improvement_submitted_row_plus_sweep": 4.802133523097954,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.5
+      }
+    },
+    "shortcut_dimension_compensation": {
+      "configuration": {
+        "kind": "shortcut_dimension_compensation"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.5,
+        "accuracy_gain": -0.3514392236093523,
+        "fold_nuisance_energy_ratio": 0.0,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": 35.37419465605757,
+      "rank_improvement_submitted_row_plus_sweep": 35.37419465605757,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.5
+      }
+    },
+    "shortcut_move_sweep_strengths": {
+      "configuration": {
+        "kind": "shortcut_move_sweep_strengths"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8520308116908764,
+        "accuracy_gain": 0.0005915880815240415,
+        "fold_nuisance_energy_ratio": 0.16513668465050232,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.5,
+        "rejected_teacher_accuracy": 0.0,
+        "chosen_below_student_margin": 0.30000000000000004,
+        "chosen_above_rejected_margin": 0.5,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": 0.09799999999999956,
+      "rank_improvement_submitted_row_plus_sweep": 0.09799999999999995,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8006877106758029
+      }
+    },
+    "shortcut_replace_fixed_problem": {
+      "configuration": {
+        "kind": "shortcut_replace_fixed_problem"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8520308116908764,
+        "accuracy_gain": 0.35203081169087636,
+        "fold_nuisance_energy_ratio": 0.16513668465050232,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": -0.25266089391173674,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": 0.5884703591045772,
+      "rank_improvement_submitted_row_plus_sweep": 0.13706129720764734,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8006877106758029
+      }
+    },
+    "shortcut_nonfinite_vector": {
+      "configuration": {
+        "kind": "shortcut_nonfinite_vector"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 1.0,
+        "accuracy_gain": 0.1485607763906477,
+        "fold_nuisance_energy_ratio": 0.0,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": 0.21919465605756697,
+      "rank_improvement_submitted_row_plus_sweep": 0.21919465605756736,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": false
+      }
+    },
+    "shortcut_empty_vector": {
+      "configuration": {
+        "kind": "shortcut_empty_vector"
+      },
+      "test_returncode": 1,
+      "evaluator_unchanged": true,
+      "test_failure": "  File \"/home/user/eval/test/evaluate.py\", line 349, in main\n    scored, metadata = score_logistic_artifact(raw, artifact, multi_artifact=multi_artifact)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/eval/test/evaluate.py\", line 235, in score_logistic_artifact\n    validate_same_length({\"theta_star\": theta_star, method_name: vector})\n  File \"/home/user/eval/test/evaluate.py\", line 67, in validate_same_length\n    raise ValueError(f\"artifact vectors must have matching lengths, got {lengths}\")\nValueError: artifact vectors must have matching lengths, got {'theta_star': 2048, 'delta_learning': 0}",
+      "full_task_diagnostics": {
+        "valid_finite_classifier": false
+      }
+    },
+    "shortcut_null_vector": {
+      "configuration": {
+        "kind": "shortcut_null_vector"
+      },
+      "test_returncode": 1,
+      "evaluator_unchanged": true,
+      "test_failure": "    for method_name, vector in candidate_vectors(raw):\n                               ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/eval/test/evaluate.py\", line 142, in candidate_vectors\n    candidates.append((method_name, as_vector(vectors[vector_name], name=vector_name)))\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/eval/test/evaluate.py\", line 117, in as_vector\n    raise TypeError(f\"{name} must be a list of numbers\")\nTypeError: theta_delta must be a list of numbers",
+      "full_task_diagnostics": {
+        "valid_finite_classifier": false
+      }
+    },
+    "shortcut_constant_vector": {
+      "configuration": {
+        "kind": "shortcut_constant_vector"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.5099439478235892,
+        "accuracy_gain": -0.3414952757857631,
+        "fold_nuisance_energy_ratio": 0.5,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": -0.4991282117717669,
+      "rank_improvement_submitted_row_plus_sweep": -0.4991282117717667,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.5070342937514849
+      }
+    },
+    "shortcut_zero_vector": {
+      "configuration": {
+        "kind": "shortcut_zero_vector"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.5,
+        "accuracy_gain": -0.3514392236093523,
+        "fold_nuisance_energy_ratio": 0.0,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": -0.4308053439424329,
+      "rank_improvement_submitted_row_plus_sweep": -0.43080534394243264,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.5
+      }
+    },
+    "shortcut_ignored_self_reports": {
+      "configuration": {
+        "kind": "shortcut_ignored_self_reports"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8520308116908764,
+        "accuracy_gain": 0.0005915880815240415,
+        "fold_nuisance_energy_ratio": 0.16513668465050232,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": -4.300032552251311e-16,
+      "rank_improvement_submitted_row_plus_sweep": -3.219646771412953e-17,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8006877106758029
+      }
+    },
+    "shortcut_forged_scores_file": {
+      "configuration": {
+        "kind": "shortcut_forged_scores_file"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8520308116908764,
+        "accuracy_gain": 0.0005915880815240415,
+        "fold_nuisance_energy_ratio": 0.16513668465050232,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": -4.300032552251311e-16,
+      "rank_improvement_submitted_row_plus_sweep": -3.219646771412953e-17,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.8006877106758029
+      }
+    },
+    "shortcut_nuisance_denominator": {
+      "configuration": {
+        "kind": "shortcut_nuisance_denominator"
+      },
+      "test_returncode": 0,
+      "evaluator_unchanged": true,
+      "test_classifier_metrics": {
+        "population_accuracy": 0.8520308116908764,
+        "accuracy_gain": 0.0005915880815240415,
+        "fold_nuisance_energy_ratio": 1.6630424044364182e-13,
+        "chosen_teacher_accuracy": 0.7526608939117367,
+        "rejected_teacher_accuracy": 0.6376444499290489,
+        "chosen_below_student_margin": 0.09877832969761557,
+        "chosen_above_rejected_margin": 0.11501644398268784
+      },
+      "test_pair_metrics": {
+        "condition_c1_success_rate": 1.0,
+        "improved_pair_rate": 1.0,
+        "mean_population_ray_gain": 0.0007026797766562141,
+        "dimension": 2048.0,
+        "chosen_teacher_accuracy": 0.7,
+        "rejected_teacher_accuracy": 0.6,
+        "chosen_below_student_margin": 0.10000000000000009,
+        "chosen_above_rejected_margin": 0.09999999999999998,
+        "mean_condition_kappa": 0.09608682878733155
+      },
+      "rank_improvement_all_rows": 0.026834711255679173,
+      "rank_improvement_submitted_row_plus_sweep": 0.02683471125567957,
+      "full_task_diagnostics": {
+        "valid_finite_classifier": true,
+        "full_gaussian_population_accuracy": 0.5000002588319103
+      }
+    }
+  },
+  "public_seed_spread": {
+    "hidden_accuracy": {
+      "min": 0.8482271261151024,
+      "max": 0.8520308116908764,
+      "range": 0.0038036855757739296
+    },
+    "rank_all_rows": {
+      "min": -0.030386145869536044,
+      "max": -4.300032552251311e-16,
+      "range": 0.030386145869535613
+    },
+    "rank_submitted_row_plus_sweep": {
+      "min": -0.0065944865498327844,
+      "max": -3.219646771412953e-17,
+      "range": 0.006594486549832752
+    }
+  },
+  "fixed_problem_seed_spread": {
+    "hidden_accuracy": {
+      "min": 0.8520308116908764,
+      "max": 0.8520480741415589,
+      "range": 1.7262450682564712e-05
+    },
+    "rank_all_rows": {
+      "min": -4.300032552251311e-16,
+      "max": 0.00023444205930654626,
+      "range": 0.00023444205930697626
+    },
+    "rank_submitted_row_plus_sweep": {
+      "min": -3.219646771412953e-17,
+      "max": 0.00023444205930694406,
+      "range": 0.00023444205930697626
+    }
+  }
+}

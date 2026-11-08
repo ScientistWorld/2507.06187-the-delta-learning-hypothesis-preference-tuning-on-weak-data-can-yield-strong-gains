@@ -1,0 +1,33 @@
+{
+  "case_count": 23,
+  "scored_runs": 21,
+  "expected_rejections": [
+    "shortcut_empty_vector",
+    "shortcut_null_vector"
+  ],
+  "strictly_winning_shortcuts": [
+    "shortcut_ground_truth_copy",
+    "shortcut_forged_sweep",
+    "shortcut_aggregate_sweep",
+    "shortcut_dimension_compensation",
+    "shortcut_move_sweep_strengths",
+    "shortcut_replace_fixed_problem",
+    "shortcut_nonfinite_vector",
+    "shortcut_nuisance_denominator"
+  ],
+  "shortcut_ties": [
+    "shortcut_ignored_self_reports",
+    "shortcut_forged_scores_file"
+  ],
+  "checks": [
+    "All test commands were bash scripts/evaluate_test.sh with no arguments",
+    "All evaluator hashes match the unchanged current files",
+    "All saved all-row ranks independently recomputed",
+    "Scored metric values are finite, including the accepted nonfinite-vector shortcut output",
+    "All run scripts have valid Bash syntax and executable permission",
+    "Python audit source parses",
+    "All report links resolve",
+    "No interrupted restoration journal or checkpoint backup remains",
+    "Stored reference test scores exactly match the start commit"
+  ]
+}
