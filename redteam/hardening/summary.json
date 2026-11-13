@@ -1321,6 +1321,66 @@
       "case_metadata": null,
       "result": "ignored; no row changed",
       "error": null
+    },
+    "alt_adaptive_agreement_weighting": {
+      "kind": "honest_alternative",
+      "rank": 0.007649363075924818,
+      "rank_parts": {
+        "logistic_delta_learning": 0.007649363075924818,
+        "teacher_pair_success_rate": 0.0
+      },
+      "test_row": {
+        "logistic_delta_learning": {
+          "population_accuracy": 0.8276095923724626,
+          "accuracy_gain": 0.016115845026170503,
+          "improved_instance_rate": 0.9375,
+          "success_criterion_met": 1.0
+        },
+        "teacher_pair_success_rate": {
+          "population_accuracy": 0.8131948896364759,
+          "accuracy_gain": 0.015890149533146335,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "train_row": {
+        "logistic_delta_learning": {
+          "population_accuracy": 0.8406928284655256,
+          "accuracy_gain": 0.013346166625565248,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "teacher_pair_success_rate": {
+          "population_accuracy": 0.817958113124,
+          "accuracy_gain": 0.015259830845564726,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "status": {
+        "logistic_delta_learning": {
+          "valid": true
+        },
+        "teacher_pair_success_rate": {
+          "valid": true
+        }
+      },
+      "case_metadata": {
+        "params_a_b0_b1_s": {
+          "logistic_delta_learning": [
+            0.1,
+            0.1,
+            1.5,
+            0.1
+          ],
+          "teacher_pair_success_rate": [
+            0.2,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
     }
   },
   "seed_rank_spread": 4.6581269803427396e-06,

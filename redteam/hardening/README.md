@@ -8,6 +8,8 @@ both) writes each variant, alternative or shortcut to `checkpoints/<case>/` usin
 collects all cases plus the paired per-instance comparisons and the seed spread. Results are summarised in
 `../../HARDENING.md`.
 
+- `extra_case_adaptive.py` — one honest alternative run after the job through the same evaluator (pure Python):
+  adaptive agreement weighting tuned on train; it is appended to `cases/` and `summary.json`.
 - `geometry_study/` — the exact low-dimensional study that chose this iteration's instance family and checked the
   REVIEW's label-sample proposal (pure Python).
 - `iteration11/` — the previous hardening iteration's audit (harness, cases, summary) on the previous gym.

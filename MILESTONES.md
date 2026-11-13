@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-13] - core_claim_plus (final hardening)
+- REVIEW's closed-form projection with assumed strengths (+0.022) and the near-ceiling simple rules of the previous main family are closed by a broad "same-family" instance family: they now fail the 90% success criterion (projection −0.660). Label samples instead of vectors would not have closed it (geometry study).
+- Random-pair experiment is a reliability check (gain unranked), closing the hybrid that collected its gain (+0.0053 → tie).
+- Reference delta-SGD improves 64 of 64 held-out instances (+0.00372) and 48 of 48 random pairs; SFT on the weak chosen source does not help (+0.0003, 55% improved). Better variants score +0.0026 to +0.0076 rank (seed spread 5e-6). Details in HARDENING.md.
+
 ### [2026-11-08] - core_claim_plus (hardening)
 - Hardened the hidden test: held-out instances with ground truth only in `eval/test/`; the evaluator scores only submitted vectors and owns the comparison rows; validity floors and a success gate.
 - Main experiment moved to the delta-learning hypothesis regime (imitation hurts on 100% of instances, C1 holds on 100%). Reference delta-SGD improves 31 of 32 held-out instances (+0.00345); random-pair corollary 48 of 48 (+0.00072).

@@ -1,11 +1,14 @@
 # Progress
 
-## Final Hardening Iteration
+## Final Hardening Iteration (2026-11-13)
 
-- Rebuilt the benchmark as held-out instances with hidden ground truth (32 shared-error instances + 48 random teacher pairs; 40 visible train instances).
-- The evaluator owns the ground truth, the initial students and the comparison rows; it scores only submitted vectors (full-dimensional analytic accuracy), floors invalid outputs and applies a ≥90%-improved success gate.
-- Reference delta-SGD on the held-out test set: gain +0.00345 in the shared-error regime (31 of 32 instances improved) and +0.00072 on random pairs (48 of 48). SFT on the chosen source: −0.00253 (0 of 32 improved). Reverse delta: −0.00427. Zero delta: 0.
-- A train-tuned horizon variant beats the reference by +0.0037 rank; seed spread is 1.5e-5. All redteam shortcuts now fail or tie. A closed-form projection using assumed accuracies remains open (forbidden in CONSTRAINTS.md); see HARDENING.md.
+- Main experiment rebuilt on a broad "same-family" instance family (learner 70-92%, sources 3-20 points apart, unknown overlap with the learner's error and between the sources): 32 train / 64 held-out instances; random-pair experiment (24 / 48) unchanged but its gain is no longer ranked.
+- Reference delta-SGD on the held-out test set: +0.00372 (64 of 64 improved) and +0.00058 on random pairs (48 of 48). SFT on the chosen source: +0.0003 (55% improved). Reverse delta: −0.0043. Zero delta: 0.
+- Better variants (tuned training length, adaptive agreement weighting) score +0.0026 to +0.0076 rank; seed spread 4.7e-6. The REVIEW's closed-form projection and the previous simple winning rules now fail the success criterion. Simulating the instance generator (+0.0084) remains open and is forbidden in CONSTRAINTS.md; see HARDENING.md.
+
+## Previous Hardening Iteration
+
+- Held-out instances with hidden ground truth, evaluator-owned comparison rows, validity floors and a ≥90%-improved success gate (see `redteam/hardening/iteration11/HARDENING_iteration11.md`).
 
 ## What Works
 
