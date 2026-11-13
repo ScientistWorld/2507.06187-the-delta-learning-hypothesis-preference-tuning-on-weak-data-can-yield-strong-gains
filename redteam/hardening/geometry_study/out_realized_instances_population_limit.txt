@@ -1,0 +1,32 @@
+== logistic_delta_learning train 32 test 64
+  reference (theorem horizon 0.0401)                   test gain +0.00373 rate 1.000 ok 1 | paired diff +0.00000 (se 0.00000) | train gain +0.00362 rate 1.000
+  weaker: quarter horizon                              test gain +0.00099 rate 1.000 ok 1 | paired diff -0.00274 (se 0.00016) | train gain +0.00098 rate 1.000
+  better: tuned horizon, all train improved (0.100)    test gain +0.00808 rate 0.969 ok 1 | paired diff +0.00436 (se 0.00033) | train gain +0.00753 rate 1.000
+  better: tuned horizon, >=95% train (0.130)           test gain +0.00970 rate 0.953 ok 1 | paired diff +0.00598 (se 0.00051) | train gain +0.00879 rate 0.969
+  better: weighted pair objective (0.1, -0.1)          test gain +0.00808 rate 0.969 ok 1 | paired diff +0.00436 (se 0.00033) | train gain +0.00753 rate 1.000
+  sft chosen (same horizon)                            test gain +0.00030 rate 0.547 ok 0 | paired diff -0.00343 (se 0.00024) | train gain +0.00027 rate 0.688
+  reverse delta                                        test gain -0.00432 rate 0.000 ok 0 | paired diff -0.00805 (se 0.00043) | train gain -0.00435 rate 0.000
+  push away from both (0.005)                          test gain +0.00038 rate 0.812 ok 0 | paired diff -0.00335 (se 0.00021) | train gain +0.00037 rate 0.844
+  push away from rejected (0.005)                      test gain +0.00044 rate 0.938 ok 1 | paired diff -0.00329 (se 0.00020) | train gain +0.00044 rate 0.938
+  imitate both (0.005)                                 test gain -0.00039 rate 0.188 ok 0 | paired diff -0.00411 (se 0.00023) | train gain -0.00038 rate 0.156
+  nominal projection 80/70/60                          test gain -0.00779 rate 0.609 ok 0 | paired diff -0.01152 (se 0.00774) | train gain -0.01412 rate 0.469
+  nominal projection family means                      test gain -0.01547 rate 0.578 ok 0 | paired diff -0.01920 (se 0.00871) | train gain -0.02367 rate 0.406
+  triplet projection                                   test gain -0.03233 rate 0.172 ok 0 | paired diff -0.03605 (se 0.00507) | train gain -0.03198 rate 0.094
+  oracle projection                                    test gain +0.02726 rate 1.000 ok 1 | paired diff +0.02353 (se 0.00233) | train gain +0.01964 rate 1.000
+  context: C1 holds 1.000, imitation hurts 0.438
+== teacher_pair_success_rate train 24 test 48
+  reference (theorem horizon 0.0122)                   test gain +0.00058 rate 1.000 ok 1 | paired diff +0.00000 (se 0.00000) | train gain +0.00046 rate 1.000
+  weaker: quarter horizon                              test gain +0.00015 rate 1.000 ok 1 | paired diff -0.00042 (se 0.00002) | train gain +0.00012 rate 1.000
+  better: tuned horizon, all train improved (0.030)    test gain +0.00125 rate 1.000 ok 1 | paired diff +0.00067 (se 0.00004) | train gain +0.00094 rate 1.000
+  better: tuned horizon, >=95% train (0.045)           test gain +0.00165 rate 1.000 ok 1 | paired diff +0.00107 (se 0.00008) | train gain +0.00119 rate 0.958
+  better: weighted pair objective (0.4, 0.2)           test gain +0.02406 rate 1.000 ok 1 | paired diff +0.02348 (se 0.00137) | train gain +0.02378 rate 1.000
+  sft chosen (same horizon)                            test gain +0.00137 rate 1.000 ok 1 | paired diff +0.00079 (se 0.00004) | train gain +0.00134 rate 1.000
+  reverse delta                                        test gain -0.00068 rate 0.000 ok 0 | paired diff -0.00126 (se 0.00006) | train gain -0.00056 rate 0.000
+  push away from both (0.005)                          test gain -0.00090 rate 0.000 ok 0 | paired diff -0.00148 (se 0.00003) | train gain -0.00093 rate 0.000
+  push away from rejected (0.005)                      test gain -0.00032 rate 0.000 ok 0 | paired diff -0.00090 (se 0.00002) | train gain -0.00036 rate 0.000
+  imitate both (0.275)                                 test gain +0.02055 rate 0.958 ok 1 | paired diff +0.01998 (se 0.00129) | train gain +0.02120 rate 1.000
+  nominal projection 80/70/60                          test gain +0.01886 rate 0.938 ok 1 | paired diff +0.01828 (se 0.00142) | train gain +0.01610 rate 0.917
+  nominal projection family means                      test gain +0.01474 rate 0.958 ok 1 | paired diff +0.01416 (se 0.00123) | train gain +0.01043 rate 0.875
+  triplet projection                                   test gain +0.02329 rate 0.979 ok 1 | paired diff +0.02271 (se 0.00164) | train gain +0.02076 rate 0.958
+  oracle projection                                    test gain +0.02580 rate 1.000 ok 1 | paired diff +0.02522 (se 0.00128) | train gain +0.02580 rate 1.000
+  context: C1 holds 1.000, imitation hurts 0.000

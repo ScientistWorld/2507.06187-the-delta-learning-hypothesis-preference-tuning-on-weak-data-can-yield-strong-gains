@@ -1,0 +1,9 @@
+# python3 bayes_big.py 15000 100,400,1500   (H3 = final family; 64 train, 300 test, pool 15000)
+knn 100 rate 0.9 gain +0.01779 improved 0.927
+knn 100 rate 0.95 gain +0.01646 improved 0.933
+knn 400 rate 0.9 gain +0.01757 improved 0.923
+knn 400 rate 0.95 gain +0.01592 improved 0.947
+knn 1500 rate 0.9 gain +0.01725 improved 0.923
+knn 1500 rate 0.95 gain +0.01469 improved 0.953
+ref +0.00481
+oracle +0.02464

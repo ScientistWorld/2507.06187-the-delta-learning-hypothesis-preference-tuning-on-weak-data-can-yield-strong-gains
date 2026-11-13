@@ -18,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from data.logistic_delta import DIMENSION, INSTANCE_DIR, encode_vector, sample_instance  # noqa: E402
 
 TRAIN_SEED = 2507061870
-COUNTS = {"logistic_delta_learning": 16, "teacher_pair_success_rate": 24}
+COUNTS = {"logistic_delta_learning": 32, "teacher_pair_success_rate": 24}
 SHORT = {"logistic_delta_learning": "ldl", "teacher_pair_success_rate": "tps"}
 
 

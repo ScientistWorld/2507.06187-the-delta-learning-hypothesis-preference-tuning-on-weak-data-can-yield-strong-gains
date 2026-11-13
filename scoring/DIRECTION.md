@@ -10,12 +10,14 @@ Learning from the relative quality difference between weak sources rather than f
 Preference, contrastive, ranking, or other pair-based weak-supervision methods. A scientist may change the training objective, update rule, step-size or stopping rule, weighting of the two sources, filtering, curriculum, or the use of more or fewer pseudo-labelled inputs, as long as supervision comes only from the provided weak sources.
 
 Where the paper's method leaves room:
-- its update is small (gains of a few tenths of a percentage point at the theory's training length) and a fixed training length overshoots on some instances;
-- when the weak sources' errors are independent of the learner's, it discards useful signal from the worse source;
-- when the better source shares more of the learner's error than the worse one, its update direction can amplify the learner's errors.
+- its update is small (gains of a few tenths of a percentage point at the theory's training length), while the information in the learner and the two sources supports gains several times larger;
+- a single training length for all instances is too short for most and too long for some: the theory's length depends on quantities that are unknown per instance;
+- it weights the better and the worse source symmetrically, although how much each one carries the learner's own errors varies;
+- reliability matters: methods that push for the largest average gain improve fewer instances (the success criterion requires at least 90%).
 
 ## Out of Bounds
 - Using the ground-truth separator, clean labels or held-out scores to build or tune classifiers.
 - Closed-form combinations of the learner and source vectors driven by assumed source accuracies (side information the setting does not provide), instead of learning from the pairs.
+- Simulating additional instances from the instance generator to fit a combination rule.
 - Replacing the weak sources with stronger teachers or editing the instances.
 - Altering the evaluator or the comparison rows.

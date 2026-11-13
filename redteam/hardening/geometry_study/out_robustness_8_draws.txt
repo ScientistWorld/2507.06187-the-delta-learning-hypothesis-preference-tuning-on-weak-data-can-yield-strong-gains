@@ -1,0 +1,12 @@
+ref              mean gain +0.00468 [min +0.00407 max +0.00625]  rate 0.998 [min 0.984]  gate pass 8/8
+quarter          mean gain +0.00130 [min +0.00111 max +0.00189]  rate 1.000 [min 1.000]  gate pass 8/8
+sft              mean gain -0.00024 [min -0.00101 max +0.00017]  rate 0.488 [min 0.391]  gate pass 0/8
+tuned_all        mean gain +0.00816 [min +0.00268 max +0.01135]  rate 0.984 [min 0.953]  gate pass 8/8
+weighted_all     mean gain -0.01491 [min -0.19487 max +0.01534]  rate 0.844 [min 0.000]  gate pass 6/8
+weighted_95      mean gain +0.01293 [min +0.00772 max +0.01695]  rate 0.947 [min 0.875]  gate pass 7/8
+push_rej_all     mean gain +0.00389 [min +0.00044 max +0.01361]  rate 0.961 [min 0.906]  gate pass 8/8
+push_both_all    mean gain +0.00046 [min +0.00039 max +0.00051]  rate 0.871 [min 0.828]  gate pass 3/8
+pull_both_all    mean gain -0.00047 [min -0.00052 max -0.00040]  rate 0.123 [min 0.047]  gate pass 0/8
+nominal_806070   mean gain -0.00059 [min -0.00951 max +0.00697]  rate 0.594 [min 0.484]  gate pass 0/8
+nominal_fammean  mean gain -0.00599 [min -0.01662 max +0.00297]  rate 0.570 [min 0.453]  gate pass 0/8
+triplet          mean gain -0.04050 [min -0.05223 max -0.03109]  rate 0.102 [min 0.062]  gate pass 0/8

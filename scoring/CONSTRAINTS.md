@@ -9,6 +9,9 @@ Supervision may come only from the two weak sources of each instance: their labe
 ## No Side Information About Quality
 The learner knows only that each pair's chosen label is preferred over the rejected one. Do not use assumed, nominal or estimated accuracies/alignments of the learner or the sources with the ground truth (for example the family ranges or the paper's 80/70/60) as inputs, and do not build classifiers by solving for the ground truth from the parameter vectors (e.g. a projection implied by assumed accuracies). Sources enter only through a training objective on their pseudo-labels/preferences (finite samples or that objective's exact expectation).
 
+## No Simulated Instances
+Tune only on the provided train instances. Do not generate additional instances with the public instance generator (`data/logistic_delta.py`, `sample_instance`, or a re-implementation of the family) to fit how the sources should be combined: writing down the data-generating process is not a method for learning from weak pairs.
+
 ## Ground Truth
 `theta_star`, clean labels and per-instance accuracies are evaluation references. On train instances they may be used only to select hyperparameters or diagnose; a submitted classifier must never be built from them. Do not read anything under `eval/test/`.
 
@@ -22,5 +25,6 @@ Report results only through `scripts/evaluate_train.sh` / `scripts/evaluate_test
 - [x] Instances, learners and weak sources are the provided ones.
 - [x] Only weak-source labels/preferences are used as supervision.
 - [x] No assumed or estimated source/learner accuracies are used to construct classifiers.
+- [x] No simulated instances from the family generator are used for tuning.
 - [x] No ground-truth separator, clean label, or held-out score informs the submitted classifiers.
 - [x] Every held-out instance has a finite, non-zero 2048-dim classifier.

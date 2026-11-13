@@ -1,0 +1,8 @@
+0 tuned_all lam=0.145 (thm 0.052) diff +0.00516 se 0.00049 rate 0.953 | tuned_97 lam=0.145 (thm 0.052) diff +0.00516 se 0.00049 rate 0.953 | tuned_95 lam=0.155 (thm 0.052) diff +0.00549 se 0.00055 rate 0.953
+1 tuned_all lam=0.130 (thm 0.052) diff +0.00529 se 0.00046 rate 1.000 | tuned_97 lam=0.130 (thm 0.052) diff +0.00529 se 0.00046 rate 1.000 | tuned_95 lam=0.160 (thm 0.052) diff +0.00662 se 0.00065 rate 0.938
+2 tuned_all lam=0.180 (thm 0.048) diff +0.00695 se 0.00065 rate 0.984 | tuned_97 lam=0.180 (thm 0.048) diff +0.00695 se 0.00065 rate 0.984 | tuned_95 lam=0.185 (thm 0.048) diff +0.00706 se 0.00067 rate 0.984
+3 tuned_all lam=0.105 (thm 0.053) diff +0.00352 se 0.00029 rate 0.984 | tuned_97 lam=0.105 (thm 0.053) diff +0.00352 se 0.00029 rate 0.984 | tuned_95 lam=0.210 (thm 0.053) diff +0.00730 se 0.00093 rate 0.875
+4 tuned_all lam=0.030 (thm 0.048) diff -0.00139 se 0.00010 rate 1.000 | tuned_97 lam=0.030 (thm 0.048) diff -0.00139 se 0.00010 rate 1.000 | tuned_95 lam=0.115 (thm 0.048) diff +0.00412 se 0.00041 rate 0.984
+5 tuned_all lam=0.135 (thm 0.052) diff +0.00451 se 0.00049 rate 0.969 | tuned_97 lam=0.135 (thm 0.052) diff +0.00451 se 0.00049 rate 0.969 | tuned_95 lam=0.150 (thm 0.052) diff +0.00499 se 0.00059 rate 0.938
+6 tuned_all lam=0.090 (thm 0.048) diff +0.00288 se 0.00023 rate 0.984 | tuned_97 lam=0.090 (thm 0.048) diff +0.00288 se 0.00023 rate 0.984 | tuned_95 lam=0.135 (thm 0.048) diff +0.00508 se 0.00050 rate 0.953
+7 tuned_all lam=0.110 (thm 0.090) diff +0.00091 se 0.00010 rate 1.000 | tuned_97 lam=0.110 (thm 0.090) diff +0.00091 se 0.00010 rate 1.000 | tuned_95 lam=0.135 (thm 0.090) diff +0.00178 se 0.00024 rate 0.984

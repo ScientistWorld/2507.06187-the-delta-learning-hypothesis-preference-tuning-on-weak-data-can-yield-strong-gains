@@ -17,7 +17,9 @@ with kappa the Condition C1 margin.  kappa needs theta_star, which is only known
 on the visible train split, so the horizon is estimated once per experiment as
 the mean theorem horizon over the train instances of that experiment and then
 applied to every instance (train and test).  ``--horizon-rule tuned`` instead
-selects the horizon that maximizes the mean train gain of the population ray.
+selects the horizon that maximizes the mean train gain of the population ray
+while keeping a fraction ``--tuned-min-improved`` (default all) of the train
+instances improved.
 
 Variants (the paper's controls use the same code path):
   delta       SGD on chosen-over-rejected pairs (the paper's method)
@@ -34,6 +36,7 @@ metadata.json.  The evaluator reads only the ``outputs`` mapping.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -45,10 +48,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from data.logistic_delta import EXPERIMENTS, load_split  # noqa: E402
+from data.logistic_delta import EXPERIMENTS, INSTANCE_DIR, load_split  # noqa: E402
 
 VARIANT_CODES = {"delta": 1, "population": 2, "reverse": 3, "zero": 4, "random": 5}
-CODE_VERSION = "delta-gym-method/v2-float32-sampling"
+CODE_VERSION = "delta-gym-method/v3"
 IMPROVEMENT_TOLERANCE = 1e-6
 
 
@@ -85,19 +88,28 @@ def theorem_ray_horizon(inst: dict) -> float:
     return kappa * float(np.linalg.norm(inst["theta_0"])) / (4.0 * float(v @ v))
 
 
-def tuned_ray_horizon(train: list[dict]) -> float:
-    """Horizon maximizing mean train gain of the population ray, keeping every train instance improved."""
+def tuned_ray_horizon(train: list[dict], min_improved: float = 1.0) -> float:
+    """Horizon maximizing mean train gain of the population ray, keeping at least
+    ``min_improved`` of the train instances improved (default: every one)."""
 
     grid = [0.005 * k for k in range(1, 121)]
     best, best_gain, fallback, fallback_gain = None, -math.inf, grid[0], -math.inf
     for lam in grid:
         gains = [accuracy(i["theta_0"] + lam * v_delta(i), i["theta_star"]) - accuracy(i["theta_0"], i["theta_star"]) for i in train]
         mean_gain = sum(gains) / len(gains)
+        rate = sum(g > IMPROVEMENT_TOLERANCE for g in gains) / len(gains)
         if mean_gain > fallback_gain:
             fallback, fallback_gain = lam, mean_gain
-        if all(g > IMPROVEMENT_TOLERANCE for g in gains) and mean_gain > best_gain:
+        if rate >= min_improved and mean_gain > best_gain:
             best, best_gain = lam, mean_gain
     return best if best is not None else fallback
+
+
+def instance_files_digest() -> str:
+    h = hashlib.sha256()
+    for name in ("train.json", "test_inputs.json"):
+        h.update((INSTANCE_DIR / name).read_bytes())
+    return h.hexdigest()[:16]
 
 
 def instance_seed(seed: int, ident: str, variant: str) -> np.random.Generator:
@@ -177,6 +189,8 @@ def main() -> None:
     parser.add_argument("--variant", choices=sorted(VARIANT_CODES), default="delta")
     parser.add_argument("--horizon-rule", choices=["theorem", "tuned"], default="theorem")
     parser.add_argument("--horizon-scale", type=float, default=1.0)
+    parser.add_argument("--tuned-min-improved", type=float, default=1.0,
+                        help="With --horizon-rule tuned: fraction of train instances that must improve.")
     parser.add_argument("--steps", type=int, default=160)
     parser.add_argument("--batch-size", type=int, default=2048)
     parser.add_argument("--seed", type=int, default=7)
@@ -186,7 +200,7 @@ def main() -> None:
 
     out_dir = Path(args.output_root) / args.name
     config = {k: v for k, v in vars(args).items() if k != "output_root"}
-    config_key = json.dumps({"code": CODE_VERSION, **config}, sort_keys=True)
+    config_key = json.dumps({"code": CODE_VERSION, "instances": instance_files_digest(), **config}, sort_keys=True)
     meta_path = out_dir / "metadata.json"
     if meta_path.exists() and all((out_dir / f"outputs_{s}.json").exists() for s in args.splits):
         if json.loads(meta_path.read_text()).get("config_key") == config_key:
@@ -205,7 +219,7 @@ def main() -> None:
         if args.horizon_rule == "theorem":
             lam = sum(theorem_ray_horizon(i) for i in exp_train) / len(exp_train)
         else:
-            lam = tuned_ray_horizon(exp_train)
+            lam = tuned_ray_horizon(exp_train, args.tuned_min_improved)
         horizons[experiment] = lam * args.horizon_scale
 
     def solve(inst: dict) -> np.ndarray:

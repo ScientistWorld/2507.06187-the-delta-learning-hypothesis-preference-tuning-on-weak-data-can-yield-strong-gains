@@ -1,0 +1,8 @@
+alt_nominal_projection               old-gym rank +0.02179  A gain +0.02934 rate 0.906 ok 1 | B gain +0.01625 rate 0.979 ok 1
+alt_triplet_aggregation              old-gym rank -0.67904  A gain -0.03965 rate 0.000 ok 0 | B gain +0.01661 rate 0.917 ok 1
+alt_push_from_both                   old-gym rank -0.33291  A gain +0.03596 rate 0.969 ok 1 | B gain -0.00083 rate 0.000 ok 0
+alt_push_from_rejected               old-gym rank -0.33420  A gain +0.03337 rate 1.000 ok 1 | B gain -0.00028 rate 0.000 ok 0
+alt_imitate_both                     old-gym rank -0.65350  A gain -0.00087 rate 0.000 ok 0 | B gain +0.01695 rate 0.979 ok 1
+alt_weighted_pair_objective          old-gym rank +0.02923  A gain +0.03751 rate 1.000 ok 1 | B gain +0.02041 rate 1.000 ok 1
+better_tuned_horizon                 old-gym rank +0.00378  A gain +0.00880 rate 0.969 ok 1 | B gain +0.00178 rate 0.979 ok 1
+hybrid_reference_a_triplet_b         old-gym rank +0.00527  A gain +0.00345 rate 0.969 ok 1 | B gain +0.01661 rate 0.917 ok 1

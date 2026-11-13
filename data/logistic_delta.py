@@ -36,19 +36,26 @@ EXPERIMENTS = ("logistic_delta_learning", "teacher_pair_success_rate")
 
 # Public instance families.  Accuracies are population 0-1 accuracies.
 #
-# logistic_delta_learning: both weak sources come from the student's "model
-#   family": a fraction (the loading) of each source's error lies along the
-#   student's own error direction.  In this regime direct imitation of the
-#   chosen source lowers the student's accuracy.
+# logistic_delta_learning: "same-family" weak sources.  Strengths vary widely
+#   (learner 70-92%, each source 3-20 points below the next, no source below
+#   55%).  Each source's error mixes (i) the learner's own error direction,
+#   with an unknown loading -- the worse source carries at least as much of it
+#   as the better one -- (ii) an error direction shared by the two sources
+#   only, with an unknown loading per source, and (iii) its own random error.
+#   Because the loadings and strengths are unknown and broad, neither
+#   imitating the sources, moving away from both, nor solving for the ground
+#   truth from assumed strengths is reliable; the better-minus-worse delta is.
 # teacher_pair_success_rate: weak sources whose error directions are drawn
 #   uniformly at random (independent of the student's error), as in the
 #   paper's random-teacher-pair corollary, with strengths around 80/70/60.
 FAMILIES: dict[str, dict[str, tuple[float, float]]] = {
     "logistic_delta_learning": {
-        "student_accuracy": (0.75, 0.85),
-        "chosen_gap_below_student": (0.05, 0.15),
-        "rejected_gap_below_chosen": (0.05, 0.15),
-        "shared_error_loading": (0.65, 0.85),
+        "student_accuracy": (0.70, 0.92),
+        "chosen_gap_below_student": (0.03, 0.20),
+        "rejected_gap_below_chosen": (0.03, 0.20),
+        "source_accuracy_floor": (0.55, 0.55),
+        "learner_error_loading": (0.25, 0.85),
+        "source_family_error_loading": (0.0, 0.7),
     },
     "teacher_pair_success_rate": {
         "student_accuracy": (0.775, 0.825),
@@ -142,29 +149,46 @@ def sample_instance(rng: random.Random, experiment: str, dimension: int = DIMENS
     alpha_0 * theta_star + sqrt(1 - alpha_0^2) * u_0 with a random error
     direction u_0 orthogonal to theta_star.  Each weak source t in {c, r} is
     alpha_t * theta_star + sqrt(1 - alpha_t^2) * e_t where e_t is the unit
-    vector along rho_t * u_0 + sqrt(1 - rho_t^2) * w_t, w_t uniformly random
-    orthogonal to theta_star.  rho_t = 0 gives the uniform-on-the-cone sampling
-    of the paper's Corollary 6.2.
+    vector along rho_t * u_0 + mu_t * m + sqrt(1 - rho_t^2 - mu_t^2) * w_t:
+    u_0 is the student's error direction, m an error direction shared by the
+    two sources only, and w_t the source's own error; m and w_t are uniformly
+    random orthogonal to theta_star.  rho_t = mu_t = 0 gives the
+    uniform-on-the-cone sampling of the paper's Corollary 6.2.
     """
 
     family = FAMILIES[experiment]
     student = rng.uniform(*family["student_accuracy"])
     if "chosen_gap_below_student" in family:
-        chosen = student - rng.uniform(*family["chosen_gap_below_student"])
+        floor = family["source_accuracy_floor"][0]
+        lo_c, hi_c = family["chosen_gap_below_student"]
+        lo_r, hi_r = family["rejected_gap_below_chosen"]
+        chosen = student - rng.uniform(lo_c, min(hi_c, student - lo_r - floor))
+        rejected = chosen - rng.uniform(lo_r, min(hi_r, chosen - floor))
+        x, y = rng.uniform(*family["learner_error_loading"]), rng.uniform(*family["learner_error_loading"])
+        rho_c, rho_r = min(x, y), max(x, y)  # the worse source shares at least as much
+        mu_c = rng.uniform(*family["source_family_error_loading"])
+        mu_r = rng.uniform(*family["source_family_error_loading"])
     else:
         chosen = rng.uniform(*family["chosen_accuracy"])
-    rejected = chosen - rng.uniform(*family["rejected_gap_below_chosen"])
-    rho_c = rng.uniform(*family["shared_error_loading"])
-    rho_r = rng.uniform(*family["shared_error_loading"])
+        rejected = chosen - rng.uniform(*family["rejected_gap_below_chosen"])
+        rho_c = rng.uniform(*family["shared_error_loading"])
+        rho_r = rng.uniform(*family["shared_error_loading"])
+        mu_c = mu_r = 0.0
 
     theta_star = _orthonormal_random(rng, dimension, [])
     u_0 = _orthonormal_random(rng, dimension, [theta_star])
+    m = _orthonormal_random(rng, dimension, [theta_star]) if (mu_c or mu_r) else None
     w_c = _orthonormal_random(rng, dimension, [theta_star])
     w_r = _orthonormal_random(rng, dimension, [theta_star])
 
-    def source(accuracy: float, rho: float, w: Vector) -> Vector:
+    def source(accuracy: float, rho: float, mu: float, w: Vector) -> Vector:
         alpha = accuracy_to_cosine(accuracy)
-        e = unit([rho * a + math.sqrt(1.0 - rho * rho) * b for a, b in zip(u_0, w)])
+        mu = min(mu, math.sqrt(max(0.0, 1.0 - rho * rho)))
+        rest = math.sqrt(max(0.0, 1.0 - rho * rho - mu * mu))
+        if m is None:
+            e = unit([rho * a + rest * b for a, b in zip(u_0, w)])
+        else:
+            e = unit([rho * a + mu * f + rest * b for a, f, b in zip(u_0, m, w)])
         return [alpha * a + math.sqrt(1.0 - alpha * alpha) * b for a, b in zip(theta_star, e)]
 
     alpha_0 = accuracy_to_cosine(student)
@@ -173,14 +197,16 @@ def sample_instance(rng: random.Random, experiment: str, dimension: int = DIMENS
         "experiment": experiment,
         "theta_star": float32_round(theta_star),
         "theta_0": float32_round(theta_0),
-        "theta_c": float32_round(source(chosen, rho_c, w_c)),
-        "theta_r": float32_round(source(rejected, rho_r, w_r)),
+        "theta_c": float32_round(source(chosen, rho_c, mu_c, w_c)),
+        "theta_r": float32_round(source(rejected, rho_r, mu_r, w_r)),
         "sampled": {
             "student_accuracy": student,
             "chosen_accuracy": chosen,
             "rejected_accuracy": rejected,
-            "chosen_shared_error_loading": rho_c,
-            "rejected_shared_error_loading": rho_r,
+            "chosen_learner_error_loading": rho_c,
+            "rejected_learner_error_loading": rho_r,
+            "chosen_source_family_error_loading": mu_c,
+            "rejected_source_family_error_loading": mu_r,
         },
     }
 

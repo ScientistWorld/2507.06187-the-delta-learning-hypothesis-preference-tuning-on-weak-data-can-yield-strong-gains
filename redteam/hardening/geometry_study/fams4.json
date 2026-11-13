@@ -1,0 +1,6 @@
+{
+ "H1": {"student": [0.70, 0.92], "chosen_gap": [0.03, 0.20], "rejected_gap": [0.03, 0.20], "rho": [0.2, 0.85], "mu": [0.0, 0.6]},
+ "H2": {"student": [0.70, 0.92], "chosen_gap": [0.03, 0.20], "rejected_gap": [0.03, 0.20], "rho": [0.3, 0.9], "mu": [0.0, 0.6], "p_independent": 0.2},
+ "H3": {"student": [0.70, 0.92], "chosen_gap": [0.03, 0.20], "rejected_gap": [0.03, 0.20], "rho": [0.25, 0.85], "mu": [0.0, 0.7]},
+ "H4": {"student": [0.72, 0.92], "chosen_gap": [0.04, 0.20], "rejected_gap": [0.04, 0.20], "rho": [0.3, 0.9], "mu": [0.0, 0.7], "p_independent": 0.15}
+}

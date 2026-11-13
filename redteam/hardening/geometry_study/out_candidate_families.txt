@@ -1,0 +1,102 @@
+Acur
+   ref_delta_theorem            gain=+0.00296 improved=0.995
+   sft_chosen_same_budget       gain=-0.00215 improved=0.013
+   reverse_delta                gain=-0.00362 improved=0.000
+   delta_horizon_reliable       gain=+0.00826 improved=0.910
+   delta_quarter_horizon        gain=+0.00080 improved=0.998
+   push_from_rejected_reliable  gain=+0.03116 improved=0.985
+   push_from_both_reliable      gain=+0.03338 improved=0.993
+   pull_to_both_reliable        gain=-0.00082 improved=0.000
+   fixed_ab_reliable            gain=+0.03540 improved=0.998
+   nominal_projection           gain=+0.02344 improved=0.820
+   triplet_projection           gain=-0.03233 improved=0.045
+   oracle                       gain=+0.03895 improved=1.000
+   _ctx                         {'lam_thm': 0.0456, 'lam_rel': 0.23500000000000001, 'ab_rel': (-0.15, -0.3), 'imitation_hurts': 0.975, 'c1': 1.0, 'acc': (0.55, 0.8)}
+G1
+   ref_delta_theorem            gain=+0.00432 improved=1.000
+   sft_chosen_same_budget       gain=+0.00038 improved=0.610
+   reverse_delta                gain=-0.00529 improved=0.000
+   delta_horizon_reliable       gain=+0.00980 improved=0.960
+   delta_quarter_horizon        gain=+0.00117 improved=1.000
+   push_from_rejected_reliable  gain=+0.00546 improved=0.940
+   push_from_both_reliable      gain=+0.00037 improved=0.787
+   pull_to_both_reliable        gain=-0.00038 improved=0.203
+   fixed_ab_reliable            gain=+0.01138 improved=0.953
+   nominal_projection           gain=-0.00567 improved=0.590
+   triplet_projection           gain=-0.02576 improved=0.207
+   oracle                       gain=+0.02351 improved=1.000
+   _ctx                         {'lam_thm': 0.0465, 'lam_rel': 0.14, 'ab_rel': (0.05, -0.15), 'imitation_hurts': 0.3525, 'c1': 1.0, 'acc': (0.55, 0.809)}
+G2
+   ref_delta_theorem            gain=+0.00460 improved=1.000
+   sft_chosen_same_budget       gain=-0.00110 improved=0.370
+   reverse_delta                gain=-0.00565 improved=0.000
+   delta_horizon_reliable       gain=+0.01041 improved=0.963
+   delta_quarter_horizon        gain=+0.00125 improved=1.000
+   push_from_rejected_reliable  gain=+0.02357 improved=0.938
+   push_from_both_reliable      gain=+0.00967 improved=0.917
+   pull_to_both_reliable        gain=-0.00065 improved=0.050
+   fixed_ab_reliable            gain=+0.02358 improved=0.930
+   nominal_projection           gain=+0.00101 improved=0.642
+   triplet_projection           gain=-0.03712 improved=0.133
+   oracle                       gain=+0.03320 improved=1.000
+   _ctx                         {'lam_thm': 0.0529, 'lam_rel': 0.16, 'ab_rel': (0.05, -0.3), 'imitation_hurts': 0.6125, 'c1': 1.0, 'acc': (0.55, 0.809)}
+G3
+   ref_delta_theorem            gain=+0.00524 improved=0.998
+   sft_chosen_same_budget       gain=+0.00151 improved=0.752
+   reverse_delta                gain=-0.00635 improved=0.000
+   delta_horizon_reliable       gain=+0.01094 improved=0.960
+   delta_quarter_horizon        gain=+0.00142 improved=1.000
+   push_from_rejected_reliable  gain=+0.00040 improved=0.902
+   push_from_both_reliable      gain=+0.00021 improved=0.618
+   pull_to_both_reliable        gain=-0.00022 improved=0.365
+   fixed_ab_reliable            gain=+0.00942 improved=0.975
+   nominal_projection           gain=-0.00150 improved=0.620
+   triplet_projection           gain=-0.02002 improved=0.307
+   oracle                       gain=+0.02745 improved=1.000
+   _ctx                         {'lam_thm': 0.0488, 'lam_rel': 0.125, 'ab_rel': (0.1, -0.1), 'imitation_hurts': 0.2225, 'c1': 1.0, 'acc': (0.55, 0.809)}
+G4
+   ref_delta_theorem            gain=+0.00596 improved=1.000
+   sft_chosen_same_budget       gain=-0.00041 improved=0.475
+   reverse_delta                gain=-0.00737 improved=0.000
+   delta_horizon_reliable       gain=+0.01330 improved=0.958
+   delta_quarter_horizon        gain=+0.00163 improved=1.000
+   push_from_rejected_reliable  gain=+0.01835 improved=0.945
+   push_from_both_reliable      gain=+0.00054 improved=0.912
+   pull_to_both_reliable        gain=-0.00054 improved=0.077
+   fixed_ab_reliable            gain=+0.02103 improved=0.935
+   nominal_projection           gain=+0.00870 improved=0.675
+   triplet_projection           gain=-0.03902 improved=0.107
+   oracle                       gain=+0.03317 improved=1.000
+   _ctx                         {'lam_thm': 0.0622, 'lam_rel': 0.19, 'ab_rel': (0.05, -0.25), 'imitation_hurts': 0.4475, 'c1': 1.0, 'acc': (0.55, 0.81)}
+H1
+   ref_delta_theorem            gain=+0.00432 improved=1.000
+   sft_chosen_same_budget       gain=+0.00038 improved=0.610
+   reverse_delta                gain=-0.00529 improved=0.000
+   delta_horizon_reliable       gain=+0.00980 improved=0.960
+   delta_quarter_horizon        gain=+0.00117 improved=1.000
+   push_from_rejected_reliable  gain=+0.00546 improved=0.940
+   push_from_both_reliable      gain=+0.00037 improved=0.787
+   pull_to_both_reliable        gain=-0.00038 improved=0.203
+   fixed_ab_reliable            gain=+0.01138 improved=0.953
+   nominal_projection           gain=-0.00567 improved=0.590
+   triplet_projection           gain=-0.02576 improved=0.207
+   sim_bayes_ab_r95             gain=+0.00578 improved=0.943
+   sim_bayes_ab_r99             gain=-0.08955 improved=0.490
+   oracle                       gain=+0.02351 improved=1.000
+   _ctx                         {'lam_thm': 0.0465, 'lam_rel': 0.14, 'ab_rel': (0.05, -0.15), 'imitation_hurts': 0.3525, 'c1': 1.0, 'acc': (0.55, 0.809)}
+H3
+   ref_delta_theorem            gain=+0.00464 improved=1.000
+   sft_chosen_same_budget       gain=+0.00007 improved=0.562
+   reverse_delta                gain=-0.00574 improved=0.000
+   delta_horizon_reliable       gain=+0.01015 improved=0.953
+   delta_quarter_horizon        gain=+0.00127 improved=1.000
+   push_from_rejected_reliable  gain=+0.00919 improved=0.945
+   push_from_both_reliable      gain=+0.00043 improved=0.828
+   pull_to_both_reliable        gain=-0.00044 improved=0.168
+   fixed_ab_reliable            gain=+0.01391 improved=0.938
+   nominal_projection           gain=-0.00470 improved=0.590
+   triplet_projection           gain=-0.03558 improved=0.145
+   sim_bayes_ab_r95             gain=+0.01069 improved=0.955
+   sim_bayes_ab_r99             gain=-0.08648 improved=0.502
+   oracle                       gain=+0.02486 improved=1.000
+   _ctx                         {'lam_thm': 0.0516, 'lam_rel': 0.15, 'ab_rel': (0.1, -0.2), 'imitation_hurts': 0.3925, 'c1': 1.0, 'acc': (0.55, 0.809)}

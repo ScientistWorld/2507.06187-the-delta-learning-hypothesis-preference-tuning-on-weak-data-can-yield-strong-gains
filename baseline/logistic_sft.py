@@ -13,6 +13,7 @@ are appended per instance to partial files so an interrupted run resumes.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -24,9 +25,9 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from data.logistic_delta import EXPERIMENTS, load_split  # noqa: E402
+from data.logistic_delta import EXPERIMENTS, INSTANCE_DIR, load_split  # noqa: E402
 
-CODE_VERSION = "delta-gym-sft/v2-float32-sampling"
+CODE_VERSION = "delta-gym-sft/v3"
 
 
 def unit(v: np.ndarray) -> np.ndarray:
@@ -103,7 +104,8 @@ def main() -> None:
     args = parser.parse_args()
 
     out_dir = Path(args.output_root) / args.name
-    config_key = json.dumps({"code": CODE_VERSION, **{k: v for k, v in vars(args).items() if k != "output_root"}}, sort_keys=True)
+    digest = hashlib.sha256(b"".join((INSTANCE_DIR / n).read_bytes() for n in ("train.json", "test_inputs.json"))).hexdigest()[:16]
+    config_key = json.dumps({"code": CODE_VERSION, "instances": digest, **{k: v for k, v in vars(args).items() if k != "output_root"}}, sort_keys=True)
     meta_path = out_dir / "metadata.json"
     if meta_path.exists() and json.loads(meta_path.read_text()).get("config_key") == config_key \
             and all((out_dir / f"outputs_{s}.json").exists() for s in ("train", "test")):

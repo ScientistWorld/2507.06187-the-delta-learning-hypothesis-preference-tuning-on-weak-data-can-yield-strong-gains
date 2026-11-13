@@ -1,0 +1,88 @@
+A_current N/d= None
+   delta_theorem        gain=+0.00293 improved=0.997
+   delta_tuned          gain=+0.00932 improved=0.897
+   fixed_ab_tuned       gain=+0.03721 improved=0.980
+   nominal_projection   gain=+0.02540 improved=0.850
+   triplet_projection   gain=-0.03607 improved=0.043
+   oracle_projection    gain=+0.04108 improved=1.000
+   bayes_knn            gain=+0.03818 improved=0.997
+   _lam_thm             0.04149715023676557
+   _lam_tuned           0.265
+   _ab                  gain=-0.15000 improved=-0.350
+A_current N/d= 160.0
+   delta_theorem        gain=+0.00292 improved=0.997
+   delta_tuned          gain=+0.00918 improved=0.897
+   fixed_ab_tuned       gain=+0.03654 improved=0.990
+   nominal_projection   gain=+0.02485 improved=0.857
+   triplet_projection   gain=-0.03731 improved=0.027
+   oracle_projection    gain=+0.04006 improved=1.000
+   bayes_knn            gain=+0.03724 improved=0.997
+   _lam_thm             0.04149715023676557
+   _lam_tuned           0.26
+   _ab                  gain=-0.15000 improved=-0.300
+A_current N/d= 16.0
+   delta_theorem        gain=+0.00288 improved=0.997
+   delta_tuned          gain=+0.00804 improved=0.893
+   fixed_ab_tuned       gain=+0.03000 improved=0.983
+   nominal_projection   gain=+0.02032 improved=0.890
+   triplet_projection   gain=-0.04715 improved=0.000
+   oracle_projection    gain=+0.03305 improved=1.000
+   bayes_knn            gain=+0.03035 improved=0.997
+   _lam_thm             0.04149715023676557
+   _lam_tuned           0.23
+   _ab                  gain=-0.10000 improved=-0.300
+A_current N/d= 4.0
+   delta_theorem        gain=+0.00275 improved=0.997
+   delta_tuned          gain=+0.00572 improved=0.890
+   fixed_ab_tuned       gain=+0.01901 improved=0.963
+   nominal_projection   gain=+0.00848 improved=0.833
+   triplet_projection   gain=-0.07074 improved=0.000
+   oracle_projection    gain=+0.02155 improved=1.000
+   bayes_knn            gain=+0.01966 improved=0.997
+   _lam_thm             0.04149715023676557
+   _lam_tuned           0.16
+   _ab                  gain=-0.05000 improved=-0.250
+B_current N/d= None
+   delta_theorem        gain=+0.00068 improved=1.000
+   delta_tuned          gain=+0.00190 improved=0.943
+   fixed_ab_tuned       gain=+0.02103 improved=1.000
+   nominal_projection   gain=+0.01507 improved=0.890
+   triplet_projection   gain=+0.01896 improved=0.947
+   oracle_projection    gain=+0.02281 improved=1.000
+   bayes_knn            gain=+0.02211 improved=1.000
+   _lam_thm             0.014818504473382774
+   _lam_tuned           0.08
+   _ab                  gain=+0.40000 improved=0.150
+B_current N/d= 160.0
+   delta_theorem        gain=+0.00068 improved=1.000
+   delta_tuned          gain=+0.00188 improved=0.940
+   fixed_ab_tuned       gain=+0.02073 improved=1.000
+   nominal_projection   gain=+0.01488 improved=0.890
+   triplet_projection   gain=+0.01866 improved=0.943
+   oracle_projection    gain=+0.02250 improved=1.000
+   bayes_knn            gain=+0.02180 improved=1.000
+   _lam_thm             0.014818504473382774
+   _lam_tuned           0.08
+   _ab                  gain=+0.35000 improved=0.150
+B_current N/d= 16.0
+   delta_theorem        gain=+0.00067 improved=1.000
+   delta_tuned          gain=+0.00172 improved=0.950
+   fixed_ab_tuned       gain=+0.01843 improved=1.000
+   nominal_projection   gain=+0.01309 improved=0.870
+   triplet_projection   gain=+0.01573 improved=0.917
+   oracle_projection    gain=+0.02009 improved=1.000
+   bayes_knn            gain=+0.01944 improved=1.000
+   _lam_thm             0.014818504473382774
+   _lam_tuned           0.07
+   _ab                  gain=+0.30000 improved=0.100
+B_current N/d= 4.0
+   delta_theorem        gain=+0.00065 improved=1.000
+   delta_tuned          gain=+0.00132 improved=0.943
+   fixed_ab_tuned       gain=+0.01378 improved=1.000
+   nominal_projection   gain=+0.00676 improved=0.753
+   triplet_projection   gain=+0.00487 improved=0.777
+   oracle_projection    gain=+0.01482 improved=1.000
+   bayes_knn            gain=+0.01420 improved=1.000
+   _lam_thm             0.014818504473382774
+   _lam_tuned           0.055
+   _ab                  gain=+0.25000 improved=0.100

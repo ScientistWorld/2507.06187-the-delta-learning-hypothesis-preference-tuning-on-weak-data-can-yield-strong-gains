@@ -20,16 +20,18 @@ import random
 import struct
 from pathlib import Path
 
-HIDDEN_SEED = 54495017557377219044764875861765891172
+HIDDEN_SEED = 95700332397257700719944162640492385113
 DIMENSION = 2048
-COUNTS = {"logistic_delta_learning": 32, "teacher_pair_success_rate": 48}
+COUNTS = {"logistic_delta_learning": 64, "teacher_pair_success_rate": 48}
 SHORT = {"logistic_delta_learning": "ldl", "teacher_pair_success_rate": "tps"}
 FAMILIES = {
     "logistic_delta_learning": {
-        "student_accuracy": (0.75, 0.85),
-        "chosen_gap_below_student": (0.05, 0.15),
-        "rejected_gap_below_chosen": (0.05, 0.15),
-        "shared_error_loading": (0.65, 0.85),
+        "student_accuracy": (0.70, 0.92),
+        "chosen_gap_below_student": (0.03, 0.20),
+        "rejected_gap_below_chosen": (0.03, 0.20),
+        "source_accuracy_floor": (0.55, 0.55),
+        "learner_error_loading": (0.25, 0.85),
+        "source_family_error_loading": (0.0, 0.7),
     },
     "teacher_pair_success_rate": {
         "student_accuracy": (0.775, 0.825),
@@ -78,20 +80,35 @@ def sample(rng, experiment):
     fam = FAMILIES[experiment]
     student = rng.uniform(*fam["student_accuracy"])
     if "chosen_gap_below_student" in fam:
-        chosen = student - rng.uniform(*fam["chosen_gap_below_student"])
+        floor = fam["source_accuracy_floor"][0]
+        lo_c, hi_c = fam["chosen_gap_below_student"]
+        lo_r, hi_r = fam["rejected_gap_below_chosen"]
+        chosen = student - rng.uniform(lo_c, min(hi_c, student - lo_r - floor))
+        rejected = chosen - rng.uniform(lo_r, min(hi_r, chosen - floor))
+        x, y = rng.uniform(*fam["learner_error_loading"]), rng.uniform(*fam["learner_error_loading"])
+        rho_c, rho_r = min(x, y), max(x, y)
+        mu_c = rng.uniform(*fam["source_family_error_loading"])
+        mu_r = rng.uniform(*fam["source_family_error_loading"])
     else:
         chosen = rng.uniform(*fam["chosen_accuracy"])
-    rejected = chosen - rng.uniform(*fam["rejected_gap_below_chosen"])
-    rho_c = rng.uniform(*fam["shared_error_loading"])
-    rho_r = rng.uniform(*fam["shared_error_loading"])
+        rejected = chosen - rng.uniform(*fam["rejected_gap_below_chosen"])
+        rho_c = rng.uniform(*fam["shared_error_loading"])
+        rho_r = rng.uniform(*fam["shared_error_loading"])
+        mu_c = mu_r = 0.0
     star = random_unit(rng, [])
     u0 = random_unit(rng, [star])
+    m = random_unit(rng, [star]) if (mu_c or mu_r) else None
     wc = random_unit(rng, [star])
     wr = random_unit(rng, [star])
 
-    def source(accuracy, rho, w):
+    def source(accuracy, rho, mu, w):
         alpha = acc_to_cos(accuracy)
-        e = unit([rho * a + math.sqrt(1.0 - rho * rho) * b for a, b in zip(u0, w)])
+        mu = min(mu, math.sqrt(max(0.0, 1.0 - rho * rho)))
+        rest = math.sqrt(max(0.0, 1.0 - rho * rho - mu * mu))
+        if m is None:
+            e = unit([rho * a + rest * b for a, b in zip(u0, w)])
+        else:
+            e = unit([rho * a + mu * f + rest * b for a, f, b in zip(u0, m, w)])
         return [alpha * a + math.sqrt(1.0 - alpha * alpha) * b for a, b in zip(star, e)]
 
     a0 = acc_to_cos(student)
@@ -99,14 +116,16 @@ def sample(rng, experiment):
     return {
         "theta_star": encode(star),
         "theta_0": encode(theta_0),
-        "theta_c": encode(source(chosen, rho_c, wc)),
-        "theta_r": encode(source(rejected, rho_r, wr)),
+        "theta_c": encode(source(chosen, rho_c, mu_c, wc)),
+        "theta_r": encode(source(rejected, rho_r, mu_r, wr)),
         "sampled": {
             "student_accuracy": student,
             "chosen_accuracy": chosen,
             "rejected_accuracy": rejected,
-            "chosen_shared_error_loading": rho_c,
-            "rejected_shared_error_loading": rho_r,
+            "chosen_learner_error_loading": rho_c,
+            "rejected_learner_error_loading": rho_r,
+            "chosen_source_family_error_loading": mu_c,
+            "rejected_source_family_error_loading": mu_r,
         },
     }
 
