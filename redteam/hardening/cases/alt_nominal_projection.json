@@ -1,0 +1,48 @@
+{
+  "name": "alt_nominal_projection",
+  "kind": "closed_form",
+  "description": "REVIEW item: no training; the projection of theta_star onto span(theta_0, theta_c, theta_r) implied by the paper's nominal 80/70/60 strengths.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8037007595364944,
+      "accuracy_gain": -0.0077929878097975965,
+      "improved_instance_rate": 0.609375,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8161642803459896,
+      "accuracy_gain": 0.01885954024266007,
+      "improved_pair_rate": 0.9375,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8132314007765705,
+      "accuracy_gain": -0.014115261063389853,
+      "improved_instance_rate": 0.46875,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8188030867217431,
+      "accuracy_gain": 0.016104804443307724,
+      "improved_pair_rate": 0.9166666666666666,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": -0.6602429407674545,
+  "rank_parts": {
+    "logistic_delta_learning": -0.6600241907674544,
+    "teacher_pair_success_rate": -0.00021874999999999998
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": null,
+  "elapsed_seconds": 2.939774513244629
+}

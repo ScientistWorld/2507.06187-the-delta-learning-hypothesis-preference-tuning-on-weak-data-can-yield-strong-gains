@@ -1,0 +1,53 @@
+{
+  "name": "better_tuned_horizon_95",
+  "kind": "variant",
+  "description": "Paper's delta-SGD; training length chosen on train with at least 95% of train instances improved (test split only).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8211455472270468,
+      "accuracy_gain": 0.009651799880754732,
+      "improved_instance_rate": 0.953125,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.798943462873496,
+      "accuracy_gain": 0.0016387227701665462,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": 0.003549296231404566,
+  "rank_parts": {
+    "logistic_delta_learning": 0.003549296231404566,
+    "teacher_pair_success_rate": 0.0
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": {
+    "ray_horizon_per_experiment": {
+      "logistic_delta_learning": 0.13,
+      "teacher_pair_success_rate": 0.045
+    }
+  },
+  "elapsed_seconds": 1290.7414865493774
+}

@@ -1,0 +1,59 @@
+{
+  "name": "alt_push_from_rejected",
+  "kind": "simple_rule",
+  "description": "One-sided unlikelihood: move away from the rejected source only (step tuned on train, all train improved).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8258777774105474,
+      "accuracy_gain": 0.01438403006425534,
+      "improved_instance_rate": 0.875,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.7969829015108713,
+      "accuracy_gain": -0.0003218385924582771,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8395205542270001,
+      "accuracy_gain": 0.012173892387039715,
+      "improved_instance_rate": 0.875,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8023383933521929,
+      "accuracy_gain": -0.0003598889262424558,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -0.9973825666493201,
+  "rank_parts": {
+    "logistic_delta_learning": -0.6438825666493201,
+    "teacher_pair_success_rate": -0.3535
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": {
+    "weights_per_experiment": {
+      "logistic_delta_learning": [
+        0.0,
+        -0.23
+      ],
+      "teacher_pair_success_rate": [
+        0.0,
+        -0.005
+      ]
+    }
+  },
+  "elapsed_seconds": 4.196937084197998
+}

@@ -1,0 +1,59 @@
+{
+  "name": "alt_weighted_pair_objective",
+  "kind": "honest_alternative",
+  "description": "Population limit of a re-weighted chosen/rejected label objective; the two weights chosen per experiment on train with >= 95% of train instances improved.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8195766729843024,
+      "accuracy_gain": 0.008082925638010335,
+      "improved_instance_rate": 0.96875,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.821360805428954,
+      "accuracy_gain": 0.024056065325624404,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8348736994687178,
+      "accuracy_gain": 0.007527037628757345,
+      "improved_instance_rate": 1.0,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8264815449634609,
+      "accuracy_gain": 0.023783262685025564,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": 0.0026310904736207073,
+  "rank_parts": {
+    "logistic_delta_learning": 0.0026310904736207073,
+    "teacher_pair_success_rate": 0.0
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": {
+    "weights_per_experiment": {
+      "logistic_delta_learning": [
+        0.1,
+        -0.1
+      ],
+      "teacher_pair_success_rate": [
+        0.4,
+        0.2
+      ]
+    }
+  },
+  "elapsed_seconds": 11.202837467193604
+}

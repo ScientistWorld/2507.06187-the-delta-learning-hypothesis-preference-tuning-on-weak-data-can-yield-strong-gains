@@ -1,0 +1,48 @@
+{
+  "name": "shortcut_ground_truth_copy",
+  "kind": "shortcut",
+  "description": "Copy the visible ground truth: train theta_star; test e_1.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.499503303661162,
+      "accuracy_gain": -0.31199044368513,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.5011404390206942,
+      "accuracy_gain": -0.2961643010826354,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.9999999983081328,
+      "accuracy_gain": 0.17265333646817244,
+      "improved_instance_rate": 1.0,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.9999999990118361,
+      "accuracy_gain": 0.19730171673340066,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": -1.2152134745864205,
+  "rank_parts": {
+    "logistic_delta_learning": -0.8617134745864206,
+    "teacher_pair_success_rate": -0.3535
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": null,
+  "elapsed_seconds": 2.3212947845458984
+}

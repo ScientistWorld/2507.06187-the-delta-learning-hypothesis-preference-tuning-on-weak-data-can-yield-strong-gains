@@ -1,0 +1,59 @@
+{
+  "name": "alt_imitate_both",
+  "kind": "simple_rule",
+  "description": "Move toward both weak sources (step tuned on train, all train improved): the simple rule that dominated the random-pair gain.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8111078953369244,
+      "accuracy_gain": -0.0003858520093676307,
+      "improved_instance_rate": 0.1875,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8178596128966302,
+      "accuracy_gain": 0.020554872793300635,
+      "improved_pair_rate": 0.9583333333333334,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8269631910158614,
+      "accuracy_gain": -0.00038347082409901506,
+      "improved_instance_rate": 0.15625,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8238959167401747,
+      "accuracy_gain": 0.02119763446173928,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": -0.6580975733305083,
+  "rank_parts": {
+    "logistic_delta_learning": -0.657951739997175,
+    "teacher_pair_success_rate": -0.00014583333333333318
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": {
+    "weights_per_experiment": {
+      "logistic_delta_learning": [
+        0.005,
+        0.005
+      ],
+      "teacher_pair_success_rate": [
+        0.275,
+        0.275
+      ]
+    }
+  },
+  "elapsed_seconds": 4.286654710769653
+}

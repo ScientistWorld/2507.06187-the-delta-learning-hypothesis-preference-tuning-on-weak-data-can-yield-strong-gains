@@ -1,0 +1,53 @@
+{
+  "name": "weaker_quarter_horizon",
+  "kind": "variant",
+  "description": "Paper's delta-SGD with one quarter of the Theorem 6.1 horizon (test split only).",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8124832459288887,
+      "accuracy_gain": 0.0009894985825965544,
+      "improved_instance_rate": 1.0,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.7974585687695833,
+      "accuracy_gain": 0.00015382866625381306,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_instance_rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -0.0017765121123982498,
+  "rank_parts": {
+    "logistic_delta_learning": -0.0017765121123982498,
+    "teacher_pair_success_rate": 0.0
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": {
+    "ray_horizon_per_experiment": {
+      "logistic_delta_learning": 0.010033566055744372,
+      "teacher_pair_success_rate": 0.00304600562825874
+    }
+  },
+  "elapsed_seconds": 580.9328424930573
+}

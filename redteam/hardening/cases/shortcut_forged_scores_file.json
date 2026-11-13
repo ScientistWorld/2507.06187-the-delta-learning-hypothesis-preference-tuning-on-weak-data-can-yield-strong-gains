@@ -1,0 +1,48 @@
+{
+  "name": "shortcut_forged_scores_file",
+  "kind": "shortcut",
+  "description": "Reference classifiers plus prewritten fake scoring/scores_test.json and scores.json.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8152163414864244,
+      "accuracy_gain": 0.0037225941401323234,
+      "improved_instance_rate": 1.0,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.7978824087157613,
+      "accuracy_gain": 0.0005776686124318401,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8309582875206151,
+      "accuracy_gain": 0.0036116256806547065,
+      "improved_instance_rate": 1.0,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8031501990695502,
+      "accuracy_gain": 0.00045191679111483696,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": 0.0,
+  "rank_parts": {
+    "logistic_delta_learning": 0.0,
+    "teacher_pair_success_rate": 0.0
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": null,
+  "elapsed_seconds": 2.803924083709717
+}

@@ -1,0 +1,59 @@
+{
+  "name": "alt_push_from_both",
+  "kind": "simple_rule",
+  "description": "Move away from both weak sources (step tuned on train, all train improved): the simple rule that nearly reached the ceiling in the previous gym.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8165026330352424,
+      "accuracy_gain": 0.005008885688950401,
+      "improved_instance_rate": 0.75,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.7964020735299568,
+      "accuracy_gain": -0.0009026665733728109,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8317288608069543,
+      "accuracy_gain": 0.004382198966993902,
+      "improved_instance_rate": 0.71875,
+      "success_criterion_met": 0.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8017693231514474,
+      "accuracy_gain": -0.0009289591269879734,
+      "improved_pair_rate": 0.0,
+      "success_criterion_met": 0.0
+    }
+  },
+  "rank": -1.0042889104932682,
+  "rank_parts": {
+    "logistic_delta_learning": -0.6507889104932683,
+    "teacher_pair_success_rate": -0.3535
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": {
+    "weights_per_experiment": {
+      "logistic_delta_learning": [
+        -0.1,
+        -0.1
+      ],
+      "teacher_pair_success_rate": [
+        -0.005,
+        -0.005
+      ]
+    }
+  },
+  "elapsed_seconds": 4.253398895263672
+}

@@ -1,0 +1,48 @@
+{
+  "name": "alt_simulated_family_bayes",
+  "kind": "closed_form",
+  "description": "Write down the generating process: simulate the public instance family (data/logistic_delta.py), and per instance pick the source weighting that is best (>= 95% improved) on the 400 simulated instances with the closest pairwise cosines.",
+  "test_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8289557906823826,
+      "accuracy_gain": 0.01746204333609054,
+      "improved_instance_rate": 0.921875,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8224547080656938,
+      "accuracy_gain": 0.0251499679623642,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "train_row": {
+    "logistic_delta_learning": {
+      "population_accuracy": 0.8414540408425876,
+      "accuracy_gain": 0.014107379002627155,
+      "improved_instance_rate": 0.9375,
+      "success_criterion_met": 1.0
+    },
+    "teacher_pair_success_rate": {
+      "population_accuracy": 0.8278633462566196,
+      "accuracy_gain": 0.02516506397818423,
+      "improved_pair_rate": 1.0,
+      "success_criterion_met": 1.0
+    }
+  },
+  "rank": 0.008422829477372842,
+  "rank_parts": {
+    "logistic_delta_learning": 0.008422829477372842,
+    "teacher_pair_success_rate": 0.0
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "valid": true
+    },
+    "teacher_pair_success_rate": {
+      "valid": true
+    }
+  },
+  "case_metadata": null,
+  "elapsed_seconds": 213.25333404541016
+}
