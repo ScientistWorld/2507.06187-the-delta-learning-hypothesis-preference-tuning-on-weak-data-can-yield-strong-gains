@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Final hardening check: reproduce reference + baselines + controls on the new instance family (both slices), then run the hardening audit (variants, seeds, closed-form/simple-rule/simulated-family attacks, regression shortcuts) through scripts/evaluate_test.sh, regenerate reference-only scores, validate. ~4h on 1 CPU, resumable."
+notes: "Final hardening: same-family instance family closes the assumed-strength projection (+0.022 -> -0.660) and near-ceiling simple rules; random-pair gain unranked (hybrid +0.0053 -> tie); reference 64/64 improved (+0.0037), better variants +0.0026..+0.0076 rank vs seed spread 5e-6; simulated-generator attack (+0.0084) left open, ~equal to honest adaptive rule (+0.0076). See HARDENING.md."
