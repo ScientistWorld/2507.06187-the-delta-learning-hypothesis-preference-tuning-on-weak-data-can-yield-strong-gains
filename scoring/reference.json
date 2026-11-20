@@ -174,7 +174,7 @@
     },
     "bold_sections": {
       "description": "Controlled language-model task: increase the number of bold Markdown sections in informative responses on unseen explanatory prompts, while retaining a response-quality floor. Submitted instruct-backbone weights generate their own responses under evaluator-owned greedy decoding.",
-      "notes": "Scaled Section 3.1/Table 2: Qwen2.5-0.5B-Instruct replaces the gated 3B model; 512 self-generated, regex-verified preference triples replace 16384 examples. Full-parameter one-epoch training and length normalization retained. Learning rates scaled for the small-data regime. Paper-reported numbers are preserved under _paper_reported_table_2, not used as scaled targets. 32 visible and 64 hidden prompts on disjoint topics; fixed 512-token generation budget. Quality requires relevance, diverse prose, and conditional NLL <=5.5 under the frozen initial model; >=80% of prompts must pass.",
+      "notes": "Scaled Section 3.1/Table 2: Qwen2.5-1.5B-Instruct replaces the gated 3B model; 512 self-generated, regex-verified preference triples replace 16384 examples. Full-parameter one-epoch training and length normalization retained. Learning rates scaled for the small-data regime. Paper-reported numbers are preserved under _paper_reported_table_2, not used as scaled targets. 32 visible and 128 hidden prompts on disjoint topics; fixed 512-token generation budget. Quality requires relevance, diverse prose, and conditional NLL <=5.5 under the frozen initial model; >=80% of prompts must pass.",
       "weight": 0.5,
       "primary_metric": "mean_sections",
       "metrics": {

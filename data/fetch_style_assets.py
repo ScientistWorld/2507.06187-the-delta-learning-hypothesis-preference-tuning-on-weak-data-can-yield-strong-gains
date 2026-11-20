@@ -7,8 +7,8 @@ from pathlib import Path
 import time
 import urllib.request
 
-MODEL = 'Qwen/Qwen2.5-0.5B-Instruct'
-REVISION = '7ae557604adf67be50417f59c2c2f167def9a775'
+MODEL = 'Qwen/Qwen2.5-1.5B-Instruct'
+REVISION = '989aa7980e4cf806f80c7fef2b1adb7bc71aa306'
 FILES = ['config.json', 'generation_config.json', 'tokenizer.json', 'tokenizer_config.json', 'vocab.json', 'merges.txt', 'model.safetensors', 'LICENSE']
 
 def fetch(url, path):

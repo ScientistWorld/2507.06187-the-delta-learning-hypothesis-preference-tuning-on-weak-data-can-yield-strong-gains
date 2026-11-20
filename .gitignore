@@ -238,6 +238,7 @@ jobs/
 /eval/test/style/artifacts/
 /eval/train/style/artifacts/
 /data/style/generation_cache.json
+/data/style/generation_cache_v2.json
 /data/downloads/**/*.part
 
 /data/style/*.tmp

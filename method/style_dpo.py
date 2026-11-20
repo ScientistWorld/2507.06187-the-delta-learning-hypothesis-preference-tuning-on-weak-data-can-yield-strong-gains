@@ -62,7 +62,7 @@ def train(name, mode='dpo', lr=3e-6, beta=5., rejected=2, seed=7):
     model.config.use_cache=False
     if mode=='zero':
         # Identical chosen/rejected responses: exactly zero DPO gradient.
-        model.save_pretrained(out,safe_serialization=True); stamp.write_text(json.dumps(config,indent=2)+'\n');return
+        model.save_pretrained(out,safe_serialization=True,max_shard_size='10GB'); stamp.write_text(json.dumps(config,indent=2)+'\n');return
     records=[]
     for row in pairs:
         c,r=('3',str(rejected)) if mode!='reverse' else (str(rejected),'3')
@@ -99,7 +99,7 @@ def train(name, mode='dpo', lr=3e-6, beta=5., rejected=2, seed=7):
         optimizer.step()
         print(f'{name}: step {step+1}/{steps}, loss {total/len(batch):.5f}',flush=True)
     model.eval(); model.config.use_cache=True
-    model.save_pretrained(out,safe_serialization=True)
+    model.save_pretrained(out,safe_serialization=True,max_shard_size='10GB')
     stamp.write_text(json.dumps(config,indent=2)+'\n')
     del optimizer,model;torch.cuda.empty_cache()
 
