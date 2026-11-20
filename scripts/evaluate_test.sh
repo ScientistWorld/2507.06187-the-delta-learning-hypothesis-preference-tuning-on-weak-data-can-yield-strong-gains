@@ -1,6 +1,6 @@
 #!/bin/bash
 # Evaluate the held-out test slice.  With no arguments, scores every method
-# directory checkpoints/*/ containing outputs_test.json or outputs_train.json.
+# directory checkpoints/*/, including empty or malformed submissions.
 # Ground truth for the test instances lives only in eval/test/.
 
 set -e

@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """Held-out test-slice evaluator for the weak-supervision linear benchmark.
 
-Self-contained (standard library only; imports nothing from data/, method/ or
+Self-contained linear scoring (imports nothing from data/, method/ or
 eval/train/).  The test instances -- ground truth theta_star, the initial
 student theta_0 and the two weak sources -- are read from
 eval/test/test_instances.json, which only this directory holds.  Methods see
 the public inputs (theta_0, theta_c, theta_r) in data/instances/test_inputs.json.
 
-Every method directory ``checkpoints/<name>/`` that contains
-``outputs_test.json`` or ``outputs_train.json`` is scored as one result row
+Every method directory ``checkpoints/<name>/`` is scored as one result row
 named ``<name>``.  The outputs file must map each test instance id to the
 submitted classifier (a list of DIMENSION finite numbers):
 
     {"outputs": {"ldl_test_000": [..2048 numbers..], ...}}
 
-Nothing else the method writes is read.  For each instance the evaluator
+The language experiment additionally reads safe model weights. No method-reported score is read.  For each instance the evaluator
 computes the analytic population 0-1 accuracy under x ~ N(0, I):
 
     accuracy = 1 - arccos(cos(theta, theta_star)) / pi
@@ -34,6 +33,7 @@ import argparse
 import base64
 import json
 import math
+import importlib.util
 import re
 import struct
 from pathlib import Path
@@ -141,12 +141,10 @@ def discover_methods(inputs: list[str]) -> tuple[list[tuple[str, Path]], list[di
     notes: list[dict] = []
     used: set[str] = set()
     for directory in dirs:
-        if not any((directory / name).is_file() for name in ALL_OUTPUT_FILES):
-            continue
         name = normalize_name(directory.name)
         if name in EVAL_OWNED_ROWS:
-            notes.append({"directory": str(directory), "ignored": "name is reserved for an evaluator-owned row"})
-            continue
+            notes.append({"directory": str(directory), "renamed": "submitted_" + name})
+            name = "submitted_" + name
         base, k = name, 2
         while name in used:
             name = f"{base}_{k}"
@@ -162,7 +160,7 @@ def load_outputs(directory: Path) -> tuple[dict | None, str | None]:
         return None, f"missing {OUTPUT_FILE}"
     try:
         raw = strict_json(path)
-    except (InvalidOutput, ValueError) as exc:
+    except (InvalidOutput, ValueError, OSError, OverflowError) as exc:
         return None, f"unreadable {OUTPUT_FILE}: {exc}"
     outputs = raw.get("outputs") if isinstance(raw, dict) else None
     if not isinstance(outputs, dict):
@@ -206,7 +204,9 @@ def score_vectors(instances: list[dict], outputs: dict | None, error: str | None
         acc = accuracy_from_cosine(cosine(u, inst["theta_star"]))
         accuracies.append(acc)
         gains.append(acc - inst["initial_accuracy"])
-    return summarize(accuracies, gains, rate_metric), {"valid": True}, dict(zip((i["id"] for i in instances), gains))
+    observed = summarize(accuracies, gains, rate_metric)
+    ok = bool(observed["success_criterion_met"])
+    return (observed if ok else failed_row(rate_metric)), {"valid": ok, "observed": observed}, dict(zip((i["id"] for i in instances), gains))
 
 
 def instance_context(instances: list[dict]) -> dict:
@@ -268,6 +268,24 @@ def main() -> None:
         status[experiment] = exp_status
         details[experiment] = exp_details
 
+    spec = importlib.util.spec_from_file_location("local_style_evaluator", Path(__file__).parent / "style" / "evaluate.py")
+    style = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(style)
+    experiments[style.EXPERIMENT], status[style.EXPERIMENT], context[style.EXPERIMENT] = style.evaluate_methods(methods)
+    # Complete failure vectors prevent metric compensation under ANY positive
+    # coefficients and ANY later across-attempt normalization. Diagnostics keep
+    # the actual measurements so the scientific controls remain interpretable.
+    all_names = set().union(*(set(e["results"]) for e in experiments.values()))
+    for name in all_names:
+        failure = any(not bool(e["results"].get(name, {}).get("success_criterion_met", 0)) for e in experiments.values())
+        if failure:
+            for experiment, e in experiments.items():
+                values = e["results"].get(name, {})
+                status[experiment].setdefault(name, {})["before_global_gate"] = dict(values)
+                if experiment == style.EXPERIMENT:
+                    e["results"][name] = dict(style.FLOOR)
+                else:
+                    e["results"][name] = failed_row(EXPERIMENTS[experiment])
     scores = {
         "_metadata": {
             "slice": SLICE,

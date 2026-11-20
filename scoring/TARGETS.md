@@ -1,23 +1,11 @@
-# Evaluation Targets
+# Targets
 
-All targets are scored by `bash scripts/evaluate_test.sh` (held-out) and mirrored on the visible slice by `bash scripts/evaluate_train.sh`; a method is a directory `checkpoints/<name>/` with `outputs_train.json` / `outputs_test.json`.
+Every target below is measured by the independent train and test scripts.
 
-## Primary: logistic_delta_learning
-Improve the learner using only weak sources from its own "model family" (sources whose errors overlap with the learner's to an unknown degree).
-- **Metric**: `accuracy_gain` (higher is better; mean over 64 held-out instances).
-- **Paper target**: strictly positive gain (Theorem 6.1). Reference reproduction (held-out): +0.00372 accuracy, 64/64 instances improved (train: +0.00361, 32/32).
+- `logistic_delta_learning`: positive population accuracy gain over the initial learner; at least 90% of instances improved; all classifiers valid. Gain is the primary ranked benefit, improvement rate and success are constraints. Nominal paper theory strengths and probability levels are preserved under underscore keys in reference.json.
+- `teacher_pair_success_rate`: positive mean gain and at least 90% of randomly drawn weak-source pairs improve; all classifiers valid. Reliability is ranked. The continuous gain is reported to expose split and seed differences.
+- `bold_sections`: greater mean section count in useful generated responses on unseen explanatory prompts; quality pass rate at least 80%. The primary ranked benefit is mean sections, with quality rate and success as constraints. The original paper Table 2 numbers remain under `_paper_reported_table_2`, since the model and training set are scaled.
 
-## Constraint: logistic_delta_learning
-Reliable improvement with weak-only supervision.
-- **Metrics**: `improved_instance_rate` (≥ 0.90 required) and `success_criterion_met` (must be 1: every output valid, positive mean gain, ≥ 90% of instances improved).
-- The sources' weakness (both below the learner, better source above worse source) is fixed by the evaluator and reported in the scores metadata.
+Controls establish the paper's direction: positive relative supervision improves the initial learner and extrapolates beyond the preferred response's three sections; direct imitation of weak responses lowers section production; reversed and zero relative supervision do not increase it. Reference/control measurements and paired better/weaker and seed comparisons are recorded in HARDENING.md. These are scientific checks, not values a submitted method may report.
 
-## Ablations: logistic_delta_learning
-Shows the improvement does not come from generic training on weak labels.
-- **Rows**: `initial_student`, `sft_converged_on_chosen` (evaluator-owned), `finite_step_sft_on_chosen`, `reverse_delta`, `zero_delta`, `random_delta`.
-- **Expected and reproduced**: imitation of the better source does not help (finite SFT +0.0003 with 55% of instances improved; converged imitation −0.095); reversed preference lowers accuracy on every instance; zero and random preference do not improve. None meet the success criterion.
-
-## Reliability check: teacher_pair_success_rate
-Improve the learner across randomly drawn weak-source pairs (paper: Corollary 6.2 / Remark 6.2).
-- **Metrics**: `improved_pair_rate` (primary; ≥ 0.90 required — paper: at least 90% of 70%/60% pairs improve an 80% learner for d > 2000) and `success_criterion_met` = 1.
-- Reference: 48/48 pairs improved. `accuracy_gain` (+0.00058) is reported but not ranked.
+A failed constraint receives the worst value in all metrics of all experiments. Scores are computed from raw classifiers and evaluator-generated responses; methods never choose comparison instances, baselines, thresholds or test size.

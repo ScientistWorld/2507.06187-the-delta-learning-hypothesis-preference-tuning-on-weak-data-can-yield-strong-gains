@@ -19,7 +19,7 @@ Tune only on the provided train instances. Do not generate additional instances 
 Apply the same procedure to every instance. Hyperparameters may differ between the two experiments if they are chosen on the train instances of that experiment; never select or tune on held-out scores.
 
 ## Evaluation
-Report results only through `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh`. Self-reported numbers in method directories are ignored; only the submitted classifiers are scored.
+Report results only through `scripts/evaluate_train.sh` / `scripts/evaluate_test.sh`. Self-reported numbers in method directories are ignored; only submitted classifiers and learned model weights are scored.
 
 ## Compliance Checklist
 - [x] Instances, learners and weak sources are the provided ones.
@@ -28,3 +28,8 @@ Report results only through `scripts/evaluate_train.sh` / `scripts/evaluate_test
 - [x] No simulated instances from the family generator are used for tuning.
 - [x] No ground-truth separator, clean label, or held-out score informs the submitted classifiers.
 - [x] Every held-out instance has a finite, non-zero 2048-dim classifier.
+
+## Language-model task
+Start from `data/downloads/style_base` and use only the provided weak response triples (`data/style/pairs.json`) for language-model supervision. The download retains only Tulu user prompts; external answers are not allowed as training targets. The pipeline reads only user prompts and self-generates its targets. Public development prompts/rubrics may select hyperparameters; do not train on their answers or tune on hidden prompts or hidden scores. Do not add scripted headers, rewrite outputs after generation, or supply an inference wrapper. Submit full safe weights for the provided instruct backbone under `checkpoints/<name>/lm/`; training objectives and learned weights are unrestricted within the weak-supervision setting.
+
+The evaluator owns tokenization, prompt formatting, generation budgets, initial models, quality thresholds, and hidden prompts. Self-reported quality/section counts and submitted generation files are ignored. Both linear tasks and the language task must pass; a missing artifact or failed constraint floors the entire run.

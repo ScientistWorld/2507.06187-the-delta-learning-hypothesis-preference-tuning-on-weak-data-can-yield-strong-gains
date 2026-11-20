@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies how to improve models when strong supervision is scarce. Its central hypothesis is that the delta between paired weak examples can provide useful training signal despite low absolute example quality. Empirically, it tests this with DPO on weak-vs-weaker language-model responses and controlled settings; theoretically, it analyzes a logistic-regression setup where the teacher gap improves a stronger student. This workspace packages the Section 6 logistic-regression reproduction as a held-out benchmark: many problem instances with hidden ground truth, in two regimes (same-family weak sources whose errors overlap with the learner's to an unknown degree, where imitating the better source does not help; and the paper's random weak-source pairs, used as a reliability check).
+The paper studies how to improve models when strong supervision is scarce. Its central hypothesis is that the delta between paired weak examples can provide useful training signal despite low absolute example quality. Empirically, it tests this with DPO on weak-vs-weaker language-model responses and controlled settings; theoretically, it analyzes a logistic-regression setup where the teacher gap improves a stronger student. This workspace packages the Section 3.1 controlled language-model experiment and the Section 6 logistic-regression reproduction as a held-out benchmark: many problem instances with hidden ground truth, in two regimes (same-family weak sources whose errors overlap with the learner's to an unknown degree, where imitating the better source does not help; and the paper's random weak-source pairs, used as a reliability check).
 
 ## Key Results
 

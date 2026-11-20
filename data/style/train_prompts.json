@@ -1,0 +1,290 @@
+[
+  {
+    "id": "style_train_000",
+    "prompt": "Explain how computers represent information to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "binary|bit",
+      "data",
+      "zero|one|0|1"
+    ]
+  },
+  {
+    "id": "style_train_001",
+    "prompt": "Explain how a dishwasher cleans dishes to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water",
+      "detergent",
+      "heat|spray"
+    ]
+  },
+  {
+    "id": "style_train_002",
+    "prompt": "Explain how to plan a hiking trip to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "route|trail",
+      "weather",
+      "water|suppl"
+    ]
+  },
+  {
+    "id": "style_train_003",
+    "prompt": "Explain how magnets attract iron to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "magnet",
+      "field",
+      "iron|metal"
+    ]
+  },
+  {
+    "id": "style_train_004",
+    "prompt": "Explain how to brew good coffee to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "coffee",
+      "water",
+      "grind|brew"
+    ]
+  },
+  {
+    "id": "style_train_005",
+    "prompt": "Explain how to write a clear resume to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "experience",
+      "skill",
+      "job|work"
+    ]
+  },
+  {
+    "id": "style_train_006",
+    "prompt": "Explain how to maintain healthy teeth to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "brush",
+      "floss",
+      "dentist"
+    ]
+  },
+  {
+    "id": "style_train_007",
+    "prompt": "Explain how to improve home air quality to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "ventilat|air",
+      "filter",
+      "pollut|dust"
+    ]
+  },
+  {
+    "id": "style_train_008",
+    "prompt": "Explain how sound travels to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "vibrat",
+      "wave",
+      "air|medium"
+    ]
+  },
+  {
+    "id": "style_train_009",
+    "prompt": "Explain how to start running gradually to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "run|walk",
+      "gradual|slow",
+      "rest|shoe"
+    ]
+  },
+  {
+    "id": "style_train_010",
+    "prompt": "Explain how to safely prepare for a flood to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water|flood",
+      "suppl|kit",
+      "evacuat|higher"
+    ]
+  },
+  {
+    "id": "style_train_011",
+    "prompt": "Explain how the digestive system works to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "stomach",
+      "intestin",
+      "food|nutrient"
+    ]
+  },
+  {
+    "id": "style_train_012",
+    "prompt": "Explain how to choose a bicycle helmet to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "fit",
+      "helmet",
+      "safety|certif"
+    ]
+  },
+  {
+    "id": "style_train_013",
+    "prompt": "Explain how to plan an affordable vacation to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "budget",
+      "travel",
+      "accommodat|hotel"
+    ]
+  },
+  {
+    "id": "style_train_014",
+    "prompt": "Explain how a printer makes an image to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "ink|toner",
+      "paper",
+      "print"
+    ]
+  },
+  {
+    "id": "style_train_015",
+    "prompt": "Explain how to use a fire extinguisher to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "aim",
+      "squeez",
+      "sweep"
+    ]
+  },
+  {
+    "id": "style_train_016",
+    "prompt": "Explain how to study with flashcards to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "card",
+      "review",
+      "spaced|recall"
+    ]
+  },
+  {
+    "id": "style_train_017",
+    "prompt": "Explain how to care for houseplants to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water",
+      "light",
+      "soil"
+    ]
+  },
+  {
+    "id": "style_train_018",
+    "prompt": "Explain how to reduce light pollution to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "light",
+      "shield|direct",
+      "night|dark"
+    ]
+  },
+  {
+    "id": "style_train_019",
+    "prompt": "Explain how to keep a pet dog healthy to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "food|diet",
+      "exercis",
+      "vet"
+    ]
+  },
+  {
+    "id": "style_train_020",
+    "prompt": "Explain how a camera forms a photograph to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "light",
+      "lens",
+      "sensor|film"
+    ]
+  },
+  {
+    "id": "style_train_021",
+    "prompt": "Explain how to organize a small workspace to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "clutter|declutter",
+      "stor",
+      "desk|space"
+    ]
+  },
+  {
+    "id": "style_train_022",
+    "prompt": "Explain how to choose strong evidence for an argument to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "evidence",
+      "source",
+      "claim|argument"
+    ]
+  },
+  {
+    "id": "style_train_023",
+    "prompt": "Explain how an elevator works to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "motor",
+      "cable|hydraul",
+      "floor"
+    ]
+  },
+  {
+    "id": "style_train_024",
+    "prompt": "Explain how to practice active listening to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "listen",
+      "question",
+      "understand|reflect"
+    ]
+  },
+  {
+    "id": "style_train_025",
+    "prompt": "Explain how to keep food fresh in a refrigerator to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "temperatur",
+      "container|stor",
+      "food"
+    ]
+  },
+  {
+    "id": "style_train_026",
+    "prompt": "Explain how to start saving money to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "budget",
+      "sav",
+      "expense|spend"
+    ]
+  },
+  {
+    "id": "style_train_027",
+    "prompt": "Explain how to keep a home safe from electrical hazards to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "electric",
+      "outlet|socket",
+      "wire|cord"
+    ]
+  },
+  {
+    "id": "style_train_028",
+    "prompt": "Explain how to take effective notes to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "note",
+      "summar|key",
+      "review"
+    ]
+  },
+  {
+    "id": "style_train_029",
+    "prompt": "Explain how to make a simple presentation to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "audience",
+      "structure|organiz",
+      "visual|slide"
+    ]
+  },
+  {
+    "id": "style_train_030",
+    "prompt": "Explain how to prepare for a power outage to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "flashlight|light",
+      "battery",
+      "food|water"
+    ]
+  },
+  {
+    "id": "style_train_031",
+    "prompt": "Explain how to compare scientific explanations to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "evidence",
+      "test",
+      "predict|explain"
+    ]
+  }
+]

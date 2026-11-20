@@ -25,3 +25,6 @@ Two families of instances are used:
 ## Success Criteria
 
 A successful method improves the learner's accuracy on the target task, reliably across instances (at least 90% of instances improved), while using only the weak sources. The sources are fixed by the benchmark and always weaker than the learner, so improvements cannot come from imitating a stronger teacher.
+
+
+The gym also includes a language-model task. Starting from the provided small instruct model, learn from fixed response pairs to produce more bold Markdown sections in useful explanatory answers. The available preferred responses have only three sections, and the alternatives two (one-section alternatives are also provided). Evaluation uses the model's own generations on unseen topics. Empty headings, repetitive text, irrelevant responses, and loss of fluency cannot earn section rewards. Both tasks must remain valid: a failure in one task floors the entire attempt.

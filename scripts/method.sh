@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the paper's method (Section 6 delta learning) on every benchmark instance.
+# Run the paper's methods (Sections 6 and 3.1) on every benchmark instance.
 #
 # Writes checkpoints/delta_learning/ (mini-batch SGD on the naive preference
 # loss, Theorem 6.1 horizon estimated on the train split) and
@@ -15,4 +15,6 @@ cd /home/user
 
 python method/logistic_delta_train.py --name delta_learning --variant delta "$@"
 python method/logistic_delta_train.py --name delta_learning_population_reference --variant population "$@"
+python method/style_dpo.py --name delta_learning --lr 0.000003
+python scripts/link_reference_models.py
 bash scripts/evaluate.sh

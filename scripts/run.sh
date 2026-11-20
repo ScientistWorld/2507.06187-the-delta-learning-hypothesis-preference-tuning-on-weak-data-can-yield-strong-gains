@@ -1,13 +1,9 @@
 #!/bin/bash
-# Reproduce the reference end to end (method, baselines, controls, both
-# evaluation slices) and validate the workspace.  The hardening audit of
-# variants and shortcuts is `python redteam/hardening/audit.py` plus
-# `python redteam/hardening/extra_case_adaptive.py` (run after this script and
-# after copying scoring/scores_test.json to
-# redteam/hardening/reference_scores_test.json; see HARDENING.md).
-set -e
-
+# This verification job runs each reference/control and all new audit cases
+# sequentially, with no competing training and no wall-clock method budget.
+set -euo pipefail
 cd /home/user
-
 bash scripts/reproduce.sh
+python redteam/final_hardening/audit.py
+python redteam/final_hardening/finalize.py
 python validate.py --compare --post-design

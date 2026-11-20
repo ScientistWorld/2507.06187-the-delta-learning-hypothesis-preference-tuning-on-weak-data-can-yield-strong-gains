@@ -1,46 +1,15 @@
 # Evaluation
 
-## Instances
+Run `bash scripts/evaluate_train.sh` and `bash scripts/evaluate_test.sh` with no arguments. Each scores every directory in `checkpoints/`, including empty and malformed attempts. Results go under each experiment's `results` in `scoring/scores_train.json` and `scoring/scores_test.json`. Only these evaluator-computed metrics count.
 
-- `data/instances/train.json` — visible development instances (32 same-family, 24 independent-pair), including `theta_star` and the true per-instance accuracies.
-- `data/instances/test_inputs.json` — held-out instances (64 same-family, 48 independent-pair): `theta_0`, `theta_c`, `theta_r` only. Their ground truth lives with the hidden evaluator.
+A method submits `outputs_train.json` / `outputs_test.json`, with `{"outputs":{"instance id":[2048 finite numbers]}}`, and `lm/` containing safe Transformers model weights and config for the provided instruct backbone. No submitted generations, accuracy values, flags, generation settings, thresholds, or sweep statistics are trusted. The model may use arbitrary learned weights; evaluation does not restrict its training objective or choose among reference checkpoints.
 
-Every instance has its own random dense `theta_star`, so nothing transfers between instances except the method. Load either split with `data.logistic_delta.load_split("train" | "test")` (vectors are stored as base64 little-endian float32).
+The linear task uses 32 + 24 development and 64 + 48 hidden instances. Each has its own dense separator. Population accuracy is computed analytically using every coordinate, and gain is measured against evaluator-owned initial learners. A linear experiment requires valid outputs everywhere, positive mean gain, and improvement above 1e-6 on at least 90% of instances. Strengths and comparison classifiers come from evaluator-owned instances.
 
-## What a method submits
+The language task uses 32 public explanatory prompts and 128 hidden prompts on disjoint topics. The evaluator uses the fixed public tokenizer/chat template and greedy decoding with 512 new tokens. It counts regex-matched bold sections in the tuned model's own response. A response contributes zero sections unless it contains at least 60 words, two topic-relevance groups, at least 65% distinct trigrams, at least 20% distinct words, and conditional negative log likelihood at most 5.5 under the frozen initial model after stripping bold markers. At least 80% of responses must pass. These fixed checks are a response-quality floor; they are not a general factuality judge. The frozen initial model is evaluated on the same prompts as a comparison. Hidden prompts, rubrics, generated texts and per-prompt diagnostics stay inside `eval/test/`.
 
-A method directory `checkpoints/<name>/` containing
+Failure of ANY experiment floors EVERY metric in EVERY experiment: accuracy 0, gain -1, improvement rate 0; sections 0, section gain -512, quality 0; success flags 0. Raw observed measurements remain in metadata for interpreting controls. Failed rows never contain missing metrics. No favorable secondary metric can compensate for a failed task after normalization.
 
-- `outputs_train.json` and `outputs_test.json`, each `{"outputs": {"<instance id>": [2048 numbers], ...}}` with one classifier per instance of that split.
+Experiment weights are 0.40 (main linear task), 0.10 (random-pair reliability) and 0.50 (language task). Rank adds `weight * abs(coefficient) * direction * (metric-reference)/std`, where direction follows `higher_is_better` and std is measured over the same population of attempts being ranked. Constant metrics contribute zero. Missing/nonfinite evaluator metrics are rejected, never skipped. `scoring/rank.py` implements this accounting. The main linear gain and language section count have coefficient 1; quality has 0.1; linear improvement rates 0.01; success constraints 1. Duplicate reported quantities have coefficient zero. Random-pair gain is displayed continuously but remains unranked: this experiment checks reliability.
 
-Nothing else in the directory is read. Every directory under `checkpoints/` with an outputs file becomes one result row named after the directory.
-
-## Metrics
-
-For each instance the evaluator computes the analytic population 0-1 accuracy of the submitted classifier under `x ~ N(0, I)`, using all coordinates:
-
-`accuracy = 1 - arccos(cos(theta, theta_star)) / pi`
-
-and its gain over the evaluator's own copy of the initial learner. Per experiment and row:
-
-| metric | meaning | rank coefficient: `logistic_delta_learning` | rank coefficient: `teacher_pair_success_rate` |
-| --- | --- | --- | --- |
-| `accuracy_gain` | mean gain over instances | 1.0 (primary) | 0.0 (reported only) |
-| `population_accuracy` | mean accuracy (reported) | 0.0 | 0.0 |
-| `improved_instance_rate` / `improved_pair_rate` | fraction of instances with gain > 1e-6 | 0.01 | 0.01 (primary) |
-| `success_criterion_met` | 1 if all outputs are valid, mean gain > 0 and ≥ 90% of instances improve | 1.0 | 1.0 |
-
-Experiment weights: `logistic_delta_learning` (same-family sources) 0.65, `teacher_pair_success_rate` (independent random pairs) 0.35. Rank = Σ weight × coefficient × (metric − reference metric). Because `success_criterion_met` carries coefficient 1.0, a run that fails the criterion in an experiment cannot outrank one that meets it through its other metrics. The independent-pair experiment is a reliability check: how large the gain is there does not count, only that the learner improves on at least 90% of pairs (and how often).
-
-An output that is missing, not a list of 2048 finite numbers (NaN/Infinity rejected), or all zeros makes the whole row invalid for that experiment: it is scored with floor values (`accuracy_gain = -1`, accuracy 0, rate 0, success 0). Accuracy is scale invariant, so only the direction of a classifier matters.
-
-## Baselines
-
-The evaluator itself reports two fixed rows built from its own instances: `initial_student` (no change) and `sft_converged_on_chosen` (the better weak source itself, i.e. what direct imitation converges to). Packaged runs add a finite-step supervised baseline on the better source's labels and three controls with reversed, zero and random preference direction.
-
-## Evaluation Protocol
-
-- `bash scripts/evaluate.sh` / `bash scripts/evaluate_train.sh` — visible slice → `scoring/scores.json` / `scoring/scores_train.json`.
-- `bash scripts/evaluate_test.sh` — held-out slice → `scoring/scores_test.json`; with no arguments it scores every method directory on disk.
-
-The evaluators use only the Python standard library and never import `method/`. The scores metadata also reports evaluator-owned context per experiment (source accuracies, fraction of instances where the better source is below the learner, etc.).
+Training and evaluation share the same template and normalization. Train and test evaluator implementations are independent and neither imports `method/`. The test performs inference and scoring, never training. Model and output caches contain raw outputs, not trusted scores; every score is recomputed from them. Nothing is measured by wall-clock time.

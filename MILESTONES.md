@@ -4,6 +4,9 @@
 
 ## Progress Log
 
+### [2026-11-20] - core_claim_plus (final review, verification pending)
+- Batched the missing Section 3.1 full-parameter DPO experiment, quality-constrained held-out inference, fixed comparison assets/decoding, and complete failure scoring. Existing Section 6 milestone is retained; new empirical conclusions await the combined serial GPU job.
+
 ### [2026-11-13] - core_claim_plus (final hardening)
 - REVIEW's closed-form projection with assumed strengths (+0.022) and the near-ceiling simple rules of the previous main family are closed by a broad "same-family" instance family: they now fail the 90% success criterion (projection −0.660). Label samples instead of vectors would not have closed it (geometry study).
 - Random-pair experiment is a reliability check (gain unranked), closing the hybrid that collected its gain (+0.0053 → tie).

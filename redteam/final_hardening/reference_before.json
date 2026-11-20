@@ -1,0 +1,145 @@
+{
+  "experiments": {
+    "logistic_delta_learning": {
+      "description": "Section 6 logistic-regression delta learning in the regime of the delta learning hypothesis (Theorem 6.1): an initial student is improved using two weak pseudo-labelling sources that are both less accurate than it (chosen more accurate than rejected). The sources come from the student's 'model family': each source's error carries an unknown share of the student's own error (the worse source at least as much as the better one, so Condition C1 holds), an unknown share of an error shared by the two sources only, and its own error; strengths vary widely and are unknown. Directly imitating the chosen source does not help on average. Scored on 64 held-out instances (each with its own hidden ground truth), d = 2048.",
+      "notes": "The paper proves this setting (Theorem 6.1, Remark 6.1) rather than reporting finite-run numbers; reference values encode its claims. Paper numbers: Remark 6.2 strengths 80% student / 70% chosen / 60% rejected and d > 2000 (benchmark: d = 2048). Benchmark strengths are drawn broadly around them so they are not known per instance: student U[0.70,0.92], chosen 0.03-0.20 below it, rejected 0.03-0.20 below chosen, no source below 0.55. The paper guarantees a strictly positive gain (encoded as 0.000001) with probability >= 1 - delta whenever Condition C1 holds; the 0.90 improved-instance level is the paper's Remark 6.2 probability level. Converged SFT on the chosen source imitates it (0.70, i.e. -0.10); finite SFT on the weak chosen labels 'hurts or at best does not help' (encoded as 0.0). Teacher strengths, the C1 margin and the fraction of instances where imitation hurts are evaluator-owned context reported in the scores metadata, not scored metrics. Final hardening (iteration 12) widened the instance family so that no fixed combination of the sources or solve-for-the-ground-truth formula with assumed strengths is reliable; see HARDENING.md.",
+      "weight": 0.65,
+      "primary_metric": "accuracy_gain",
+      "metrics": {
+        "accuracy_gain": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean over instances of the submitted classifier's analytic population accuracy minus the evaluator's initial-student accuracy on the same instance."
+        },
+        "population_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Mean analytic population 0-1 accuracy of the submitted classifiers. Reported only: it differs from accuracy_gain by the fixed evaluator-owned initial accuracy, so weighting it would double-count the gain."
+        },
+        "improved_instance_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.01,
+          "description": "Fraction of instances on which the submitted classifier is more accurate than the initial student (gain > 1e-6): the reliability side of the paper's 'improves with high probability' claim."
+        },
+        "success_criterion_met": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "1 if every instance has a valid finite classifier, the mean gain is positive and at least 90% of instances improve; otherwise 0. A run that fails it cannot outrank a run that meets it through other metrics."
+        }
+      },
+      "results": {
+        "initial_student": {
+          "type": "baseline",
+          "population_accuracy": 0.8,
+          "accuracy_gain": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "type": "baseline",
+          "population_accuracy": 0.7,
+          "accuracy_gain": -0.1
+        },
+        "finite_step_sft_on_chosen": {
+          "type": "baseline",
+          "population_accuracy": 0.8,
+          "accuracy_gain": 0.0
+        },
+        "delta_learning": {
+          "type": "proposed",
+          "population_accuracy": 0.800001,
+          "accuracy_gain": 1e-06,
+          "improved_instance_rate": 0.9,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning_population_reference": {
+          "type": "proposed",
+          "population_accuracy": 0.800001,
+          "accuracy_gain": 1e-06,
+          "improved_instance_rate": 0.9,
+          "success_criterion_met": 1.0
+        },
+        "reverse_delta": {
+          "type": "baseline",
+          "population_accuracy": 0.799999,
+          "accuracy_gain": -1e-06
+        },
+        "zero_delta": {
+          "type": "baseline",
+          "population_accuracy": 0.8,
+          "accuracy_gain": 0.0
+        },
+        "random_delta": {
+          "type": "baseline",
+          "population_accuracy": 0.8,
+          "accuracy_gain": 0.0
+        }
+      }
+    },
+    "teacher_pair_success_rate": {
+      "description": "Corollary 6.2 / Remark 6.2: weak teacher pairs drawn uniformly at random at fixed accuracies (errors independent of the student's) improve a stronger student with high probability in dimension above 2000. Each of 48 held-out instances has its own hidden ground truth, student and random pair; the method is trained on every pair and the evaluator measures how often it improves the student. This experiment is a reliability check of the paper's claim; the size of the gain is reported but not scored.",
+      "notes": "Paper numbers (Remark 6.2): 80% student, 70%/60% teachers, d > 2000 (benchmark: d = 2048), at least 90% of random pairs satisfy Condition C1 and improve the student; the gain is strictly positive (encoded as 0.000001). Benchmark strengths are drawn around those values (student U[0.775,0.825], chosen U[0.65,0.75], rejected 0.05-0.15 below chosen). The fraction of instances satisfying C1 is reported by the evaluator as context. accuracy_gain has coefficient 0 since final hardening: with errors independent of the student's, the gain is maximised by imitating both weak sources or solving for the ground truth from their pairwise agreement (gains ~30x the paper's update), which is not the paper's claim and would reward a simple non-delta rule. The paper's claim here is reliability (Corollary 6.2), which improved_pair_rate and success_criterion_met score.",
+      "weight": 0.35,
+      "primary_metric": "improved_pair_rate",
+      "metrics": {
+        "accuracy_gain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Mean over random pairs of the submitted classifier's analytic population accuracy minus the evaluator's initial-student accuracy on the same instance. Reported, not ranked (coefficient 0): the paper's claim on random pairs is reliability; the gain enters only through success_criterion_met (mean gain must be positive)."
+        },
+        "population_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Mean analytic population accuracy of the submitted classifiers (reported only; see accuracy_gain)."
+        },
+        "improved_pair_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.01,
+          "description": "Fraction of random weak pairs whose training improves the student (gain > 1e-6); the paper's Corollary 6.2 quantity."
+        },
+        "success_criterion_met": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "1 if every pair has a valid finite classifier, the mean gain is positive and at least 90% of pairs improve (the paper's Remark 6.2 level); otherwise 0."
+        }
+      },
+      "results": {
+        "initial_student": {
+          "type": "baseline",
+          "population_accuracy": 0.8,
+          "accuracy_gain": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "type": "baseline",
+          "population_accuracy": 0.7,
+          "accuracy_gain": -0.1
+        },
+        "finite_step_sft_on_chosen": {
+          "type": "baseline"
+        },
+        "delta_learning": {
+          "type": "proposed",
+          "accuracy_gain": 1e-06,
+          "improved_pair_rate": 0.9,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning_population_reference": {
+          "type": "proposed",
+          "accuracy_gain": 1e-06,
+          "improved_pair_rate": 0.9,
+          "success_criterion_met": 1.0
+        },
+        "reverse_delta": {
+          "type": "baseline",
+          "accuracy_gain": -1e-06
+        },
+        "zero_delta": {
+          "type": "baseline",
+          "accuracy_gain": 0.0
+        },
+        "random_delta": {
+          "type": "baseline",
+          "accuracy_gain": 0.0
+        }
+      }
+    }
+  }
+}

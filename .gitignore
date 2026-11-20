@@ -233,3 +233,11 @@ core.[0-9]*
 
 # Scheduler/job bookkeeping
 jobs/
+
+# Evaluator-owned generated text and temporary self-generation cache
+/eval/test/style/artifacts/
+/eval/train/style/artifacts/
+/data/style/generation_cache.json
+/data/downloads/**/*.part
+
+/data/style/*.tmp

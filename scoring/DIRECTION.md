@@ -21,3 +21,6 @@ Where the paper's method leaves room:
 - Simulating additional instances from the instance generator to fit a combination rule.
 - Replacing the weak sources with stronger teachers or editing the instances.
 - Altering the evaluator or the comparison rows.
+
+## Language-model research
+The controlled response-format task adds real language-model generalization. The available responses provide only weak absolute section counts. Improvements may change pairing, preference strength, learning schedule, filtering, or the weak-supervision objective. Better use of the pairs should increase section production without sacrificing relevance, fluency or diversity. More headers achieved by repetitive or irrelevant output fail the fixed quality floor. Evaluation runs only the learned model's own generation; hand-written output rules are outside the task.

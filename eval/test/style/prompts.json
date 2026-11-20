@@ -1,0 +1,1154 @@
+[
+  {
+    "id": "style_test_000",
+    "prompt": "Explain photosynthesis to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "sunlight|light",
+      "chlorophyll|chloroplast",
+      "oxygen|carbon dioxide"
+    ]
+  },
+  {
+    "id": "style_test_001",
+    "prompt": "Explain how vaccines prepare the immune system to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "immune|immunity",
+      "antibody|antibodies",
+      "memory|protect"
+    ]
+  },
+  {
+    "id": "style_test_002",
+    "prompt": "Explain how a refrigerator keeps food cold to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "heat",
+      "compressor|refrigerant",
+      "evaporat|cool"
+    ]
+  },
+  {
+    "id": "style_test_003",
+    "prompt": "Explain why seasons occur to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "tilt|tilted",
+      "sun|sunlight",
+      "orbit|year"
+    ]
+  },
+  {
+    "id": "style_test_004",
+    "prompt": "Explain how rainbows form to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "light",
+      "refract|bend",
+      "water|droplet"
+    ]
+  },
+  {
+    "id": "style_test_005",
+    "prompt": "Explain how wind turbines produce electricity to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "wind",
+      "blade|rotor",
+      "generator|electric"
+    ]
+  },
+  {
+    "id": "style_test_006",
+    "prompt": "Explain how to make a household emergency plan to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "contact|communicat",
+      "suppl|kit",
+      "evacuat|shelter"
+    ]
+  },
+  {
+    "id": "style_test_007",
+    "prompt": "Explain how the water cycle works to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "evaporat",
+      "condens|cloud",
+      "precipitat|rain"
+    ]
+  },
+  {
+    "id": "style_test_008",
+    "prompt": "Explain how batteries store and release energy to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "chemical",
+      "electron|electric",
+      "electrode|anode|cathode"
+    ]
+  },
+  {
+    "id": "style_test_009",
+    "prompt": "Explain why sleep is important for learning to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "sleep",
+      "memory|learn",
+      "brain"
+    ]
+  },
+  {
+    "id": "style_test_010",
+    "prompt": "Explain how composting works to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "organic|food|plant",
+      "micro|bacteria|decompos",
+      "air|oxygen|moisture"
+    ]
+  },
+  {
+    "id": "style_test_011",
+    "prompt": "Explain how to spot phishing emails to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "link|url",
+      "sender|address",
+      "password|credential|urgent"
+    ]
+  },
+  {
+    "id": "style_test_012",
+    "prompt": "Explain why biodiversity matters to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "species",
+      "ecosystem",
+      "resilien|balance|diversity"
+    ]
+  },
+  {
+    "id": "style_test_013",
+    "prompt": "Explain how earthquakes happen to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "tectonic|plate",
+      "fault|stress",
+      "energy|seismic"
+    ]
+  },
+  {
+    "id": "style_test_014",
+    "prompt": "Explain how to save water in a home to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "leak",
+      "shower|tap|faucet",
+      "water"
+    ]
+  },
+  {
+    "id": "style_test_015",
+    "prompt": "Explain how the heart pumps blood to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "heart",
+      "blood",
+      "chamber|ventric|atri|valve"
+    ]
+  },
+  {
+    "id": "style_test_016",
+    "prompt": "Explain how to start a vegetable garden to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "soil",
+      "sun|light",
+      "water"
+    ]
+  },
+  {
+    "id": "style_test_017",
+    "prompt": "Explain why the sky appears blue to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "light",
+      "scatter",
+      "blue|wavelength"
+    ]
+  },
+  {
+    "id": "style_test_018",
+    "prompt": "Explain how solar panels work to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "sun|light",
+      "cell|silicon",
+      "electric"
+    ]
+  },
+  {
+    "id": "style_test_019",
+    "prompt": "Explain how to build a personal budget to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "income",
+      "expense|spend",
+      "sav"
+    ]
+  },
+  {
+    "id": "style_test_020",
+    "prompt": "Explain how bees pollinate flowers to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "pollen",
+      "flower",
+      "plant|seed|fruit"
+    ]
+  },
+  {
+    "id": "style_test_021",
+    "prompt": "Explain how to prevent food contamination in a kitchen to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "wash|clean",
+      "raw|separate",
+      "temperatur|cook|chill"
+    ]
+  },
+  {
+    "id": "style_test_022",
+    "prompt": "Explain how a heat pump heats a house to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "heat",
+      "refrigerant|compressor",
+      "outside|air|ground"
+    ]
+  },
+  {
+    "id": "style_test_023",
+    "prompt": "Explain how erosion changes landscapes to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water|wind",
+      "rock|soil",
+      "transport|wear|remov"
+    ]
+  },
+  {
+    "id": "style_test_024",
+    "prompt": "Explain how to learn a new language efficiently to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "practic",
+      "listen|speak",
+      "vocab|word"
+    ]
+  },
+  {
+    "id": "style_test_025",
+    "prompt": "Explain how to recognize reliable online information to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "source",
+      "evidence|fact",
+      "check|verif|compar"
+    ]
+  },
+  {
+    "id": "style_test_026",
+    "prompt": "Explain how a bicycle stays efficient and safe to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "tire|tyre",
+      "brake",
+      "chain|gear"
+    ]
+  },
+  {
+    "id": "style_test_027",
+    "prompt": "Explain how public libraries help a community to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "book|read",
+      "access|free",
+      "community|program|learn"
+    ]
+  },
+  {
+    "id": "style_test_028",
+    "prompt": "Explain how insulation reduces energy use to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "heat",
+      "insulat",
+      "air|transfer|loss"
+    ]
+  },
+  {
+    "id": "style_test_029",
+    "prompt": "Explain how muscles grow with exercise to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "muscle",
+      "protein",
+      "rest|recover"
+    ]
+  },
+  {
+    "id": "style_test_030",
+    "prompt": "Explain how antibiotics differ from vaccines to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "bacteria|bacterial",
+      "virus|viral",
+      "prevent|treat"
+    ]
+  },
+  {
+    "id": "style_test_031",
+    "prompt": "Explain how recycling paper works to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "paper",
+      "pulp|fiber|fibre",
+      "sort|collect"
+    ]
+  },
+  {
+    "id": "style_test_032",
+    "prompt": "Explain how to reduce home electricity use to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "energy|electric",
+      "light|led",
+      "appliance|heat|thermostat"
+    ]
+  },
+  {
+    "id": "style_test_033",
+    "prompt": "Explain how ocean tides work to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "moon",
+      "gravit",
+      "tide|ocean"
+    ]
+  },
+  {
+    "id": "style_test_034",
+    "prompt": "Explain how trees help cities to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "shade|heat",
+      "air|carbon",
+      "water|habitat"
+    ]
+  },
+  {
+    "id": "style_test_035",
+    "prompt": "Explain how passwords and two factor authentication improve security to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "password",
+      "factor|code",
+      "security|account"
+    ]
+  },
+  {
+    "id": "style_test_036",
+    "prompt": "Explain how a telescope works to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "light",
+      "lens|mirror",
+      "magnif|focus"
+    ]
+  },
+  {
+    "id": "style_test_037",
+    "prompt": "Explain how to manage exam preparation to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "plan|schedule",
+      "practic|review",
+      "rest|sleep|break"
+    ]
+  },
+  {
+    "id": "style_test_038",
+    "prompt": "Explain how rainwater harvesting works to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "rain|roof",
+      "tank|stor",
+      "filter|use"
+    ]
+  },
+  {
+    "id": "style_test_039",
+    "prompt": "Explain how the lungs exchange gases to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "oxygen",
+      "carbon dioxide",
+      "alveol|blood"
+    ]
+  },
+  {
+    "id": "style_test_040",
+    "prompt": "Explain how to prevent soil erosion on farmland to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "soil",
+      "cover|plant|crop",
+      "water|wind"
+    ]
+  },
+  {
+    "id": "style_test_041",
+    "prompt": "Explain how to plan a balanced meal to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "vegetable|fruit",
+      "protein",
+      "grain|carbohydrat"
+    ]
+  },
+  {
+    "id": "style_test_042",
+    "prompt": "Explain how glaciers shape valleys to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "ice",
+      "erosion|erod",
+      "valley|rock"
+    ]
+  },
+  {
+    "id": "style_test_043",
+    "prompt": "Explain how to care for a laptop battery to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "charg",
+      "heat|temperatur",
+      "battery"
+    ]
+  },
+  {
+    "id": "style_test_044",
+    "prompt": "Explain how urban public transport reduces congestion to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "bus|train|transit",
+      "car|traffic",
+      "passenger|people"
+    ]
+  },
+  {
+    "id": "style_test_045",
+    "prompt": "Explain how fermentation changes food to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "micro|bacteria|yeast",
+      "sugar",
+      "acid|alcohol|gas"
+    ]
+  },
+  {
+    "id": "style_test_046",
+    "prompt": "Explain how to reduce household plastic waste to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "reus",
+      "packag|plastic",
+      "recycl|refill"
+    ]
+  },
+  {
+    "id": "style_test_047",
+    "prompt": "Explain how a smoke alarm detects a fire to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "smoke",
+      "sensor|detect",
+      "alarm|alert"
+    ]
+  },
+  {
+    "id": "style_test_048",
+    "prompt": "Explain how wetlands protect nearby communities to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "flood|water",
+      "filter|pollut",
+      "habitat|wildlife"
+    ]
+  },
+  {
+    "id": "style_test_049",
+    "prompt": "Explain how to organize a productive study group to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "goal|plan",
+      "discuss|question",
+      "member|role|topic"
+    ]
+  },
+  {
+    "id": "style_test_050",
+    "prompt": "Explain how to exercise safely in hot weather to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water|hydrat",
+      "heat|temperatur",
+      "rest|shade|cool"
+    ]
+  },
+  {
+    "id": "style_test_051",
+    "prompt": "Explain how soil organisms help plants to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "soil",
+      "nutrient",
+      "micro|bacteria|worm|fung"
+    ]
+  },
+  {
+    "id": "style_test_052",
+    "prompt": "Explain how to reduce noise pollution in a neighborhood to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "noise|sound",
+      "traffic|vehicle",
+      "tree|barrier|quiet"
+    ]
+  },
+  {
+    "id": "style_test_053",
+    "prompt": "Explain how a water filter improves drinking water to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "filter",
+      "contamin|impurit",
+      "carbon|membran|particle"
+    ]
+  },
+  {
+    "id": "style_test_054",
+    "prompt": "Explain how to safely store digital backups to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "backup|copy",
+      "cloud|external",
+      "encrypt|test|regular"
+    ]
+  },
+  {
+    "id": "style_test_055",
+    "prompt": "Explain how bridges distribute loads to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "load|weight",
+      "support",
+      "tension|compression|force"
+    ]
+  },
+  {
+    "id": "style_test_056",
+    "prompt": "Explain how to lower the risk of wildfire damage around a home to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "vegetation|brush|plant",
+      "roof|gutter",
+      "fire|ember"
+    ]
+  },
+  {
+    "id": "style_test_057",
+    "prompt": "Explain how electric vehicles differ from gasoline vehicles to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "battery",
+      "motor|electric",
+      "emission|charg"
+    ]
+  },
+  {
+    "id": "style_test_058",
+    "prompt": "Explain how to make a home more accessible to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "ramp|step",
+      "door|wide",
+      "light|rail|grab"
+    ]
+  },
+  {
+    "id": "style_test_059",
+    "prompt": "Explain how to resolve a disagreement constructively to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "listen",
+      "respect|calm",
+      "solution|compromis"
+    ]
+  },
+  {
+    "id": "style_test_060",
+    "prompt": "Explain how to read a nutrition label to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "serving",
+      "calor|energy",
+      "sugar|sodium|fat"
+    ]
+  },
+  {
+    "id": "style_test_061",
+    "prompt": "Explain how a microphone converts sound into a signal to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "sound",
+      "vibrat|diaphragm",
+      "electric|signal"
+    ]
+  },
+  {
+    "id": "style_test_062",
+    "prompt": "Explain how crop rotation helps farming to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "crop",
+      "soil|nutrient",
+      "pest|disease"
+    ]
+  },
+  {
+    "id": "style_test_063",
+    "prompt": "Explain how to prepare for a job interview to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "research",
+      "practic|question",
+      "experience|example"
+    ]
+  },
+  {
+    "id": "style_test_064",
+    "prompt": "Explain how a centrifugal pump moves water to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "impeller",
+      "rotat|spin",
+      "pressure|flow"
+    ]
+  },
+  {
+    "id": "style_test_065",
+    "prompt": "Explain why bread rises to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "yeast",
+      "gas|carbon dioxide",
+      "dough|ferment"
+    ]
+  },
+  {
+    "id": "style_test_066",
+    "prompt": "Explain how fiber optic cables carry information to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "light",
+      "glass|fiber|fibre",
+      "reflect|signal"
+    ]
+  },
+  {
+    "id": "style_test_067",
+    "prompt": "Explain how to make a fire escape plan to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "exit|escape",
+      "meet|assembly",
+      "practic|drill"
+    ]
+  },
+  {
+    "id": "style_test_068",
+    "prompt": "Explain how contactless payment works to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "card|phone",
+      "radio|nfc|near.field",
+      "reader|terminal"
+    ]
+  },
+  {
+    "id": "style_test_069",
+    "prompt": "Explain why leaves change color in autumn to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "chlorophyll",
+      "pigment|color|colour",
+      "light|day|temperatur"
+    ]
+  },
+  {
+    "id": "style_test_070",
+    "prompt": "Explain how a dam generates electricity to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water",
+      "turbine",
+      "generator|electric"
+    ]
+  },
+  {
+    "id": "style_test_071",
+    "prompt": "Explain how a sundial tells time to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "sun",
+      "shadow",
+      "time|hour"
+    ]
+  },
+  {
+    "id": "style_test_072",
+    "prompt": "Explain how an anemometer measures wind speed to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "wind",
+      "cup|blade|rotat",
+      "speed|measure"
+    ]
+  },
+  {
+    "id": "style_test_073",
+    "prompt": "Explain how algae influence a lake ecosystem to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "alga",
+      "oxygen",
+      "nutrient|food"
+    ]
+  },
+  {
+    "id": "style_test_074",
+    "prompt": "Explain why metal rusts to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "iron|metal",
+      "oxygen",
+      "water|moisture"
+    ]
+  },
+  {
+    "id": "style_test_075",
+    "prompt": "Explain how a traffic light helps an intersection to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "traffic|vehicle",
+      "signal|light",
+      "safe|collision"
+    ]
+  },
+  {
+    "id": "style_test_076",
+    "prompt": "Explain how a microwave oven heats food to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "microwave",
+      "water",
+      "heat|molecule"
+    ]
+  },
+  {
+    "id": "style_test_077",
+    "prompt": "Explain how earplugs protect hearing to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "sound|noise",
+      "ear",
+      "reduc|block|attenuat"
+    ]
+  },
+  {
+    "id": "style_test_078",
+    "prompt": "Explain how a pressure cooker cooks food to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "pressure",
+      "steam",
+      "temperatur|heat"
+    ]
+  },
+  {
+    "id": "style_test_079",
+    "prompt": "Explain how to prepare a healthy packed lunch to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "protein",
+      "fruit|vegetable",
+      "stor|cool|contain"
+    ]
+  },
+  {
+    "id": "style_test_080",
+    "prompt": "Explain how a compass finds north to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "magnet",
+      "north",
+      "earth"
+    ]
+  },
+  {
+    "id": "style_test_081",
+    "prompt": "Explain how to protect skin from sun exposure to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "sunscreen",
+      "shade|cloth|hat",
+      "uv|ultraviolet"
+    ]
+  },
+  {
+    "id": "style_test_082",
+    "prompt": "Explain how carbon dioxide contributes to warming to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "heat|infrared",
+      "atmospher",
+      "greenhouse|trap"
+    ]
+  },
+  {
+    "id": "style_test_083",
+    "prompt": "Explain why the moon has phases to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "moon",
+      "sun|light",
+      "earth|orbit|position"
+    ]
+  },
+  {
+    "id": "style_test_084",
+    "prompt": "Explain how a washing machine cleans clothes to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water",
+      "detergent",
+      "spin|agitat|tumble"
+    ]
+  },
+  {
+    "id": "style_test_085",
+    "prompt": "Explain how to care for books in long term storage to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "moisture|humid|dry",
+      "light|sun",
+      "dust|box|shelf"
+    ]
+  },
+  {
+    "id": "style_test_086",
+    "prompt": "Explain how a fish breathes underwater to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "gill",
+      "oxygen",
+      "water"
+    ]
+  },
+  {
+    "id": "style_test_087",
+    "prompt": "Explain how to choose a secure home wifi password to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "long|length",
+      "unique|random",
+      "password|phrase"
+    ]
+  },
+  {
+    "id": "style_test_088",
+    "prompt": "Explain how a seed germinates to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water",
+      "root",
+      "warm|temperatur|oxygen"
+    ]
+  },
+  {
+    "id": "style_test_089",
+    "prompt": "Explain how to measure tire pressure safely to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "pressure",
+      "gauge",
+      "tire|tyre|valve"
+    ]
+  },
+  {
+    "id": "style_test_090",
+    "prompt": "Explain how a seat belt protects a passenger to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "force|momentum|inertia",
+      "restrain|hold|secure",
+      "body|chest|pelvis"
+    ]
+  },
+  {
+    "id": "style_test_091",
+    "prompt": "Explain why soap bubbles tend to be spherical to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "surface",
+      "tension",
+      "sphere|spherical|area"
+    ]
+  },
+  {
+    "id": "style_test_092",
+    "prompt": "Explain how a barcode is read to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "scanner|camera",
+      "line|pattern",
+      "code|data|number"
+    ]
+  },
+  {
+    "id": "style_test_093",
+    "prompt": "Explain how to encourage children to read to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "book",
+      "read",
+      "interest|fun|routine"
+    ]
+  },
+  {
+    "id": "style_test_094",
+    "prompt": "Explain how an aquifer stores groundwater to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water",
+      "rock|soil|sediment",
+      "por|permeab"
+    ]
+  },
+  {
+    "id": "style_test_095",
+    "prompt": "Explain how to clean a reusable water bottle to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "wash|soap",
+      "brush|scrub",
+      "dry|rinse"
+    ]
+  },
+  {
+    "id": "style_test_096",
+    "prompt": "Explain how a pendulum clock keeps time to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "pendulum",
+      "swing",
+      "gear|escapement|clock"
+    ]
+  },
+  {
+    "id": "style_test_097",
+    "prompt": "Explain how to make a travel packing checklist to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "list",
+      "weather|climat",
+      "document|passport|cloth"
+    ]
+  },
+  {
+    "id": "style_test_098",
+    "prompt": "Explain how salt affects ice on roads to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "salt",
+      "freez",
+      "water|ice"
+    ]
+  },
+  {
+    "id": "style_test_099",
+    "prompt": "Explain how to help a new cat settle into a home to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "cat",
+      "safe|quiet",
+      "gradual|time|space"
+    ]
+  },
+  {
+    "id": "style_test_100",
+    "prompt": "Explain how a pulley makes lifting easier to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "rope|cable",
+      "wheel",
+      "force|load|weight"
+    ]
+  },
+  {
+    "id": "style_test_101",
+    "prompt": "Explain how to handle a minor household water leak to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water",
+      "shut|valve|turn off",
+      "repair|plumber"
+    ]
+  },
+  {
+    "id": "style_test_102",
+    "prompt": "Explain how coral reefs support marine life to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "coral",
+      "habitat|shelter",
+      "fish|species|biodiversity"
+    ]
+  },
+  {
+    "id": "style_test_103",
+    "prompt": "Explain how to create a household cleaning schedule to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "task|chore",
+      "daily|weekly|regular",
+      "assign|priorit|list"
+    ]
+  },
+  {
+    "id": "style_test_104",
+    "prompt": "Explain how electric motors turn electricity into motion to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "magnet",
+      "current|electric",
+      "rotat|spin|force"
+    ]
+  },
+  {
+    "id": "style_test_105",
+    "prompt": "Explain how to keep food safe during a picnic to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "cold|cool|ice",
+      "temperature|heat",
+      "clean|wash|separate"
+    ]
+  },
+  {
+    "id": "style_test_106",
+    "prompt": "Explain how a periscope lets someone see around an obstacle to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "mirror|prism",
+      "light",
+      "reflect"
+    ]
+  },
+  {
+    "id": "style_test_107",
+    "prompt": "Explain how to compare unit prices while shopping to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "price|cost",
+      "unit|weight|volume",
+      "compar|divide"
+    ]
+  },
+  {
+    "id": "style_test_108",
+    "prompt": "Explain how deserts support living organisms to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "water",
+      "adapt",
+      "plant|animal"
+    ]
+  },
+  {
+    "id": "style_test_109",
+    "prompt": "Explain how to make a simple household first aid kit to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "bandage|dress",
+      "antiseptic|disinfect|clean",
+      "glove|tape|scissor|medic"
+    ]
+  },
+  {
+    "id": "style_test_110",
+    "prompt": "Explain how digital images represent color to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "pixel",
+      "red|green|blue|rgb",
+      "value|channel|color|colour"
+    ]
+  },
+  {
+    "id": "style_test_111",
+    "prompt": "Explain how to choose and store fresh fish safely to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "fish",
+      "smell|odor|odour|eye",
+      "cold|ice|refrigerat"
+    ]
+  },
+  {
+    "id": "style_test_112",
+    "prompt": "Explain how a zipper joins two pieces of fabric to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "teeth",
+      "slider",
+      "interlock|join|mesh"
+    ]
+  },
+  {
+    "id": "style_test_113",
+    "prompt": "Explain how to prepare a garden for dry weather to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "mulch",
+      "water",
+      "drought|soil|plant"
+    ]
+  },
+  {
+    "id": "style_test_114",
+    "prompt": "Explain why regular physical activity supports health to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "heart|cardiovasc",
+      "muscle",
+      "mood|mental|weight|sleep"
+    ]
+  },
+  {
+    "id": "style_test_115",
+    "prompt": "Explain how to make a family communication plan to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "contact",
+      "emergency",
+      "phone|meet|message"
+    ]
+  },
+  {
+    "id": "style_test_116",
+    "prompt": "Explain how a ball bearing reduces friction to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "ball",
+      "roll",
+      "friction"
+    ]
+  },
+  {
+    "id": "style_test_117",
+    "prompt": "Explain how to store fresh produce to reduce waste to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "fruit|vegetable|produce",
+      "refrigerat|cool|temperatur",
+      "moisture|separate|ethylene|check"
+    ]
+  },
+  {
+    "id": "style_test_118",
+    "prompt": "Explain how migratory birds find their way to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "magnet",
+      "sun|star",
+      "landmark|navigat"
+    ]
+  },
+  {
+    "id": "style_test_119",
+    "prompt": "Explain how to keep a useful learning journal to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "record|write|note",
+      "reflect",
+      "goal|progress|review"
+    ]
+  },
+  {
+    "id": "style_test_120",
+    "prompt": "Explain how a thermostat controls heating to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "temperatur",
+      "sensor",
+      "heat|switch"
+    ]
+  },
+  {
+    "id": "style_test_121",
+    "prompt": "Explain how to plan an inclusive community event to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "access|inclus",
+      "venue|location",
+      "communicat|divers|need"
+    ]
+  },
+  {
+    "id": "style_test_122",
+    "prompt": "Explain how a magnifying glass enlarges objects to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "lens",
+      "light",
+      "magnif|focus"
+    ]
+  },
+  {
+    "id": "style_test_123",
+    "prompt": "Explain how to make a routine for better sleep to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "regular|schedule|consistent",
+      "screen|light",
+      "relax|caffeine|quiet"
+    ]
+  },
+  {
+    "id": "style_test_124",
+    "prompt": "Explain how a river delta forms to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "river",
+      "sediment",
+      "deposit|ocean|sea"
+    ]
+  },
+  {
+    "id": "style_test_125",
+    "prompt": "Explain how a mechanical typewriter prints letters to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "key",
+      "ribbon|ink",
+      "paper|type"
+    ]
+  },
+  {
+    "id": "style_test_126",
+    "prompt": "Explain how solar eclipses occur to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "moon",
+      "sun",
+      "earth|shadow"
+    ]
+  },
+  {
+    "id": "style_test_127",
+    "prompt": "Explain how to organize digital files so they are easy to find to a curious beginner. Give a useful, informative answer.\n\nInclude bolded sections in your response.",
+    "keywords": [
+      "folder",
+      "name|naming",
+      "backup|search|categor"
+    ]
+  }
+]

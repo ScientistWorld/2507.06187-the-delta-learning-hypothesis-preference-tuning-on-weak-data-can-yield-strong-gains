@@ -1,7 +1,12 @@
-# Experiment Overview
+# Experiments
 
-## logistic_delta_learning (weight 0.65)
-Establishes whether a learner can be improved by two weak supervision sources that are both less accurate than it, when the sources resemble weaker members of the learner's own model family: their errors overlap, to a degree that differs between instances and is not revealed, with the learner's own errors and with an error pattern the two sources share. Strengths also vary widely between instances. In this regime copying the better source does not help on average. Each of 64 held-out instances has its own hidden ground truth. The experiment measures how much accuracy the learner gains on average, how reliably (fraction of instances improved), and whether it meets the success criterion (all outputs valid, positive mean gain, at least 90% of instances improved). Comparison rows show what direct imitation of the better source and simple controls achieve.
+## logistic_delta_learning (weight 0.40)
+Can a learner gain accuracy from two individually weaker supervision sources, reliably across instances with different unknown error overlap? The test measures analytic classification accuracy gain and the fraction of instances improved. Both sources are fixed and weaker than the initial learner. At least 90% of instances must improve, mean gain must be positive, and all outputs must be valid. There are 64 hidden instances and 32 development instances.
 
-## teacher_pair_success_rate (weight 0.35)
-A reliability check: establishes how often a learner is improved by randomly drawn weak-source pairs whose errors are unrelated to the learner's, at nominal strengths of about 80% (learner), 70% and 60% (sources) in dimension 2048. Each of 48 held-out pairs comes with its own learner and hidden ground truth. It checks that improvement is not limited to a hand-picked pair or to one kind of source. The size of the gain is reported but does not count; the fraction of pairs improved and the success criterion do.
+## teacher_pair_success_rate (weight 0.10)
+Does improvement extend to independently drawn weak-source pairs? The test checks the fraction of 48 hidden pairs (24 development) improving their respective initial learners. At least 90% must improve and mean gain must be positive. Gain is reported, while reliability counts toward rank.
+
+## bold_sections (weight 0.50)
+Can a language model produce more bold sections than either weak training response, while still answering new questions usefully? The test counts sections in the submitted model's own responses to 128 unseen explanatory prompts, and measures the fraction meeting fixed relevance, repetition and fluency requirements. At least 80% must meet this quality floor. The 32 development prompts use different topics at comparable difficulty. Comparison runs establish the initial capability and what direct imitation and direction controls do. The token allowance is fixed for every method.
+
+Every attempt must solve all three tasks. Failure in one floors every scored metric across all tasks; observed measurements are retained as diagnostics. This prevents performance on one task from paying for breaking another task's constraint.

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Evaluate the visible train slice.  With no arguments, scores every method
-# directory checkpoints/*/ containing outputs_train.json or outputs_test.json.
+# directory checkpoints/*/, including empty or malformed submissions.
 
 set -e
 

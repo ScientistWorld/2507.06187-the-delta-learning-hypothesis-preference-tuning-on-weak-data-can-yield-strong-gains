@@ -22,4 +22,8 @@ python baseline/logistic_sft.py --name finite_step_sft_on_chosen
 python method/logistic_delta_train.py --name reverse_delta --variant reverse
 python method/logistic_delta_train.py --name zero_delta --variant zero
 python method/logistic_delta_train.py --name random_delta --variant random
+python method/style_dpo.py --name finite_step_sft_on_chosen --mode sft --lr 0.00005
+python method/style_dpo.py --name reverse_delta --mode reverse --lr 0.000003
+python method/style_dpo.py --name zero_delta --mode zero
+python scripts/link_reference_models.py
 bash scripts/evaluate.sh
