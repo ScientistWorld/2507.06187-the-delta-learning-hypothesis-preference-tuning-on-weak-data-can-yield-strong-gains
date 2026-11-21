@@ -59,6 +59,8 @@ def build():
     # Cache every generated batch, so an interrupted job resumes safely.
     cachepath = Path('data/style/generation_cache_v2.json')
     cache = json.loads(cachepath.read_text()) if cachepath.exists() else {}
+    if cache:
+        print(f'Resuming generation from {len(cache)} saved responses',flush=True)
     pairs = []
     for off in range(0,len(candidates),12):
         batch = candidates[off:off+12]
@@ -87,7 +89,9 @@ def build():
                     cache[f'{key}:{attempt}']=answer
                     if len(BOLD.findall(answer))==k and len(answer.split())>=40:
                         accepted[key]=answer
-                atomic_json(cachepath,cache)
+                # Replaying completed batches must not rewrite the growing
+                # cache. Only newly generated responses need a checkpoint.
+                if pending:atomic_json(cachepath,cache)
                 if all(f'{r["id"]}:{k}' in accepted for r in batch):break
         for r in batch:
             if all(f'{r["id"]}:{k}' in accepted for k in (1,2,3)):

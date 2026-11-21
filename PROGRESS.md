@@ -71,3 +71,7 @@ Read Section 3.1/Table 2 and Appendices G.1/G.3. Added the actual length-normali
 Static checks passed for syntax, finite-vector validation, complete failure floors, reserved method names, coefficient sign/direction, missing metrics and disjoint development/hidden prompts. The final hidden set has 128 prompts. Public model/tokenizer hashes are pinned independently in both evaluators; fetched Tulu pages retain user prompts only. No training or inference was run on the login node.
 
 Job `13aceeab-2be` was cancelled during self-generation, before any language training: only 2/1056 prompts yielded complete valid triples. Corrected the scale to shared/public Qwen2.5-1.5B-Instruct and added seeded rejection retries while preserving the paper's exact prompt and regex filter. Replaced the fixed-asset manifests with the pinned public 1.5B hashes. No hidden scores were observed. The entire combined verification is resubmitted after these corrections.
+
+## 2026-11-21: resume generation after scheduler timeout
+
+Job `eb9cc7cc-77f` reached the six-hour scheduler limit without errors during self-generation: 403 verified triples from 1,872 prompts. Its 40 MB atomic response cache preserves all completed attempts. Resume the same combined verification batch with the fixed 512-triple target and unchanged method/settings. Cache replay skips redundant writes and reports how many responses were saved. No language training or hidden scoring has run yet, so the milestone remains `core_claim_plus` from the verified linear reproduction.
