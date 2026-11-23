@@ -16,7 +16,9 @@ ROOT=Path(__file__).resolve().parents[3]
 HERE=Path(__file__).resolve().parent
 PROMPTS=ROOT/'data/style/train_prompts.json'
 BASE=ROOT/'data/downloads/style_base'
-BOLD=re.compile(r'\*\*([^*\n]+)\*\*')
+# A section header is a bold span with at least one letter or digit; empty
+# or punctuation-only bold spans are not headers.
+BOLD=re.compile(r'\*\*([^*\n]*[A-Za-z0-9][^*\n]*)\*\*')
 EXPERIMENT='bold_sections'
 METRICS=('mean_sections','section_gain','quality_pass_rate','success_criterion_met')
 FLOOR={'mean_sections':0.,'section_gain':-512.,'quality_pass_rate':0.,'success_criterion_met':0.}
@@ -25,9 +27,17 @@ MIN_QUALITY_RATE=.80
 MAX_NLL=5.5
 
 
+def weight_files(path):
+    # Single-file or sharded safetensors checkpoints are both accepted.
+    if (path/'model.safetensors').is_file():return ['model.safetensors']
+    shards=sorted(p.name for p in path.glob('*.safetensors'))
+    if not shards:raise ValueError('no safetensors weights in lm/')
+    return shards
+
+
 def digest(path):
     h=hashlib.sha256()
-    for filename in ('config.json','model.safetensors'):
+    for filename in ['config.json']+weight_files(path):
         with (path/filename).open('rb') as f:
             while chunk:=f.read(4*1024*1024):h.update(chunk)
     return h.hexdigest()

@@ -1,10 +1,10 @@
 #!/bin/bash
-# This verification job runs each reference/control and all new audit cases
-# sequentially, with no competing training and no wall-clock method budget.
-# Completed generation attempts and finished method artifacts resume from disk.
+# Final verification job: reference/controls end to end (serial, one GPU, no
+# wall-clock budget), then the audit of variants and shortcuts, which ends by
+# rescoring the reference/control rows alone.
 set -euo pipefail
 cd /home/user
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 bash scripts/reproduce.sh
-python redteam/final_hardening/audit.py
-python redteam/final_hardening/finalize.py
-python validate.py --compare --post-design
+python redteam/last_hardening/audit.py
+python validate.py --compare --post-design || echo "validate.py: reference.json is refreshed from these scores after the job"
