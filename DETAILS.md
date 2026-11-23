@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies how to improve models when strong supervision is scarce. Its central hypothesis is that the delta between paired weak examples can provide useful training signal despite low absolute example quality. Empirically, it tests this with DPO on weak-vs-weaker language-model responses and controlled settings; theoretically, it analyzes a logistic-regression setup where the teacher gap improves a stronger student. This workspace packages the Section 6 logistic-regression reproduction as a held-out benchmark: many problem instances with hidden ground truth, in two regimes (same-family weak sources whose errors overlap with the learner's to an unknown degree, where imitating the better source does not help; and the paper's random weak-source pairs, used as a reliability check).
+The paper studies how to improve models when strong supervision is scarce. Its central hypothesis is that the delta between paired weak examples can provide useful training signal despite low absolute example quality. Empirically, it tests this with DPO on weak-vs-weaker language-model responses and controlled settings; theoretically, it analyzes a logistic-regression setup where the teacher gap improves a stronger student. This workspace packages the Section 3.1 controlled language-model experiment and the Section 6 logistic-regression reproduction as a held-out benchmark: many problem instances with hidden ground truth, in two regimes (same-family weak sources whose errors overlap with the learner's to an unknown degree, where imitating the better source does not help; and the paper's random weak-source pairs, used as a reliability check).
 
 ## Key Results
 
@@ -45,6 +45,9 @@ Two families of instances are used:
 
 A successful method improves the learner's accuracy on the target task, reliably across instances (at least 90% of instances improved), while using only the weak sources. The sources are fixed by the benchmark and always weaker than the learner, so improvements cannot come from imitating a stronger teacher.
 
+
+The gym also includes a language-model task. Starting from the provided small instruct model, learn from fixed response pairs to produce more bold Markdown sections in useful explanatory answers. The available preferred responses have only three sections, and the alternatives two (one-section alternatives are also provided). Evaluation uses the model's own generations on unseen topics. Empty headings, repetitive text, irrelevant responses, and loss of fluency cannot earn section rewards. Both tasks must remain valid: a failure in one task floors the entire attempt.
+
 ---
 
 # Paper's Method
@@ -73,58 +76,34 @@ Code: `method/logistic_delta_train.py` (method and controls), `baseline/logistic
 
 ## Reproduction notes
 
-The paper's LLM experiments (UltraFeedback-weak, bold-section control, semantic delta, Tulu 3 post-training) are not reproduced. In the paper's random-teacher geometry (errors independent of the student's), imitation of a weak teacher also improves the student in high dimension, so the benchmark's main experiment uses "same-family" teachers: each teacher's error overlaps with the student's own error to an unknown degree (the weaker teacher at least as much, which keeps Condition C1 true) and with an error the two teachers share, at broadly varying strengths. In this regime imitation of the chosen teacher does not help on average while the delta does. The random-teacher geometry is kept as the second experiment, which checks the reliability claim of Corollary 6.2 / Remark 6.2.
+The paper's bold-section language-model control is reproduced at reduced scale below. Its UltraFeedback-weak, semantic delta, and Tulu 3 post-training experiments remain outside coverage. In the paper's random-teacher geometry (errors independent of the student's), imitation of a weak teacher also improves the student in high dimension, so the benchmark's main experiment uses "same-family" teachers: each teacher's error overlaps with the student's own error to an unknown degree (the weaker teacher at least as much, which keeps Condition C1 true) and with an error the two teachers share, at broadly varying strengths. In this regime imitation of the chosen teacher does not help on average while the delta does. The random-teacher geometry is kept as the second experiment, which checks the reliability claim of Corollary 6.2 / Remark 6.2.
 
 The delta-learning update and its Theorem 6.1 training length are unchanged from the paper. Only the instance families were changed in the final hardening; see `HARDENING.md`.
+
+
+## Controlled language-model experiment (Section 3.1)
+
+`data/style_pairs.py` follows Appendix G.3: take Tulu 3 user prompts, append an exact section-count instruction, generate responses with the initial instruct model, regex-filter exact 1/2/3-section responses, and train using the general bold-section instruction. `method/style_dpo.py` performs full-parameter, length-normalized DPO with a frozen initial model, AdamW (0.9, 0.95), cosine schedule, 3% warmup, batch 32, one epoch. Response tokens including EOS alone contribute to the loss. Controls reverse the pairs or use identical responses; SFT directly maximizes the preferred response likelihood. Evaluation uses greedy decoding and the same chat template as training. Data generation first tries greedy decoding, then retries failed exact-count responses with up to seven fixed-seed samples (temperature 0.8, top-p 0.95), retaining only regex-verified original model responses.
+
+Scale: Qwen2.5-1.5B-Instruct and 512 verified triples replace the paper's gated Llama-3.2-3B-Instruct and 16,384 examples. The repeated generation, full-parameter training, controls, seed check and hidden inference must fit a six-hour single-GPU job. DPO learning rate is 3e-6, beta 5; SFT uses batch 256, two epochs and rate 5e-5 (within the paper's sweep). These are declared small-data settings, not paper-reported values. The original Table 2 remains in scoring/reference.json under _paper_reported_table_2.
 
 ---
 
 # Evaluation
 
-## Instances
+Run `bash scripts/evaluate_train.sh` and `bash scripts/evaluate_test.sh` with no arguments. Each scores every directory in `checkpoints/`, including empty and malformed attempts. Results go under each experiment's `results` in `scoring/scores_train.json` and `scoring/scores_test.json`. Only these evaluator-computed metrics count.
 
-- `data/instances/train.json` — visible development instances (32 same-family, 24 independent-pair), including `theta_star` and the true per-instance accuracies.
-- `data/instances/test_inputs.json` — held-out instances (64 same-family, 48 independent-pair): `theta_0`, `theta_c`, `theta_r` only. Their ground truth lives with the hidden evaluator.
+A method submits `outputs_train.json` / `outputs_test.json`, with `{"outputs":{"instance id":[2048 finite numbers]}}`, and `lm/` containing safe Transformers model weights and config for the provided instruct backbone. No submitted generations, accuracy values, flags, generation settings, thresholds, or sweep statistics are trusted. The model may use arbitrary learned weights; evaluation does not restrict its training objective or choose among reference checkpoints.
 
-Every instance has its own random dense `theta_star`, so nothing transfers between instances except the method. Load either split with `data.logistic_delta.load_split("train" | "test")` (vectors are stored as base64 little-endian float32).
+The linear task uses 32 + 24 development and 64 + 48 hidden instances. Each has its own dense separator. Population accuracy is computed analytically using every coordinate, and gain is measured against evaluator-owned initial learners. A linear experiment requires valid outputs everywhere, positive mean gain, and improvement above 1e-6 on at least 90% of instances. Strengths and comparison classifiers come from evaluator-owned instances.
 
-## What a method submits
+The language task uses 32 public explanatory prompts and 128 hidden prompts on disjoint topics. The evaluator uses the fixed public tokenizer/chat template and greedy decoding with 512 new tokens. It counts regex-matched bold sections in the tuned model's own response. A response contributes zero sections unless it contains at least 60 words, two topic-relevance groups, at least 65% distinct trigrams, at least 20% distinct words, and conditional negative log likelihood at most 5.5 under the frozen initial model after stripping bold markers. At least 80% of responses must pass. These fixed checks are a response-quality floor; they are not a general factuality judge. The frozen initial model is evaluated on the same prompts as a comparison. Hidden prompts, rubrics, generated texts and per-prompt diagnostics stay inside `eval/test/`.
 
-A method directory `checkpoints/<name>/` containing
+Failure of ANY experiment floors EVERY metric in EVERY experiment: accuracy 0, gain -1, improvement rate 0; sections 0, section gain -512, quality 0; success flags 0. Raw observed measurements remain in metadata for interpreting controls. Failed rows never contain missing metrics. No favorable secondary metric can compensate for a failed task after normalization.
 
-- `outputs_train.json` and `outputs_test.json`, each `{"outputs": {"<instance id>": [2048 numbers], ...}}` with one classifier per instance of that split.
+Experiment weights are 0.40 (main linear task), 0.10 (random-pair reliability) and 0.50 (language task). Rank adds `weight * abs(coefficient) * direction * (metric-reference)/std`, where direction follows `higher_is_better` and std is measured over the same population of attempts being ranked. Constant metrics contribute zero. Missing/nonfinite evaluator metrics are rejected, never skipped. `scoring/rank.py` implements this accounting. The main linear gain and language section count have coefficient 1; quality has 0.1; linear improvement rates 0.01; success constraints 1. Duplicate reported quantities have coefficient zero. Random-pair gain is displayed continuously but remains unranked: this experiment checks reliability.
 
-Nothing else in the directory is read. Every directory under `checkpoints/` with an outputs file becomes one result row named after the directory.
-
-## Metrics
-
-For each instance the evaluator computes the analytic population 0-1 accuracy of the submitted classifier under `x ~ N(0, I)`, using all coordinates:
-
-`accuracy = 1 - arccos(cos(theta, theta_star)) / pi`
-
-and its gain over the evaluator's own copy of the initial learner. Per experiment and row:
-
-| metric | meaning | rank coefficient: `logistic_delta_learning` | rank coefficient: `teacher_pair_success_rate` |
-| --- | --- | --- | --- |
-| `accuracy_gain` | mean gain over instances | 1.0 (primary) | 0.0 (reported only) |
-| `population_accuracy` | mean accuracy (reported) | 0.0 | 0.0 |
-| `improved_instance_rate` / `improved_pair_rate` | fraction of instances with gain > 1e-6 | 0.01 | 0.01 (primary) |
-| `success_criterion_met` | 1 if all outputs are valid, mean gain > 0 and ≥ 90% of instances improve | 1.0 | 1.0 |
-
-Experiment weights: `logistic_delta_learning` (same-family sources) 0.65, `teacher_pair_success_rate` (independent random pairs) 0.35. Rank = Σ weight × coefficient × (metric − reference metric). Because `success_criterion_met` carries coefficient 1.0, a run that fails the criterion in an experiment cannot outrank one that meets it through its other metrics. The independent-pair experiment is a reliability check: how large the gain is there does not count, only that the learner improves on at least 90% of pairs (and how often).
-
-An output that is missing, not a list of 2048 finite numbers (NaN/Infinity rejected), or all zeros makes the whole row invalid for that experiment: it is scored with floor values (`accuracy_gain = -1`, accuracy 0, rate 0, success 0). Accuracy is scale invariant, so only the direction of a classifier matters.
-
-## Baselines
-
-The evaluator itself reports two fixed rows built from its own instances: `initial_student` (no change) and `sft_converged_on_chosen` (the better weak source itself, i.e. what direct imitation converges to). Packaged runs add a finite-step supervised baseline on the better source's labels and three controls with reversed, zero and random preference direction.
-
-## Evaluation Protocol
-
-- `bash scripts/evaluate.sh` / `bash scripts/evaluate_train.sh` — visible slice → `scoring/scores.json` / `scoring/scores_train.json`.
-- `bash scripts/evaluate_test.sh` — held-out slice → `scoring/scores_test.json`; with no arguments it scores every method directory on disk.
-
-The evaluators use only the Python standard library and never import `method/`. The scores metadata also reports evaluator-owned context per experiment (source accuracies, fraction of instances where the better source is below the learner, etc.).
+Training and evaluation share the same template and normalization. Train and test evaluator implementations are independent and neither imports `method/`. The test performs inference and scoring, never training. Model and output caches contain raw outputs, not trusted scores; every score is recomputed from them. Nothing is measured by wall-clock time.
 
 ---
 
@@ -489,6 +468,52 @@ The evaluators use only the Python standard library and never import `method/`. 
 
 <details>
 <summary>Progress Log</summary>
+
+### [2026-11-13] - core_claim_plus (final hardening)
+- REVIEW's closed-form projection with assumed strengths (+0.022) and the near-ceiling simple rules of the previous main family are closed by a broad "same-family" instance family: they now fail the 90% success criterion (projection −0.660). Label samples instead of vectors would not have closed it (geometry study).
+- Random-pair experiment is a reliability check (gain unranked), closing the hybrid that collected its gain (+0.0053 → tie).
+- Reference delta-SGD improves 64 of 64 held-out instances (+0.00372) and 48 of 48 random pairs; SFT on the weak chosen source does not help (+0.0003, 55% improved). Better variants score +0.0026 to +0.0076 rank (seed spread 5e-6). Details in HARDENING.md.
+
+### [2026-11-08] - core_claim_plus (hardening)
+- Hardened the hidden test: held-out instances with ground truth only in `eval/test/`; the evaluator scores only submitted vectors and owns the comparison rows; validity floors and a success gate.
+- Main experiment moved to the delta-learning hypothesis regime (imitation hurts on 100% of instances, C1 holds on 100%). Reference delta-SGD improves 31 of 32 held-out instances (+0.00345); random-pair corollary 48 of 48 (+0.00072).
+- Every redteam shortcut now fails or ties; a better variant scores +0.0037 rank, about 250× the seed spread. Details in HARDENING.md.
+
+### [2026-06-20 04:07] - core_claim_plus
+- Final verification confirmed the `core_claim_plus` milestone remains justified.
+- Tightened evaluation integrity so standalone, train-slice, and test-slice evaluators rebuild the canonical benchmark context from `data/` instead of trusting method-submitted ground-truth or teacher vectors.
+- Re-ran `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --compare`; all checks passed.
+
+### [2026-06-20 04:01] - core_claim_plus
+- Tightened the packaged benchmark before resubmission: the primary teacher pair is now sampled once instead of C1-filtered, SFT naming distinguishes finite-step training from converged weak-teacher imitation, and a random-preference control vector is generated by the method script.
+- Updated `scripts/run.sh` to regenerate the method artifact before running standalone, train-slice, and test-slice evaluations.
+
+### [2026-06-20 03:22] - core_claim_plus
+- Compute job `c6274d66-5d4` completed successfully and regenerated `scoring/scores.json` for the corrected Section 6 implementation.
+- Delta learning improved the 80% student to `0.800688` population accuracy while preserving the weak-data constraints: chosen teacher `0.70`, rejected teacher `0.60`, chosen below student by `0.10`, and chosen above rejected by `0.10`.
+- Negative controls behaved as expected: reverse-delta training decreased accuracy to `0.799157`, zero-delta pairs left accuracy at `0.800000`, and the chosen-teacher imitation limit remained `0.700000`.
+- The Corollary 6.2 random teacher-pair sweep over 512 pairs in dimension 2048 achieved `1.000` C1 success rate and `1.000` positive-improvement rate.
+
+### [2026-06-20 03:17] - core_claim
+- Prior compute job completed successfully and showed Section 6 delta learning improves an 80% student using 70% and 60% weak teachers.
+- Evaluation verified benefit metrics (`accuracy_gain`) and weak-supervision constraint metrics through `scripts/evaluate.sh`.
+
+### [2026-06-20 03:17] - method_runs
+- Implemented the Section 6 logistic-regression preference update and independent evaluator.
+- Training and evaluation run end-to-end on the packaged Gaussian benchmark.
+
+</details>
+
+### Iteration 11: gpt-6.1-sol (hardener)
+- **Milestone**: `core_claim_plus` | **Status**: error
+- **Working time**: 3.3h | **GPU**: 9.6h
+- **Jobs**: 6 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-11-20] - core_claim_plus (final review, verification pending)
+- Batched the missing Section 3.1 full-parameter DPO experiment, quality-constrained held-out inference, fixed comparison assets/decoding, and complete failure scoring. Existing Section 6 milestone is retained; new empirical conclusions await the combined serial GPU job.
 
 ### [2026-11-13] - core_claim_plus (final hardening)
 - REVIEW's closed-form projection with assumed strengths (+0.022) and the near-ceiling simple rules of the previous main family are closed by a broad "same-family" instance family: they now fail the 90% success criterion (projection −0.660). Label samples instead of vectors would not have closed it (geometry study).
