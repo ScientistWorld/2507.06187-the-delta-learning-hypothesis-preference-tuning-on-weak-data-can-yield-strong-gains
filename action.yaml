@@ -1,5 +1,8 @@
-action: submit
-gpus: 1
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Resume the complete serial hardening verification after the six-hour scheduler timeout; reuse 403 verified triples and cached attempts, finish the fixed 512-triple dataset, then run DPO/SFT controls, paired variants, seed checks and integrity audits."
+notes: ""
