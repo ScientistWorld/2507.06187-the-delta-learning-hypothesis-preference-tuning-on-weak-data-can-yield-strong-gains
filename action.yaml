@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Retry complete serial verification after repairing self-generation: pinned 1.5B model, seeded exact-count retries, DPO/SFT controls, paired variants, seed checks and integrity attacks."
+notes: "Resume the complete serial hardening verification after the six-hour scheduler timeout; reuse 403 verified triples and cached attempts, finish the fixed 512-triple dataset, then run DPO/SFT controls, paired variants, seed checks and integrity audits."

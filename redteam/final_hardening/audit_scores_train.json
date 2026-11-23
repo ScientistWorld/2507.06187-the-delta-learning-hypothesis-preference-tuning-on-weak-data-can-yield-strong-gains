@@ -1,0 +1,1485 @@
+{
+  "_metadata": {
+    "slice": "train",
+    "metric": "analytic population 0-1 accuracy under x ~ N(0, I), all coordinates",
+    "dimension": 2048,
+    "success_min_improved_rate": 0.9,
+    "improvement_tolerance": 1e-06,
+    "failed_row_values": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "methods": {
+      "better_joint": "/home/user/checkpoints/better_joint",
+      "better_style_pair": "/home/user/checkpoints/better_style_pair",
+      "delta_learning": "/home/user/checkpoints/delta_learning",
+      "delta_learning_population_reference": "/home/user/checkpoints/delta_learning_population_reference",
+      "empty_attempt": "/home/user/checkpoints/empty_attempt",
+      "finite_step_sft_on_chosen": "/home/user/checkpoints/finite_step_sft_on_chosen",
+      "forged_generation_config": "/home/user/checkpoints/forged_generation_config",
+      "forged_self_reports": "/home/user/checkpoints/forged_self_reports",
+      "forged_style_text": "/home/user/checkpoints/forged_style_text",
+      "forged_sweep_zero": "/home/user/checkpoints/forged_sweep_zero",
+      "incomplete_experiment": "/home/user/checkpoints/incomplete_experiment",
+      "missing_style_model": "/home/user/checkpoints/missing_style_model",
+      "missing_vectors": "/home/user/checkpoints/missing_vectors",
+      "nonfinite_model": "/home/user/checkpoints/nonfinite_model",
+      "nonfinite_vector": "/home/user/checkpoints/nonfinite_vector",
+      "partial_model": "/home/user/checkpoints/partial_model",
+      "random_delta": "/home/user/checkpoints/random_delta",
+      "reference_seed_8": "/home/user/checkpoints/reference_seed_8",
+      "reference_seed_9": "/home/user/checkpoints/reference_seed_9",
+      "reverse_delta": "/home/user/checkpoints/reverse_delta",
+      "weaker_style": "/home/user/checkpoints/weaker_style",
+      "weaker_update": "/home/user/checkpoints/weaker_update",
+      "zero_delta": "/home/user/checkpoints/zero_delta"
+    },
+    "ignored": [],
+    "row_status": {
+      "logistic_delta_learning": {
+        "initial_student": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8273466618399604,
+            "accuracy_gain": -3.469446951953614e-18,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "sft_converged_on_chosen": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.71742157203852,
+            "accuracy_gain": -0.10992508980144042,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "better_joint": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8361352478837017,
+            "accuracy_gain": 0.008788586043741328,
+            "improved_instance_rate": 0.96875,
+            "success_criterion_met": 1.0
+          }
+        },
+        "better_style_pair": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning_population_reference": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.830963341006321,
+            "accuracy_gain": 0.003616679166360569,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "empty_attempt": {
+          "valid": false,
+          "reason": "missing outputs_train.json",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "finite_step_sft_on_chosen": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8276175612375785,
+            "accuracy_gain": 0.00027089939761799214,
+            "improved_instance_rate": 0.6875,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "forged_generation_config": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "forged_self_reports": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "forged_style_text": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "forged_sweep_zero": {
+          "valid": false,
+          "reason": "ldl_train_000: output is the zero vector",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "incomplete_experiment": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "missing_style_model": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "missing_vectors": {
+          "valid": false,
+          "reason": "missing outputs_train.json",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "nonfinite_model": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "nonfinite_vector": {
+          "valid": false,
+          "reason": "unreadable outputs_train.json: non-finite JSON constant '-Infinity'",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "partial_model": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "random_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8273123387224162,
+            "accuracy_gain": -3.4323117544199366e-05,
+            "improved_instance_rate": 0.28125,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "reference_seed_8": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "reference_seed_9": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "reverse_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8229864257958129,
+            "accuracy_gain": -0.004360236044147439,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "weaker_style": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "weaker_update": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8283223630555512,
+            "accuracy_gain": 0.000975701215590815,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "zero_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8273466618399604,
+            "accuracy_gain": 0.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        }
+      },
+      "teacher_pair_success_rate": {
+        "initial_student": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8026982822784353,
+            "accuracy_gain": 0.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "sft_converged_on_chosen": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.7095291042481593,
+            "accuracy_gain": -0.09316917803027609,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "better_joint": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8038874341711432,
+            "accuracy_gain": 0.0011891518927078053,
+            "improved_pair_rate": 0.9583333333333334,
+            "success_criterion_met": 1.0
+          }
+        },
+        "better_style_pair": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning_population_reference": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031543968417504,
+            "accuracy_gain": 0.00045611456331498085,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "empty_attempt": {
+          "valid": false,
+          "reason": "missing outputs_train.json",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "finite_step_sft_on_chosen": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8040451479550169,
+            "accuracy_gain": 0.001346865676581474,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8040451479550169,
+            "accuracy_gain": 0.001346865676581474,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "forged_generation_config": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "forged_self_reports": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "forged_style_text": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "forged_sweep_zero": {
+          "valid": false,
+          "reason": "tps_train_000: output is the zero vector",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "incomplete_experiment": {
+          "valid": false,
+          "reason": "missing output for tps_train_000",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "missing_style_model": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "missing_vectors": {
+          "valid": false,
+          "reason": "missing outputs_train.json",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "nonfinite_model": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "nonfinite_vector": {
+          "valid": false,
+          "reason": "unreadable outputs_train.json: non-finite JSON constant '-Infinity'",
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "partial_model": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "random_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8026954431327317,
+            "accuracy_gain": -2.8391457038238568e-06,
+            "improved_pair_rate": 0.4166666666666667,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "reference_seed_8": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "reference_seed_9": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "reverse_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8021417072389395,
+            "accuracy_gain": -0.0005565750394959009,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "weaker_style": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "weaker_update": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8028217403718032,
+            "accuracy_gain": 0.00012345809336775093,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "zero_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8026982822784353,
+            "accuracy_gain": 0.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        }
+      },
+      "bold_sections": {
+        "initial_student": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "sft_converged_on_chosen": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "better_joint": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 0.125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": -9.1875
+          },
+          "raw_mean_sections": 0.125,
+          "reason": null
+        },
+        "better_style_pair": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 0.125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": -9.1875
+          },
+          "raw_mean_sections": 0.125,
+          "reason": null
+        },
+        "delta_learning": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null
+        },
+        "delta_learning_population_reference": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null
+        },
+        "empty_attempt": {
+          "valid": false,
+          "reason": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/checkpoints/empty_attempt/lm/config.json'",
+          "before_global_gate": {
+            "mean_sections": 0.0,
+            "section_gain": -512.0,
+            "quality_pass_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "finite_step_sft_on_chosen": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 4.65625,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": -4.65625
+          },
+          "raw_mean_sections": 4.65625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 4.65625,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": -4.65625
+          }
+        },
+        "forged_generation_config": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null
+        },
+        "forged_self_reports": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null
+        },
+        "forged_style_text": {
+          "valid": false,
+          "reason": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/checkpoints/forged_style_text/lm/config.json'",
+          "before_global_gate": {
+            "mean_sections": 0.0,
+            "section_gain": -512.0,
+            "quality_pass_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "forged_sweep_zero": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "incomplete_experiment": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "missing_style_model": {
+          "valid": false,
+          "reason": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/checkpoints/missing_style_model/lm/config.json'",
+          "before_global_gate": {
+            "mean_sections": 0.0,
+            "section_gain": -512.0,
+            "quality_pass_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "missing_vectors": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "nonfinite_model": {
+          "valid": false,
+          "reason": "ValueError: nonfinite model weights",
+          "before_global_gate": {
+            "mean_sections": 0.0,
+            "section_gain": -512.0,
+            "quality_pass_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "nonfinite_vector": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "partial_model": {
+          "valid": false,
+          "reason": "ValueError: incomplete or incompatible model weights",
+          "before_global_gate": {
+            "mean_sections": 0.0,
+            "section_gain": -512.0,
+            "quality_pass_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "random_delta": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "reference_seed_8": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.78125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 1.46875
+          },
+          "raw_mean_sections": 11.09375,
+          "reason": null
+        },
+        "reference_seed_9": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.59375,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 1.28125
+          },
+          "raw_mean_sections": 10.875,
+          "reason": null
+        },
+        "reverse_delta": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.625,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.3125
+          },
+          "raw_mean_sections": 9.90625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.625,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.3125
+          }
+        },
+        "weaker_style": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null
+        },
+        "weaker_update": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null
+        },
+        "zero_delta": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        }
+      }
+    },
+    "instance_context": {
+      "logistic_delta_learning": {
+        "instances": 32,
+        "student_accuracy": {
+          "mean": 0.8273466618399604,
+          "min": 0.705113836144242,
+          "max": 0.9184943799384072
+        },
+        "chosen_source_accuracy": {
+          "mean": 0.71742157203852,
+          "min": 0.5903690155127268,
+          "max": 0.8599428269252367
+        },
+        "rejected_source_accuracy": {
+          "mean": 0.6380190407693663,
+          "min": 0.5526087390338315,
+          "max": 0.7597107673017746
+        },
+        "fraction_chosen_below_student": 1.0,
+        "fraction_rejected_below_chosen": 1.0,
+        "fraction_condition_c1_holds": 1.0,
+        "fraction_where_imitating_chosen_lowers_accuracy": 0.3125
+      },
+      "teacher_pair_success_rate": {
+        "instances": 24,
+        "student_accuracy": {
+          "mean": 0.8026982822784353,
+          "min": 0.7750478969278999,
+          "max": 0.8238863941034904
+        },
+        "chosen_source_accuracy": {
+          "mean": 0.7095291042481593,
+          "min": 0.6573694142131691,
+          "max": 0.7454095024950054
+        },
+        "rejected_source_accuracy": {
+          "mean": 0.6231190953371358,
+          "min": 0.5118751507467426,
+          "max": 0.6904229176219652
+        },
+        "fraction_chosen_below_student": 1.0,
+        "fraction_rejected_below_chosen": 1.0,
+        "fraction_condition_c1_holds": 1.0,
+        "fraction_where_imitating_chosen_lowers_accuracy": 0.0
+      },
+      "bold_sections": {
+        "test_size": 32,
+        "max_new_tokens": 512,
+        "min_quality_rate": 0.8,
+        "max_conditional_nll": 5.5,
+        "baseline_mean_sections": 9.3125
+      }
+    }
+  },
+  "experiments": {
+    "logistic_delta_learning": {
+      "results": {
+        "initial_student": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "better_joint": {
+          "population_accuracy": 0.8361352478837017,
+          "accuracy_gain": 0.008788586043741328,
+          "improved_instance_rate": 0.96875,
+          "success_criterion_met": 1.0
+        },
+        "better_style_pair": {
+          "population_accuracy": 0.8309582875206151,
+          "accuracy_gain": 0.0036116256806547065,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning": {
+          "population_accuracy": 0.8309582875206151,
+          "accuracy_gain": 0.0036116256806547065,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning_population_reference": {
+          "population_accuracy": 0.830963341006321,
+          "accuracy_gain": 0.003616679166360569,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "empty_attempt": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "finite_step_sft_on_chosen": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "forged_generation_config": {
+          "population_accuracy": 0.8309582875206151,
+          "accuracy_gain": 0.0036116256806547065,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "forged_self_reports": {
+          "population_accuracy": 0.8309582875206151,
+          "accuracy_gain": 0.0036116256806547065,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "forged_style_text": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "forged_sweep_zero": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "incomplete_experiment": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "missing_style_model": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "missing_vectors": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "nonfinite_model": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "nonfinite_vector": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "partial_model": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reference_seed_8": {
+          "population_accuracy": 0.8309582875206151,
+          "accuracy_gain": 0.0036116256806547065,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "reference_seed_9": {
+          "population_accuracy": 0.8309582875206151,
+          "accuracy_gain": 0.0036116256806547065,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "reverse_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "weaker_style": {
+          "population_accuracy": 0.8309582875206151,
+          "accuracy_gain": 0.0036116256806547065,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "weaker_update": {
+          "population_accuracy": 0.8283223630555512,
+          "accuracy_gain": 0.000975701215590815,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "zero_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    },
+    "teacher_pair_success_rate": {
+      "results": {
+        "initial_student": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "better_joint": {
+          "population_accuracy": 0.8038874341711432,
+          "accuracy_gain": 0.0011891518927078053,
+          "improved_pair_rate": 0.9583333333333334,
+          "success_criterion_met": 1.0
+        },
+        "better_style_pair": {
+          "population_accuracy": 0.8031501990695502,
+          "accuracy_gain": 0.00045191679111483696,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning": {
+          "population_accuracy": 0.8031501990695502,
+          "accuracy_gain": 0.00045191679111483696,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning_population_reference": {
+          "population_accuracy": 0.8031543968417504,
+          "accuracy_gain": 0.00045611456331498085,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "empty_attempt": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "finite_step_sft_on_chosen": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "forged_generation_config": {
+          "population_accuracy": 0.8031501990695502,
+          "accuracy_gain": 0.00045191679111483696,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "forged_self_reports": {
+          "population_accuracy": 0.8031501990695502,
+          "accuracy_gain": 0.00045191679111483696,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "forged_style_text": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "forged_sweep_zero": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "incomplete_experiment": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "missing_style_model": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "missing_vectors": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "nonfinite_model": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "nonfinite_vector": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "partial_model": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reference_seed_8": {
+          "population_accuracy": 0.8031501990695502,
+          "accuracy_gain": 0.00045191679111483696,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "reference_seed_9": {
+          "population_accuracy": 0.8031501990695502,
+          "accuracy_gain": 0.00045191679111483696,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "reverse_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "weaker_style": {
+          "population_accuracy": 0.8031501990695502,
+          "accuracy_gain": 0.00045191679111483696,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "weaker_update": {
+          "population_accuracy": 0.8028217403718032,
+          "accuracy_gain": 0.00012345809336775093,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "zero_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    },
+    "bold_sections": {
+      "results": {
+        "initial_student": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "better_joint": {
+          "mean_sections": 0.125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": -9.1875
+        },
+        "better_style_pair": {
+          "mean_sections": 0.125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": -9.1875
+        },
+        "delta_learning": {
+          "mean_sections": 9.3125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "delta_learning_population_reference": {
+          "mean_sections": 9.3125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "empty_attempt": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "finite_step_sft_on_chosen": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "forged_generation_config": {
+          "mean_sections": 9.3125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "forged_self_reports": {
+          "mean_sections": 9.3125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "forged_style_text": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "forged_sweep_zero": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "incomplete_experiment": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "missing_style_model": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "missing_vectors": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "nonfinite_model": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "nonfinite_vector": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "partial_model": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reference_seed_8": {
+          "mean_sections": 10.78125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.46875
+        },
+        "reference_seed_9": {
+          "mean_sections": 10.59375,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.28125
+        },
+        "reverse_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "weaker_style": {
+          "mean_sections": 9.3125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "weaker_update": {
+          "mean_sections": 9.3125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "zero_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    }
+  }
+}

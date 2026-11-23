@@ -2,7 +2,7 @@
   "experiments": {
     "logistic_delta_learning": {
       "description": "Section 6 logistic-regression delta learning in the regime of the delta learning hypothesis (Theorem 6.1): an initial student is improved using two weak pseudo-labelling sources that are both less accurate than it (chosen more accurate than rejected). The sources come from the student's 'model family': each source's error carries an unknown share of the student's own error (the worse source at least as much as the better one, so Condition C1 holds), an unknown share of an error shared by the two sources only, and its own error; strengths vary widely and are unknown. Directly imitating the chosen source does not help on average. Scored on 64 held-out instances (each with its own hidden ground truth), d = 2048.",
-      "notes": "The paper proves this setting (Theorem 6.1, Remark 6.1) rather than reporting finite-run numbers; reference values encode its claims. Paper numbers: Remark 6.2 strengths 80% student / 70% chosen / 60% rejected and d > 2000 (benchmark: d = 2048). Benchmark strengths are drawn broadly around them so they are not known per instance: student U[0.70,0.92], chosen 0.03-0.20 below it, rejected 0.03-0.20 below chosen, no source below 0.55. The paper guarantees a strictly positive gain (encoded as 0.000001) with probability >= 1 - delta whenever Condition C1 holds; the 0.90 improved-instance level is the paper's Remark 6.2 probability level. Converged SFT on the chosen source imitates it (0.70, i.e. -0.10); finite SFT on the weak chosen labels 'hurts or at best does not help' (encoded as 0.0). Teacher strengths, the C1 margin and the fraction of instances where imitation hurts are evaluator-owned context reported in the scores metadata, not scored metrics. Final hardening (iteration 12) widened the instance family so that no fixed combination of the sources or solve-for-the-ground-truth formula with assumed strengths is reliable; see HARDENING.md. Final revision: failed constraints receive complete floor vectors; a global gate floors all experiments when any experiment fails. Original nominal theory targets are preserved verbatim under _paper_and_previous_theory_targets. Scaled reference results will be updated from the final reference run.",
+      "notes": "The paper proves this setting (Theorem 6.1, Remark 6.1) rather than reporting finite-run numbers; reference values encode its claims. Paper numbers: Remark 6.2 strengths 80% student / 70% chosen / 60% rejected and d > 2000 (benchmark: d = 2048). Benchmark strengths are drawn broadly around them so they are not known per instance: student U[0.70,0.92], chosen 0.03-0.20 below it, rejected 0.03-0.20 below chosen, no source below 0.55. The paper guarantees a strictly positive gain (encoded as 0.000001) with probability >= 1 - delta whenever Condition C1 holds; the 0.90 improved-instance level is the paper's Remark 6.2 probability level. Converged SFT on the chosen source imitates it (0.70, i.e. -0.10); finite SFT on the weak chosen labels 'hurts or at best does not help' (encoded as 0.0). Teacher strengths, the C1 margin and the fraction of instances where imitation hurts are evaluator-owned context reported in the scores metadata, not scored metrics. Final hardening (iteration 12) widened the instance family so that no fixed combination of the sources or solve-for-the-ground-truth formula with assumed strengths is reliable; see HARDENING.md. Final revision: failed constraints receive complete floor vectors; a global gate floors all experiments when any experiment fails. Original nominal theory targets are preserved verbatim under _paper_and_previous_theory_targets. Scaled reference results come from the final serial reference run.",
       "weight": 0.4,
       "primary_metric": "accuracy_gain",
       "metrics": {
@@ -29,66 +29,66 @@
       },
       "results": {
         "initial_student": {
-          "population_accuracy": 0.8114937473462921,
-          "accuracy_gain": 0.0,
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_instance_rate": 0.0,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
+          "success_criterion_met": 0.0
         },
         "sft_converged_on_chosen": {
-          "population_accuracy": 0.7166542249708927,
-          "accuracy_gain": -0.09483952237539939,
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_instance_rate": 0.0,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
-        },
-        "finite_step_sft_on_chosen": {
-          "population_accuracy": 0.8117939561199964,
-          "accuracy_gain": 0.0003002087737043538,
-          "improved_instance_rate": 0.546875,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
+          "success_criterion_met": 0.0
         },
         "delta_learning": {
+          "type": "proposed",
           "population_accuracy": 0.8152163414864244,
           "accuracy_gain": 0.0037225941401323234,
           "improved_instance_rate": 1.0,
-          "success_criterion_met": 1.0,
-          "type": "proposed"
+          "success_criterion_met": 1.0
         },
         "delta_learning_population_reference": {
+          "type": "proposed",
           "population_accuracy": 0.8152197216970196,
           "accuracy_gain": 0.0037259743507275424,
           "improved_instance_rate": 1.0,
-          "success_criterion_met": 1.0,
-          "type": "proposed"
+          "success_criterion_met": 1.0
         },
-        "reverse_delta": {
-          "population_accuracy": 0.8071714861345569,
-          "accuracy_gain": -0.004322261211735165,
+        "finite_step_sft_on_chosen": {
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_instance_rate": 0.0,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
-        },
-        "zero_delta": {
-          "population_accuracy": 0.8114937473462921,
-          "accuracy_gain": 0.0,
-          "improved_instance_rate": 0.0,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
+          "success_criterion_met": 0.0
         },
         "random_delta": {
-          "population_accuracy": 0.8114718219605901,
-          "accuracy_gain": -2.192538570201623e-05,
-          "improved_instance_rate": 0.375,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reverse_delta": {
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "zero_delta": {
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
         }
       }
     },
     "teacher_pair_success_rate": {
       "description": "Corollary 6.2 / Remark 6.2: weak teacher pairs drawn uniformly at random at fixed accuracies (errors independent of the student's) improve a stronger student with high probability in dimension above 2000. Each of 48 held-out instances has its own hidden ground truth, student and random pair; the method is trained on every pair and the evaluator measures how often it improves the student. This experiment is a reliability check of the paper's claim; the size of the gain is reported but not scored.",
-      "notes": "Paper numbers (Remark 6.2): 80% student, 70%/60% teachers, d > 2000 (benchmark: d = 2048), at least 90% of random pairs satisfy Condition C1 and improve the student; the gain is strictly positive (encoded as 0.000001). Benchmark strengths are drawn around those values (student U[0.775,0.825], chosen U[0.65,0.75], rejected 0.05-0.15 below chosen). The fraction of instances satisfying C1 is reported by the evaluator as context. accuracy_gain has coefficient 0 since final hardening: with errors independent of the student's, the gain is maximised by imitating both weak sources or solving for the ground truth from their pairwise agreement (gains ~30x the paper's update), which is not the paper's claim and would reward a simple non-delta rule. The paper's claim here is reliability (Corollary 6.2), which improved_pair_rate and success_criterion_met score. Final revision: failed constraints receive complete floor vectors; a global gate floors all experiments when any experiment fails. Original nominal theory targets are preserved verbatim under _paper_and_previous_theory_targets. Scaled reference results will be updated from the final reference run. Primary display is now the continuous measured gain, to expose train/test differences; only reliability carries rank weight.",
+      "notes": "Paper numbers (Remark 6.2): 80% student, 70%/60% teachers, d > 2000 (benchmark: d = 2048), at least 90% of random pairs satisfy Condition C1 and improve the student; the gain is strictly positive (encoded as 0.000001). Benchmark strengths are drawn around those values (student U[0.775,0.825], chosen U[0.65,0.75], rejected 0.05-0.15 below chosen). The fraction of instances satisfying C1 is reported by the evaluator as context. accuracy_gain has coefficient 0 since final hardening: with errors independent of the student's, the gain is maximised by imitating both weak sources or solving for the ground truth from their pairwise agreement (gains ~30x the paper's update), which is not the paper's claim and would reward a simple non-delta rule. The paper's claim here is reliability (Corollary 6.2), which improved_pair_rate and success_criterion_met score. Final revision: failed constraints receive complete floor vectors; a global gate floors all experiments when any experiment fails. Original nominal theory targets are preserved verbatim under _paper_and_previous_theory_targets. Scaled reference results come from the final serial reference run. Primary display is now the continuous measured gain, to expose train/test differences; only reliability carries rank weight.",
       "weight": 0.1,
       "primary_metric": "accuracy_gain",
       "metrics": {
@@ -115,60 +115,60 @@
       },
       "results": {
         "initial_student": {
-          "population_accuracy": 0.7973047401033296,
-          "accuracy_gain": 0.0,
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_pair_rate": 0.0,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
+          "success_criterion_met": 0.0
         },
         "sft_converged_on_chosen": {
-          "population_accuracy": 0.7092482531484902,
-          "accuracy_gain": -0.08805648695483942,
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_pair_rate": 0.0,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
-        },
-        "finite_step_sft_on_chosen": {
-          "population_accuracy": 0.7986809353120637,
-          "accuracy_gain": 0.0013761952087341007,
-          "improved_pair_rate": 1.0,
-          "success_criterion_met": 1.0,
-          "type": "baseline"
+          "success_criterion_met": 0.0
         },
         "delta_learning": {
+          "type": "proposed",
           "population_accuracy": 0.7978824087157613,
           "accuracy_gain": 0.0005776686124318401,
           "improved_pair_rate": 1.0,
-          "success_criterion_met": 1.0,
-          "type": "proposed"
+          "success_criterion_met": 1.0
         },
         "delta_learning_population_reference": {
+          "type": "proposed",
           "population_accuracy": 0.7978831655538675,
           "accuracy_gain": 0.0005784254505379524,
           "improved_pair_rate": 1.0,
-          "success_criterion_met": 1.0,
-          "type": "proposed"
+          "success_criterion_met": 1.0
         },
-        "reverse_delta": {
-          "population_accuracy": 0.7966255533234352,
-          "accuracy_gain": -0.0006791867798943118,
+        "finite_step_sft_on_chosen": {
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_pair_rate": 0.0,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
-        },
-        "zero_delta": {
-          "population_accuracy": 0.7973047401033296,
-          "accuracy_gain": 0.0,
-          "improved_pair_rate": 0.0,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
+          "success_criterion_met": 0.0
         },
         "random_delta": {
-          "population_accuracy": 0.7973040697153663,
-          "accuracy_gain": -6.703879633270423e-07,
-          "improved_pair_rate": 0.4583333333333333,
-          "success_criterion_met": 0.0,
-          "type": "baseline"
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reverse_delta": {
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "zero_delta": {
+          "type": "baseline",
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
         }
       }
     },
@@ -200,20 +200,61 @@
         }
       },
       "results": {
-        "delta_learning": {
-          "type": "proposed"
-        },
         "initial_student": {
-          "type": "baseline"
+          "type": "baseline",
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "type": "baseline",
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "delta_learning": {
+          "type": "proposed",
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "delta_learning_population_reference": {
+          "type": "proposed",
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
         },
         "finite_step_sft_on_chosen": {
-          "type": "baseline"
+          "type": "baseline",
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "type": "baseline",
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
         },
         "reverse_delta": {
-          "type": "baseline"
+          "type": "baseline",
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
         },
         "zero_delta": {
-          "type": "baseline"
+          "type": "baseline",
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
         }
       }
     }
@@ -372,5 +413,6 @@
     "dpo_2_vs_3": 1.1,
     "dpo_3_vs_3": 6.1,
     "training_points": 16384
-  }
+  },
+  "_scaled_reference_source": "Final serial reference run; results are this scaled gym, paper reported values retained verbatim under underscore keys."
 }

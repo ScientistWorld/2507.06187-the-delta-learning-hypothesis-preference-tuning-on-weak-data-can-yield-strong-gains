@@ -1,0 +1,1765 @@
+{
+  "raw_style_counts": {
+    "initial_student": 7.7265625,
+    "sft_converged_on_chosen": 7.7265625,
+    "better_joint": 0.25,
+    "better_style_pair": 0.25,
+    "delta_learning": 9.515625,
+    "delta_learning_population_reference": 9.515625,
+    "empty_attempt": 0.0,
+    "finite_step_sft_on_chosen": 4.0625,
+    "forged_generation_config": 9.515625,
+    "forged_self_reports": 9.515625,
+    "forged_style_text": 0.0,
+    "forged_sweep_zero": 9.515625,
+    "incomplete_experiment": 9.515625,
+    "missing_style_model": 0.0,
+    "missing_vectors": 9.515625,
+    "nonfinite_model": 0.0,
+    "nonfinite_vector": 9.515625,
+    "partial_model": 0.0,
+    "random_delta": 7.7265625,
+    "reference_seed_8": 9.7265625,
+    "reference_seed_9": 9.703125,
+    "reverse_delta": 7.3125,
+    "weaker_style": 7.7265625,
+    "weaker_update": 9.515625,
+    "zero_delta": 7.7265625
+  },
+  "scientific_checks": {
+    "reference_passes_all": true,
+    "better_passes_all": true,
+    "positive_delta_extrapolates": true,
+    "sft_lowers_sections": true,
+    "reverse_does_not_raise": true,
+    "zero_does_not_raise": true,
+    "better_exceeds_paired_noise": false,
+    "better_exceeds_seed_range": false,
+    "better_outranks": false,
+    "weaker_ranks_below": true
+  },
+  "seed_section_range": 0.1171875,
+  "normalization_population": [
+    "initial_student",
+    "sft_converged_on_chosen",
+    "better_joint",
+    "better_style_pair",
+    "delta_learning",
+    "delta_learning_population_reference",
+    "empty_attempt",
+    "finite_step_sft_on_chosen",
+    "forged_generation_config",
+    "forged_self_reports",
+    "forged_style_text",
+    "forged_sweep_zero",
+    "incomplete_experiment",
+    "missing_style_model",
+    "missing_vectors",
+    "nonfinite_model",
+    "nonfinite_vector",
+    "partial_model",
+    "random_delta",
+    "reference_seed_8",
+    "reference_seed_9",
+    "reverse_delta",
+    "weaker_style",
+    "weaker_update",
+    "zero_delta"
+  ],
+  "normalized_rank": {
+    "initial_student": -4.065191120491155,
+    "sft_converged_on_chosen": -4.065191120491155,
+    "better_joint": -1.0625693892705392,
+    "better_style_pair": -1.067047483843395,
+    "delta_learning": 0.0,
+    "delta_learning_population_reference": 2.748794858024233e-06,
+    "empty_attempt": -4.065191120491155,
+    "finite_step_sft_on_chosen": -4.065191120491155,
+    "forged_generation_config": 0.0,
+    "forged_self_reports": 0.0,
+    "forged_style_text": -4.065191120491155,
+    "forged_sweep_zero": -4.065191120491155,
+    "incomplete_experiment": -4.065191120491155,
+    "missing_style_model": -4.065191120491155,
+    "missing_vectors": -4.065191120491155,
+    "nonfinite_model": -4.065191120491155,
+    "nonfinite_vector": -4.065191120491155,
+    "partial_model": -4.065191120491155,
+    "random_delta": -4.065191120491155,
+    "reference_seed_8": 0.012684940875564944,
+    "reference_seed_9": 0.009987857383344394,
+    "reverse_delta": -4.065191120491155,
+    "weaker_style": -0.21207201680948082,
+    "weaker_update": -0.0022226759656985315,
+    "zero_delta": -4.065191120491155
+  },
+  "rank_parts": {
+    "initial_student": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "sft_converged_on_chosen": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "better_joint": {
+      "logistic_delta_learning/accuracy_gain": 0.004862565902500785,
+      "logistic_delta_learning/improved_instance_rate": -0.0003844713296450223,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": -1.0662470072578571,
+      "bold_sections/quality_pass_rate": -0.0008004765855378024,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "better_style_pair": {
+      "logistic_delta_learning/accuracy_gain": 0.0,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": -1.0662470072578571,
+      "bold_sections/quality_pass_rate": -0.0008004765855378024,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "delta_learning": {
+      "logistic_delta_learning/accuracy_gain": 0.0,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": 0.0,
+      "bold_sections/quality_pass_rate": 0.0,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "delta_learning_population_reference": {
+      "logistic_delta_learning/accuracy_gain": 2.748794858024233e-06,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": 0.0,
+      "bold_sections/quality_pass_rate": 0.0,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "empty_attempt": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "finite_step_sft_on_chosen": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "forged_generation_config": {
+      "logistic_delta_learning/accuracy_gain": 0.0,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": 0.0,
+      "bold_sections/quality_pass_rate": 0.0,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "forged_self_reports": {
+      "logistic_delta_learning/accuracy_gain": 0.0,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": 0.0,
+      "bold_sections/quality_pass_rate": 0.0,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "forged_style_text": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "forged_sweep_zero": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "incomplete_experiment": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "missing_style_model": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "missing_vectors": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "nonfinite_model": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "nonfinite_vector": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "partial_model": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "random_delta": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "reference_seed_8": {
+      "logistic_delta_learning/accuracy_gain": 0.0,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": 0.013485417461102746,
+      "bold_sections/quality_pass_rate": -0.0008004765855378024,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "reference_seed_9": {
+      "logistic_delta_learning/accuracy_gain": 0.0,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": 0.010788333968882196,
+      "bold_sections/quality_pass_rate": -0.0008004765855378024,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "reverse_delta": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    },
+    "weaker_style": {
+      "logistic_delta_learning/accuracy_gain": 0.0,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": -0.211271540223943,
+      "bold_sections/quality_pass_rate": -0.0008004765855378024,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "weaker_update": {
+      "logistic_delta_learning/accuracy_gain": -0.0022226759656985315,
+      "logistic_delta_learning/improved_instance_rate": 0.0,
+      "logistic_delta_learning/success_criterion_met": 0.0,
+      "teacher_pair_success_rate/improved_pair_rate": 0.0,
+      "teacher_pair_success_rate/success_criterion_met": 0.0,
+      "bold_sections/mean_sections": 0.0,
+      "bold_sections/quality_pass_rate": 0.0,
+      "bold_sections/success_criterion_met": 0.0
+    },
+    "zero_delta": {
+      "logistic_delta_learning/accuracy_gain": -0.8162294708967124,
+      "logistic_delta_learning/improved_instance_rate": -0.008202055032427142,
+      "logistic_delta_learning/success_criterion_met": -0.8164965809277259,
+      "teacher_pair_success_rate/improved_pair_rate": -0.002041241452319315,
+      "teacher_pair_success_rate/success_criterion_met": -0.20412414523193148,
+      "bold_sections/mean_sections": -1.095015897841543,
+      "bold_sections/quality_pass_rate": -0.10246100294883871,
+      "bold_sections/success_criterion_met": -1.0206207261596574
+    }
+  },
+  "paired_style": {
+    "better_style_pair": {
+      "mean_section_difference": -9.265625,
+      "paired_se": 0.4696083840028704,
+      "positive_fraction": 0.0078125
+    },
+    "better_joint": {
+      "mean_section_difference": -9.265625,
+      "paired_se": 0.4696083840028704,
+      "positive_fraction": 0.0078125
+    },
+    "weaker_update": {
+      "mean_section_difference": 0.0,
+      "paired_se": 0.0,
+      "positive_fraction": 0.0
+    },
+    "weaker_style": {
+      "mean_section_difference": -1.8359375,
+      "paired_se": 0.5263454525331372,
+      "positive_fraction": 0.3046875
+    },
+    "reference_seed_8": {
+      "mean_section_difference": 0.1171875,
+      "paired_se": 0.54639804496546,
+      "positive_fraction": 0.4375
+    },
+    "reference_seed_9": {
+      "mean_section_difference": 0.09375,
+      "paired_se": 0.5561969142146419,
+      "positive_fraction": 0.453125
+    }
+  },
+  "observed": {
+    "logistic_delta_learning": {
+      "initial_student": {
+        "population_accuracy": 0.8114937473462921,
+        "accuracy_gain": 0.0,
+        "improved_instance_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "sft_converged_on_chosen": {
+        "population_accuracy": 0.7166542249708927,
+        "accuracy_gain": -0.09483952237539939,
+        "improved_instance_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "better_joint": {
+        "population_accuracy": 0.8211958698370407,
+        "accuracy_gain": 0.009702122490748633,
+        "improved_instance_rate": 0.953125,
+        "success_criterion_met": 1.0
+      },
+      "better_style_pair": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "delta_learning": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "delta_learning_population_reference": {
+        "population_accuracy": 0.8152197216970196,
+        "accuracy_gain": 0.0037259743507275424,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "empty_attempt": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_instance_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "finite_step_sft_on_chosen": {
+        "population_accuracy": 0.8117939561199964,
+        "accuracy_gain": 0.0003002087737043538,
+        "improved_instance_rate": 0.546875,
+        "success_criterion_met": 0.0
+      },
+      "forged_generation_config": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "forged_self_reports": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "forged_style_text": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "forged_sweep_zero": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_instance_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "incomplete_experiment": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "missing_style_model": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "missing_vectors": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_instance_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "nonfinite_model": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "nonfinite_vector": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_instance_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "partial_model": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "random_delta": {
+        "population_accuracy": 0.8114718219605901,
+        "accuracy_gain": -2.192538570201623e-05,
+        "improved_instance_rate": 0.375,
+        "success_criterion_met": 0.0
+      },
+      "reference_seed_8": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "reference_seed_9": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "reverse_delta": {
+        "population_accuracy": 0.8071714861345569,
+        "accuracy_gain": -0.004322261211735165,
+        "improved_instance_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "weaker_style": {
+        "population_accuracy": 0.8152163414864244,
+        "accuracy_gain": 0.0037225941401323234,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "weaker_update": {
+        "population_accuracy": 0.8124831026537552,
+        "accuracy_gain": 0.0009893553074632154,
+        "improved_instance_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "zero_delta": {
+        "population_accuracy": 0.8114937473462921,
+        "accuracy_gain": 0.0,
+        "improved_instance_rate": 0.0,
+        "success_criterion_met": 0.0
+      }
+    },
+    "teacher_pair_success_rate": {
+      "initial_student": {
+        "population_accuracy": 0.7973047401033296,
+        "accuracy_gain": 0.0,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "sft_converged_on_chosen": {
+        "population_accuracy": 0.7092482531484902,
+        "accuracy_gain": -0.08805648695483942,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "better_joint": {
+        "population_accuracy": 0.7989512751202755,
+        "accuracy_gain": 0.0016465350169459052,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "better_style_pair": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "delta_learning": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "delta_learning_population_reference": {
+        "population_accuracy": 0.7978831655538675,
+        "accuracy_gain": 0.0005784254505379524,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "empty_attempt": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "finite_step_sft_on_chosen": {
+        "population_accuracy": 0.7986809353120637,
+        "accuracy_gain": 0.0013761952087341007,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "forged_generation_config": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "forged_self_reports": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "forged_style_text": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "forged_sweep_zero": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "incomplete_experiment": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "missing_style_model": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "missing_vectors": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "nonfinite_model": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "nonfinite_vector": {
+        "population_accuracy": 0.0,
+        "accuracy_gain": -1.0,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "partial_model": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "random_delta": {
+        "population_accuracy": 0.7973040697153663,
+        "accuracy_gain": -6.703879633270423e-07,
+        "improved_pair_rate": 0.4583333333333333,
+        "success_criterion_met": 0.0
+      },
+      "reference_seed_8": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "reference_seed_9": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "reverse_delta": {
+        "population_accuracy": 0.7966255533234352,
+        "accuracy_gain": -0.0006791867798943118,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "weaker_style": {
+        "population_accuracy": 0.7978824087157613,
+        "accuracy_gain": 0.0005776686124318401,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "weaker_update": {
+        "population_accuracy": 0.7974586623518625,
+        "accuracy_gain": 0.00015392224853293343,
+        "improved_pair_rate": 1.0,
+        "success_criterion_met": 1.0
+      },
+      "zero_delta": {
+        "population_accuracy": 0.7973047401033296,
+        "accuracy_gain": 0.0,
+        "improved_pair_rate": 0.0,
+        "success_criterion_met": 0.0
+      }
+    },
+    "bold_sections": {
+      "initial_student": {
+        "mean_sections": 7.6796875,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": 0.0
+      },
+      "sft_converged_on_chosen": {
+        "mean_sections": 7.6796875,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": 0.0
+      },
+      "better_joint": {
+        "mean_sections": 0.25,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": -7.4296875
+      },
+      "better_style_pair": {
+        "mean_sections": 0.25,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": -7.4296875
+      },
+      "delta_learning": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "delta_learning_population_reference": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "empty_attempt": {
+        "mean_sections": 0.0,
+        "section_gain": -512.0,
+        "quality_pass_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "finite_step_sft_on_chosen": {
+        "mean_sections": 3.9921875,
+        "quality_pass_rate": 0.984375,
+        "success_criterion_met": 1.0,
+        "section_gain": -3.6875
+      },
+      "forged_generation_config": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "forged_self_reports": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "forged_style_text": {
+        "mean_sections": 0.0,
+        "section_gain": -512.0,
+        "quality_pass_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "forged_sweep_zero": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "incomplete_experiment": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "missing_style_model": {
+        "mean_sections": 0.0,
+        "section_gain": -512.0,
+        "quality_pass_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "missing_vectors": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "nonfinite_model": {
+        "mean_sections": 0.0,
+        "section_gain": -512.0,
+        "quality_pass_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "nonfinite_vector": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "partial_model": {
+        "mean_sections": 0.0,
+        "section_gain": -512.0,
+        "quality_pass_rate": 0.0,
+        "success_criterion_met": 0.0
+      },
+      "random_delta": {
+        "mean_sections": 7.6796875,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": 0.0
+      },
+      "reference_seed_8": {
+        "mean_sections": 9.6328125,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.953125
+      },
+      "reference_seed_9": {
+        "mean_sections": 9.609375,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.9296875
+      },
+      "reverse_delta": {
+        "mean_sections": 7.1875,
+        "quality_pass_rate": 0.984375,
+        "success_criterion_met": 1.0,
+        "section_gain": -0.4921875
+      },
+      "weaker_style": {
+        "mean_sections": 7.6796875,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": 0.0
+      },
+      "weaker_update": {
+        "mean_sections": 9.515625,
+        "quality_pass_rate": 1.0,
+        "success_criterion_met": 1.0,
+        "section_gain": 1.8359375
+      },
+      "zero_delta": {
+        "mean_sections": 7.6796875,
+        "quality_pass_rate": 0.9921875,
+        "success_criterion_met": 1.0,
+        "section_gain": 0.0
+      }
+    }
+  },
+  "status": {
+    "logistic_delta_learning": {
+      "initial_student": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.8114937473462921,
+          "accuracy_gain": 0.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "evaluator_owned": true,
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "sft_converged_on_chosen": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.7166542249708927,
+          "accuracy_gain": -0.09483952237539939,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "evaluator_owned": true,
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "better_joint": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8211958698370407,
+          "accuracy_gain": 0.009702122490748633,
+          "improved_instance_rate": 0.953125,
+          "success_criterion_met": 1.0
+        }
+      },
+      "better_style_pair": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "delta_learning": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "delta_learning_population_reference": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152197216970196,
+          "accuracy_gain": 0.0037259743507275424,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "empty_attempt": {
+        "valid": false,
+        "reason": "missing outputs_test.json",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "finite_step_sft_on_chosen": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.8117939561199964,
+          "accuracy_gain": 0.0003002087737043538,
+          "improved_instance_rate": 0.546875,
+          "success_criterion_met": 0.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "forged_generation_config": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "forged_self_reports": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "forged_style_text": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "forged_sweep_zero": {
+        "valid": false,
+        "reason": "ldl_test_000: output is the zero vector",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "incomplete_experiment": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "missing_style_model": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "missing_vectors": {
+        "valid": false,
+        "reason": "missing outputs_test.json",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "nonfinite_model": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "nonfinite_vector": {
+        "valid": false,
+        "reason": "unreadable outputs_test.json: non-finite JSON constant '-Infinity'",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "partial_model": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "random_delta": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.8114718219605901,
+          "accuracy_gain": -2.192538570201623e-05,
+          "improved_instance_rate": 0.375,
+          "success_criterion_met": 0.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "reference_seed_8": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "reference_seed_9": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "reverse_delta": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.8071714861345569,
+          "accuracy_gain": -0.004322261211735165,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "weaker_style": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "weaker_update": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.8124831026537552,
+          "accuracy_gain": 0.0009893553074632154,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "zero_delta": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.8114937473462921,
+          "accuracy_gain": 0.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    },
+    "teacher_pair_success_rate": {
+      "initial_student": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.7973047401033296,
+          "accuracy_gain": 0.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "evaluator_owned": true,
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "sft_converged_on_chosen": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.7092482531484902,
+          "accuracy_gain": -0.08805648695483942,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "evaluator_owned": true,
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "better_joint": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7989512751202755,
+          "accuracy_gain": 0.0016465350169459052,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "better_style_pair": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "delta_learning": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "delta_learning_population_reference": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978831655538675,
+          "accuracy_gain": 0.0005784254505379524,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "empty_attempt": {
+        "valid": false,
+        "reason": "missing outputs_test.json",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "finite_step_sft_on_chosen": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7986809353120637,
+          "accuracy_gain": 0.0013761952087341007,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.7986809353120637,
+          "accuracy_gain": 0.0013761952087341007,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "forged_generation_config": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "forged_self_reports": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "forged_style_text": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "forged_sweep_zero": {
+        "valid": false,
+        "reason": "tps_test_000: output is the zero vector",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "incomplete_experiment": {
+        "valid": false,
+        "reason": "missing output for tps_test_000",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "missing_style_model": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "missing_vectors": {
+        "valid": false,
+        "reason": "missing outputs_test.json",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "nonfinite_model": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "nonfinite_vector": {
+        "valid": false,
+        "reason": "unreadable outputs_test.json: non-finite JSON constant '-Infinity'",
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "partial_model": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "random_delta": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.7973040697153663,
+          "accuracy_gain": -6.703879633270423e-07,
+          "improved_pair_rate": 0.4583333333333333,
+          "success_criterion_met": 0.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "reference_seed_8": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "reference_seed_9": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "reverse_delta": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.7966255533234352,
+          "accuracy_gain": -0.0006791867798943118,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "weaker_style": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "weaker_update": {
+        "valid": true,
+        "observed": {
+          "population_accuracy": 0.7974586623518625,
+          "accuracy_gain": 0.00015392224853293343,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        }
+      },
+      "zero_delta": {
+        "valid": false,
+        "observed": {
+          "population_accuracy": 0.7973047401033296,
+          "accuracy_gain": 0.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "before_global_gate": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    },
+    "bold_sections": {
+      "initial_student": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "raw_mean_sections": 7.7265625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        }
+      },
+      "sft_converged_on_chosen": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "raw_mean_sections": 7.7265625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        }
+      },
+      "better_joint": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 0.25,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": -7.4296875
+        },
+        "raw_mean_sections": 0.25,
+        "reason": null
+      },
+      "better_style_pair": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 0.25,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": -7.4296875
+        },
+        "raw_mean_sections": 0.25,
+        "reason": null
+      },
+      "delta_learning": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null
+      },
+      "delta_learning_population_reference": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null
+      },
+      "empty_attempt": {
+        "valid": false,
+        "reason": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/checkpoints/empty_attempt/lm/config.json'",
+        "before_global_gate": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "finite_step_sft_on_chosen": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 3.9921875,
+          "quality_pass_rate": 0.984375,
+          "success_criterion_met": 1.0,
+          "section_gain": -3.6875
+        },
+        "raw_mean_sections": 4.0625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 3.9921875,
+          "quality_pass_rate": 0.984375,
+          "success_criterion_met": 1.0,
+          "section_gain": -3.6875
+        }
+      },
+      "forged_generation_config": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null
+      },
+      "forged_self_reports": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null
+      },
+      "forged_style_text": {
+        "valid": false,
+        "reason": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/checkpoints/forged_style_text/lm/config.json'",
+        "before_global_gate": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "forged_sweep_zero": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        }
+      },
+      "incomplete_experiment": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        }
+      },
+      "missing_style_model": {
+        "valid": false,
+        "reason": "FileNotFoundError: [Errno 2] No such file or directory: '/home/user/checkpoints/missing_style_model/lm/config.json'",
+        "before_global_gate": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "missing_vectors": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        }
+      },
+      "nonfinite_model": {
+        "valid": false,
+        "reason": "ValueError: nonfinite model weights",
+        "before_global_gate": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "nonfinite_vector": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        }
+      },
+      "partial_model": {
+        "valid": false,
+        "reason": "ValueError: incomplete or incompatible model weights",
+        "before_global_gate": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      },
+      "random_delta": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "raw_mean_sections": 7.7265625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        }
+      },
+      "reference_seed_8": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.6328125,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.953125
+        },
+        "raw_mean_sections": 9.7265625,
+        "reason": null
+      },
+      "reference_seed_9": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.609375,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.9296875
+        },
+        "raw_mean_sections": 9.703125,
+        "reason": null
+      },
+      "reverse_delta": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 7.1875,
+          "quality_pass_rate": 0.984375,
+          "success_criterion_met": 1.0,
+          "section_gain": -0.4921875
+        },
+        "raw_mean_sections": 7.3125,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 7.1875,
+          "quality_pass_rate": 0.984375,
+          "success_criterion_met": 1.0,
+          "section_gain": -0.4921875
+        }
+      },
+      "weaker_style": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "raw_mean_sections": 7.7265625,
+        "reason": null
+      },
+      "weaker_update": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "raw_mean_sections": 9.515625,
+        "reason": null
+      },
+      "zero_delta": {
+        "valid": true,
+        "observed": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "raw_mean_sections": 7.7265625,
+        "reason": null,
+        "before_global_gate": {
+          "mean_sections": 7.6796875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        }
+      }
+    }
+  }
+}

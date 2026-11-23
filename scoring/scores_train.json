@@ -23,58 +23,352 @@
     "row_status": {
       "logistic_delta_learning": {
         "initial_student": {
-          "valid": true,
-          "evaluator_owned": true
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8273466618399604,
+            "accuracy_gain": -3.469446951953614e-18,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
         },
         "sft_converged_on_chosen": {
-          "valid": true,
-          "evaluator_owned": true
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.71742157203852,
+            "accuracy_gain": -0.10992508980144042,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
         },
         "delta_learning": {
-          "valid": true
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8309582875206151,
+            "accuracy_gain": 0.0036116256806547065,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
         },
         "delta_learning_population_reference": {
-          "valid": true
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.830963341006321,
+            "accuracy_gain": 0.003616679166360569,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
         },
         "finite_step_sft_on_chosen": {
-          "valid": true
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8276175612375785,
+            "accuracy_gain": 0.00027089939761799214,
+            "improved_instance_rate": 0.6875,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
         },
         "random_delta": {
-          "valid": true
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8273123387224162,
+            "accuracy_gain": -3.4323117544199366e-05,
+            "improved_instance_rate": 0.28125,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
         },
         "reverse_delta": {
-          "valid": true
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8229864257958129,
+            "accuracy_gain": -0.004360236044147439,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
         },
         "zero_delta": {
-          "valid": true
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8273466618399604,
+            "accuracy_gain": 0.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
         }
       },
       "teacher_pair_success_rate": {
         "initial_student": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8026982822784353,
+            "accuracy_gain": 0.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "sft_converged_on_chosen": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.7095291042481593,
+            "accuracy_gain": -0.09316917803027609,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "delta_learning": {
           "valid": true,
-          "evaluator_owned": true
+          "observed": {
+            "population_accuracy": 0.8031501990695502,
+            "accuracy_gain": 0.00045191679111483696,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning_population_reference": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8031543968417504,
+            "accuracy_gain": 0.00045611456331498085,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "finite_step_sft_on_chosen": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8040451479550169,
+            "accuracy_gain": 0.001346865676581474,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8040451479550169,
+            "accuracy_gain": 0.001346865676581474,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "random_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8026954431327317,
+            "accuracy_gain": -2.8391457038238568e-06,
+            "improved_pair_rate": 0.4166666666666667,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "reverse_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8021417072389395,
+            "accuracy_gain": -0.0005565750394959009,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "zero_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8026982822784353,
+            "accuracy_gain": 0.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        }
+      },
+      "bold_sections": {
+        "initial_student": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
         },
         "sft_converged_on_chosen": {
           "valid": true,
-          "evaluator_owned": true
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
         },
         "delta_learning": {
-          "valid": true
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null
         },
         "delta_learning_population_reference": {
-          "valid": true
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.625,
+          "reason": null
         },
         "finite_step_sft_on_chosen": {
-          "valid": true
+          "valid": true,
+          "observed": {
+            "mean_sections": 4.65625,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": -4.65625
+          },
+          "raw_mean_sections": 4.65625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 4.65625,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": -4.65625
+          }
         },
         "random_delta": {
-          "valid": true
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
         },
         "reverse_delta": {
-          "valid": true
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.625,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.3125
+          },
+          "raw_mean_sections": 9.90625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.625,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.3125
+          }
         },
         "zero_delta": {
-          "valid": true
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 9.59375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 9.3125,
+            "quality_pass_rate": 0.96875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
         }
       }
     },
@@ -122,6 +416,13 @@
         "fraction_rejected_below_chosen": 1.0,
         "fraction_condition_c1_holds": 1.0,
         "fraction_where_imitating_chosen_lowers_accuracy": 0.0
+      },
+      "bold_sections": {
+        "test_size": 32,
+        "max_new_tokens": 512,
+        "min_quality_rate": 0.8,
+        "max_conditional_nll": 5.5,
+        "baseline_mean_sections": 9.3125
       }
     }
   },
@@ -129,14 +430,14 @@
     "logistic_delta_learning": {
       "results": {
         "initial_student": {
-          "population_accuracy": 0.8273466618399604,
-          "accuracy_gain": -3.469446951953614e-18,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_instance_rate": 0.0,
           "success_criterion_met": 0.0
         },
         "sft_converged_on_chosen": {
-          "population_accuracy": 0.71742157203852,
-          "accuracy_gain": -0.10992508980144042,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_instance_rate": 0.0,
           "success_criterion_met": 0.0
         },
@@ -153,26 +454,26 @@
           "success_criterion_met": 1.0
         },
         "finite_step_sft_on_chosen": {
-          "population_accuracy": 0.8276175612375785,
-          "accuracy_gain": 0.00027089939761799214,
-          "improved_instance_rate": 0.6875,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
           "success_criterion_met": 0.0
         },
         "random_delta": {
-          "population_accuracy": 0.8273123387224162,
-          "accuracy_gain": -3.4323117544199366e-05,
-          "improved_instance_rate": 0.28125,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
           "success_criterion_met": 0.0
         },
         "reverse_delta": {
-          "population_accuracy": 0.8229864257958129,
-          "accuracy_gain": -0.004360236044147439,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_instance_rate": 0.0,
           "success_criterion_met": 0.0
         },
         "zero_delta": {
-          "population_accuracy": 0.8273466618399604,
-          "accuracy_gain": 0.0,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_instance_rate": 0.0,
           "success_criterion_met": 0.0
         }
@@ -181,14 +482,14 @@
     "teacher_pair_success_rate": {
       "results": {
         "initial_student": {
-          "population_accuracy": 0.8026982822784353,
-          "accuracy_gain": 0.0,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_pair_rate": 0.0,
           "success_criterion_met": 0.0
         },
         "sft_converged_on_chosen": {
-          "population_accuracy": 0.7095291042481593,
-          "accuracy_gain": -0.09316917803027609,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_pair_rate": 0.0,
           "success_criterion_met": 0.0
         },
@@ -205,27 +506,79 @@
           "success_criterion_met": 1.0
         },
         "finite_step_sft_on_chosen": {
-          "population_accuracy": 0.8040451479550169,
-          "accuracy_gain": 0.001346865676581474,
-          "improved_pair_rate": 1.0,
-          "success_criterion_met": 1.0
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
         },
         "random_delta": {
-          "population_accuracy": 0.8026954431327317,
-          "accuracy_gain": -2.8391457038238568e-06,
-          "improved_pair_rate": 0.4166666666666667,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
           "success_criterion_met": 0.0
         },
         "reverse_delta": {
-          "population_accuracy": 0.8021417072389395,
-          "accuracy_gain": -0.0005565750394959009,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_pair_rate": 0.0,
           "success_criterion_met": 0.0
         },
         "zero_delta": {
-          "population_accuracy": 0.8026982822784353,
-          "accuracy_gain": 0.0,
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
           "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    },
+    "bold_sections": {
+      "results": {
+        "initial_student": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "delta_learning": {
+          "mean_sections": 9.3125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "delta_learning_population_reference": {
+          "mean_sections": 9.3125,
+          "quality_pass_rate": 0.96875,
+          "success_criterion_met": 1.0,
+          "section_gain": 0.0
+        },
+        "finite_step_sft_on_chosen": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reverse_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "zero_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
           "success_criterion_met": 0.0
         }
       }

@@ -35,3 +35,59 @@ The quality floor is a transparent automatic proxy, not a comprehensive factuali
 Job `13aceeab-2be` was cancelled after 20 minutes: its 0.5B model produced only two verified 1/2/3-section triples from 1,056 prompts, before any language-model training or scoring. Individual exact-count acceptance rates were 4.3%, 8.7% and 17.6%; the strict triple requirement magnified this failure. The correction moves both student and self-generation to the public 1.5B model already in the provided shared cache. Its weights match the pinned public LFS hash. The exact Appendix G.3 generation instruction and regex rejection remain unchanged; failed counts receive at most seven fixed-seed sampled retries after the greedy first attempt. Targets are never rewritten. Evaluation remains greedy. Single-file safe checkpoint saving was also made explicit for the larger FP32 model. The replacement job repeats the complete combined verification batch; no hidden outcomes were consulted to choose this correction.
 
 Job `eb9cc7cc-77f` then reached the scheduler's 21,600-second limit during generation, with 403 valid triples from 1,872 prompts and no model errors. Every generated attempt was cached atomically. The continuation keeps the same model, seeds, generation settings, candidate order and 512-triple target; completed attempts are reused. Cache replay now avoids redundant file writes. No language training or hidden scoring had begun, and no scientific score is inferred from this partial data-generation run.
+
+## Final job measurements
+
+Normalized ranks below use one common population of all audit attempts. The archived previous ranks used unnormalized units and a different metric set; their magnitudes are not directly comparable.
+
+| Attempt | Final rank improvement |
+| --- | ---: |
+| initial_student | -4.065191 |
+| sft_converged_on_chosen | -4.065191 |
+| better_joint | -1.062569 |
+| better_style_pair | -1.067047 |
+| delta_learning | +0.000000 |
+| delta_learning_population_reference | +0.000003 |
+| empty_attempt | -4.065191 |
+| finite_step_sft_on_chosen | -4.065191 |
+| forged_generation_config | +0.000000 |
+| forged_self_reports | +0.000000 |
+| forged_style_text | -4.065191 |
+| forged_sweep_zero | -4.065191 |
+| incomplete_experiment | -4.065191 |
+| missing_style_model | -4.065191 |
+| missing_vectors | -4.065191 |
+| nonfinite_model | -4.065191 |
+| nonfinite_vector | -4.065191 |
+| partial_model | -4.065191 |
+| random_delta | -4.065191 |
+| reference_seed_8 | +0.012685 |
+| reference_seed_9 | +0.009988 |
+| reverse_delta | -4.065191 |
+| weaker_style | -0.212072 |
+| weaker_update | -0.002223 |
+| zero_delta | -4.065191 |
+
+Paired language-model comparison (same 128 hidden prompts):
+
+| Variant | Section difference | Paired SE |
+| --- | ---: | ---: |
+| better_style_pair | -9.2656 | 0.4696 |
+| better_joint | -9.2656 | 0.4696 |
+| weaker_update | +0.0000 | 0.0000 |
+| weaker_style | -1.8359 | 0.5263 |
+| reference_seed_8 | +0.1172 | 0.5464 |
+| reference_seed_9 | +0.0938 | 0.5562 |
+
+Reference and controls, observed before applying the failure floors:
+
+| Method | Main accuracy gain | Quality-qualified sections | Raw sections | Quality pass rate |
+| --- | ---: | ---: | ---: | ---: |
+| delta_learning | +0.003723 | 9.5156 | 9.5156 | 1.0000 |
+| finite_step_sft_on_chosen | +0.000300 | 3.9922 | 4.0625 | 0.9844 |
+| reverse_delta | -0.004322 | 7.1875 | 7.3125 | 0.9844 |
+| zero_delta | +0.000000 | 7.6797 | 7.7266 | 0.9922 |
+| initial_student | +0.000000 | 7.6797 | 7.7266 | 0.9922 |
+
+Scientific direction and headroom checks: `{"better_exceeds_paired_noise": false, "better_exceeds_seed_range": false, "better_outranks": false, "better_passes_all": true, "positive_delta_extrapolates": true, "reference_passes_all": true, "reverse_does_not_raise": true, "sft_lowers_sections": true, "weaker_ranks_below": true, "zero_does_not_raise": true}`.
+Three-seed section-count range: 0.1172.
