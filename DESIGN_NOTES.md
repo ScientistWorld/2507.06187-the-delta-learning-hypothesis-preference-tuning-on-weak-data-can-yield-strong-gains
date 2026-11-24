@@ -8,3 +8,10 @@
 - **Test split.** 64 + 48 instances. Ground truth only in `eval/test/test_instances.json` (built with a 128-bit hidden seed by `eval/test/build_test_instances.py`). Public inputs are in `data/instances/test_inputs.json`.
 - **Evaluators.** `eval/train/evaluate.py` and `eval/test/evaluate.py` are separate, stdlib-only files with no shared code; neither imports `method/`, and `eval/test` imports nothing from `data/`. Each scores every `checkpoints/<name>/` holding `outputs_{train,test}.json`. Rows: evaluator-owned `initial_student` and `sft_converged_on_chosen`, plus one row per method directory. Missing/invalid outputs → failed row with floor values.
 - **Metrics.** Full-dimensional analytic population accuracy. Same-family experiment: `accuracy_gain` (1.0), `population_accuracy` (0), improved rate (0.01), `success_criterion_met` gate (1.0: valid, mean gain > 0, ≥ 90% improved). Random-pair experiment: the same metrics, but `accuracy_gain` has coefficient 0 (reliability check). Context (source strengths, C1 fraction, imitation-hurts fraction) goes in `_metadata.instance_context`.
+
+## Language-model task (final iteration)
+
+- **Data.** `data/style/pairs.json` (version 2): 1303 prompts with verified 3- and 2-section self-generated responses (511 also with a 1-section response) from the first 2412 filtered Tulu 3 user prompts, plus 1303 equal-count pairs for the zero-delta control. A section header is a bold span containing a letter or digit.
+- **Reference.** One-epoch length-normalized DPO; the Appendix G.3 lr x beta grid scaled by the optimizer-step ratio and selected on the 32 public prompts (`checkpoints/delta_learning/style_selection.json`).
+- **Splits.** 32 public prompts (`data/style/train_prompts.json`) and 128 hidden prompts (`eval/test/style/prompts.json`) on disjoint topics, same template and rubric style. The reference gains +2.8 (public) and +2.4 (hidden) sections.
+- **Evaluation.** The hidden evaluator regenerates every model in every run (greedy, 512 new tokens, bfloat16) and never reads stored generations; quality floor as in `briefing/evaluation.md`.

@@ -174,14 +174,14 @@
     },
     "bold_sections": {
       "description": "Controlled language-model task: increase the number of bold Markdown sections in informative responses on unseen explanatory prompts, while retaining a response-quality floor. Submitted instruct-backbone weights generate their own responses under evaluator-owned greedy decoding.",
-      "notes": "Scaled Section 3.1/Table 2: Qwen2.5-1.5B-Instruct replaces the gated 3B model; 512 self-generated, regex-verified preference triples replace 16384 examples. Full-parameter one-epoch training and length normalization retained. Learning rates scaled for the small-data regime. Paper-reported numbers are preserved under _paper_reported_table_2, not used as scaled targets. 32 visible and 128 hidden prompts on disjoint topics; fixed 512-token generation budget. Quality requires relevance, diverse prose, and conditional NLL <=5.5 under the frozen initial model; >=80% of prompts must pass.",
+      "notes": "Scaled Section 3.1/Table 2: Qwen2.5-1.5B-Instruct replaces the gated Llama-3.2-3B-Instruct; 1303 self-generated, regex-verified 3-section-over-2-section pairs (every verified pair from the first 2412 filtered Tulu 3 prompts) replace 16384 examples. Full-parameter, length-normalized, one-epoch DPO (batch 32, AdamW 0.9/0.95, cosine, 3% warmup) with a frozen reference, as in Appendix G.1. Appendix G.3 selects lr in {1e-7,3e-7,5e-7,7e-7} x beta in {5,10} on held-out validation prompts; here the lr grid is scaled by the ratio of optimizer steps (512/41) to {1.25e-6,3.75e-6,6.25e-6,8.75e-6} and selected on the 32 public prompts (selected: lr 1.25e-6, beta 10). SFT control: lr 5e-5, two epochs, batch 256 (inside the paper's SFT grid). Zero-delta control: two different verified responses with equal section counts (3 vs 3, then 2 vs 2). A section is a bold span containing a letter or digit. Paper-reported numbers are preserved under _paper_reported_table_2, not used as scaled targets (the paper's +75 sections needs its 16384-pair scale). 32 visible and 128 hidden prompts on disjoint topics; fixed 512-token greedy generation recomputed in every evaluation run. Quality requires relevance, diverse prose, >=60 words and conditional NLL <=5.5 under the frozen initial model; >=80% of prompts must pass. Scaled reference results come from the final serial reference run.",
       "weight": 0.5,
       "primary_metric": "mean_sections",
       "metrics": {
         "mean_sections": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean regex-counted bold sections in the model own generations; quality-failed responses contribute zero."
+          "description": "Mean number of bold section headers (bold spans with at least one letter or digit) in the model's own generations; quality-failed responses contribute zero."
         },
         "section_gain": {
           "higher_is_better": true,
@@ -216,17 +216,17 @@
         },
         "delta_learning": {
           "type": "proposed",
-          "mean_sections": 9.515625,
+          "mean_sections": 10.109375,
           "quality_pass_rate": 1.0,
           "success_criterion_met": 1.0,
-          "section_gain": 1.8359375
+          "section_gain": 2.4296875
         },
         "delta_learning_population_reference": {
           "type": "proposed",
-          "mean_sections": 9.515625,
+          "mean_sections": 10.109375,
           "quality_pass_rate": 1.0,
           "success_criterion_met": 1.0,
-          "section_gain": 1.8359375
+          "section_gain": 2.4296875
         },
         "finite_step_sft_on_chosen": {
           "type": "baseline",
@@ -414,5 +414,5 @@
     "dpo_3_vs_3": 6.1,
     "training_points": 16384
   },
-  "_scaled_reference_source": "Final serial reference run; results are this scaled gym, paper reported values retained verbatim under underscore keys."
+  "_scaled_reference_source": "Final serial reference run (scripts/reproduce.sh, job d57ee966-dc0); results are this scaled gym. Paper-reported values are retained verbatim under underscore keys."
 }

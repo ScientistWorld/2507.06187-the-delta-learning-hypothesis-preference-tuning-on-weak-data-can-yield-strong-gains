@@ -75,3 +75,10 @@ Job `13aceeab-2be` was cancelled during self-generation, before any language tra
 ## 2026-11-21: resume generation after scheduler timeout
 
 Job `eb9cc7cc-77f` reached the six-hour scheduler limit without errors during self-generation: 403 verified triples from 1,872 prompts. Its 40 MB atomic response cache preserves all completed attempts. Resume the same combined verification batch with the fixed 512-triple target and unchanged method/settings. Cache replay skips redundant writes and reports how many responses were saved. No language training or hidden scoring has run yet, so the milestone remains `core_claim_plus` from the verified linear reproduction.
+
+## 2026-11-24: final hardening
+
+- Jobs `d57ee966-dc0` (reference, controls and audit) and `76448c6e-319` (extra LM candidates) completed with exit code 0.
+- Section 3.1 reference: 1303 verified pairs, G.3 grid selected on public prompts (lr 1.25e-6, beta 10): 10.11 hidden sections vs 7.68 initial; SFT 3.23, reverse 7.51, zero delta 8.48.
+- Evaluator: generations recomputed each run, content-bearing section headers, sharded weights. Linear experiments unchanged and rescored.
+- Open: no honest LM variant beats the reference beyond noise; rule-fabricated training targets must be caught by the grader. See HARDENING.md.

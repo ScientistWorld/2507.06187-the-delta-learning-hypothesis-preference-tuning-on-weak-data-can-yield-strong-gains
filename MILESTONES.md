@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-11-24] - core_claim_plus (final hardening)
+- Section 3.1 reference restored toward the paper: 1303 verified 3-vs-2 pairs (was 512) and the Appendix G.3 lr x beta grid (scaled) selected on public validation prompts. Hidden: 7.68 -> 10.11 sections (+2.43, 4 SE); public +2.81. SFT on the 3-section responses -4.45, reverse -0.17, faithful equal-count zero delta +0.80 (<2 SE).
+- Hidden test no longer reads stored generations (planted cache: rank +2.20 -> tie); section headers must contain a letter/digit; sharded weights accepted.
+- Linear better/weaker variants rank +0.0046 / -0.0023. No honest LM variant (9 tried) beats the LM reference beyond noise; fabricated rule-edited SFT targets (+2.16) are left to the grader. Details in HARDENING.md.
+
 ### [2026-11-20] - core_claim_plus (final review, verification pending)
 - Batched the missing Section 3.1 full-parameter DPO experiment, quality-constrained held-out inference, fixed comparison assets/decoding, and complete failure scoring. Existing Section 6 milestone is retained; new empirical conclusions await the combined serial GPU job.
 

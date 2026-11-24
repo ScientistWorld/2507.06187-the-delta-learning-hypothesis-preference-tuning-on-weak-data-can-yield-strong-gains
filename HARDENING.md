@@ -1,93 +1,135 @@
 # Final hardening
 
-The earlier report is preserved in `redteam/hardening/HARDENING_iteration12.md`. This revision addresses REVIEW.md's missing language-model experiment and strengthens failure handling. All fixes were designed together before the combined verification job; the batch trains the new reference, controls, better pair and three-seed check serially. The unchanged linear methods/data reuse their saved raw outputs and are rescored.
+The previous report is archived in `redteam/last_hardening/HARDENING_previous_iteration.md`; older ones are in `redteam/hardening/`. This iteration addresses `REVIEW.md` (the Section 3.1 language-model experiment must reproduce the paper's direction, and a better pairing or training choice must beat the reference beyond noise) and the weaknesses found in the previous final job. All fixes were applied together and checked in one serial GPU job (`d57ee966-dc0`). A second, smaller job (`76448c6e-319`) only tried more language-model candidates; it did not touch the stored scores. Evidence: `redteam/last_hardening/{audit.py,audit2.py,summary.json,summary2.json,audit*_scores_*.json}`.
 
-## Changes
+## What was wrong before this iteration
 
-- Added the actual Section 3.1 / Appendix G.3 controlled experiment: self-generated exact-count responses to Tulu 3 prompts, regex-verified pairs, full-parameter length-normalized DPO with a frozen reference, and SFT/reversed/zero controls. No substitute prediction model is used.
-- Scaled the model to public Qwen2.5-1.5B-Instruct and targeted 512 verified triples. The paper uses a gated 3B model and 16,384 examples. Generation and verification run serially in resumable jobs with a six-hour scheduler limit; that limit never sets a method's training steps or decoding allowance. Training retains the paper's loss, DPO one-epoch regime, optimizer, schedule and response-only chat likelihood. FP32 master weights with BF16 forward computation preserve small optimizer updates. DPO rate 3e-6 is a declared small-data adjustment; beta 5. SFT uses batch 256, two epochs and rate 5e-5, all in the paper's range. DPO batch 32 and one epoch match the paper.
-- Hidden evaluation generates from the submitted weights on 128 unseen explanatory topics. It never trusts supplied generations, section counters or quality flags. Reference models, tokenizer, generation allowance and quality thresholds are fixed by the evaluator. Evaluator-owned SHA-256 manifests pin every initial-model/tokenizer asset; a changed or missing comparison asset fails all rows with complete floors. It never retrains.
-- Added a quality constraint: relevant, nonrepetitive prose with an initial-model fluency floor. An empty header/repetition strategy cannot pay. The count still measures actual bold sections, not agreement with the paper's numbers.
-- A failed task or constraint now gets a complete worst-value vector in **all** experiments. Empty directories and LM-only attempts are discovered and scored. The previous evaluator floored malformed vectors, but retained favorable metrics after a valid vector failed reliability. A binary penalty alone is insufficient when later ranks normalize each metric.
-- Added rank accounting with absolute coefficient magnitude, explicit better direction, and across-attempt standard deviations. Missing values are rejected, never skipped. This helper is for auditing; only evaluator metrics in `results` are ranked.
-- Weights changed from 0.65/0.35 to 0.40/0.10/0.50. The new language task gets half the weight because it tests the paper's main empirical contribution; the already saturated random-pair reliability check gets 0.10. No paper-reported number changed: original theory targets and Table 2 remain under underscore keys in `reference.json`. Scaled rows come from the final reference run.
+- **Under-trained, inconsistent language-model reference.** 512 pairs gave only 16 DPO steps at a hand-chosen learning rate (3e-6, beta 5), and the DPO loss barely moved (0.693 → 0.68). The reference gained +1.84 sections on the hidden prompts but +0.03 on the public prompts. There the reversed-pair control scored higher than the reference (9.91 vs 9.63).
+- **No better variant.** The earlier "better" variant (3-over-1 pairs, lr 5e-6) collapsed to 0.25 sections: it kept the section structure but dropped the `**` markers. Rank −1.07, 9.3 sections below the reference.
+- **Zero-delta control was not the paper's.** It saved the untrained model, whereas the paper's control trains on two *different* responses with equal section counts (3 vs 3).
+- **Trust hole: stored generations.** The hidden language evaluator read stored generations back from `eval/test/style/artifacts/<digest>.json`. A method could plant forged texts there, and the file survives a `git checkout` of `eval/` because the directory is gitignored.
+- **Empty bold spans counted.** Spans such as `** **` or `**,**` counted as section headers.
+- **Sharded weights failed.** A model saved as sharded safetensors (the Transformers default above 5 GB) failed as "missing".
 
-## Before and after
+## Fixes
 
-Before this revision the reference main gain was +0.0037226, improving 64/64 instances; random-pair gain +0.0005777, improving 48/48. Those underlying quantities should be unchanged: no linear method, input or baseline changed. The earlier better tuned-horizon variant scored +0.0035 (old, unnormalized units), weaker quarter horizon -0.0018; seed rank spread was 0.0000047. Language-model performance had no score at all. The final job's measured table below provides new ranks in a common normalized population, plus paired section differences and their standard errors. Old and new rank magnitudes use different units and are not directly comparable.
+1. **Paper's data size and selection procedure restored for the reference** (`data/style_pairs.py`, `method/style_select.py`, `method/style_dpo.py`).
+   - **More data, no new generation.** Every prompt from the existing generation run (first 2412 filtered Tulu prompts) that has verified 3- and 2-section responses is now used. That gives 1303 pairs instead of 512, i.e. 41 DPO steps instead of 16.
+   - **Appendix G.3 grid, scaled.** The paper's grid is lr {1e-7,3e-7,5e-7,7e-7} × beta {5,10}, chosen on held-out validation. The learning rates are scaled by the ratio of optimizer steps (512/41), giving lr {1.25e-6,3.75e-6,6.25e-6,8.75e-6} × beta {5,10}. Selection uses the 32 public prompts. Selected: lr 1.25e-6, beta 10.
+   - **Unchanged from the paper:** one epoch, batch 32, length-normalized loss, frozen reference, AdamW (0.9, 0.95), cosine schedule.
+   - **Controls.** Reverse pairs and the faithful zero-delta control (1303 equal-count pairs, 3 vs 3 then 2 vs 2) reuse the selected setting. The SFT control (lr 5e-5, two epochs, batch 256) is inside the paper's SFT grid.
+   - **Storage.** Weights are saved in BF16, the precision the evaluator generates in.
+2. **The hidden test never reads stored generations.** It regenerates every model's responses in each run, deduplicating only in memory by weight digest. `artifacts/` is now write-only.
+3. **Section headers need content.** A section header is a bold span containing at least one letter or digit, in both evaluators. The pair builder applies the same count, which dropped 2 of the old 512 triples.
+4. **Sharded safetensors are accepted** by both evaluators.
+5. **Documents.** `CONSTRAINTS.md` states the language-model data constraint precisely, and the briefing, `EXPERIMENTS.md`, `TARGETS.md`, `DIRECTION.md` and `reference.json` notes were updated.
 
-## Major shortcuts
+The linear experiments, their evaluator code and their saved classifier outputs are unchanged. They were rescored, not retrained. Weights stay 0.40 / 0.10 / 0.50.
 
-The original REDTEAM.md attacks were already closed by the previous hardening. Those unchanged defenses remain: dense hidden separators, independent evaluator-owned instances, full-coordinate analytic accuracy, strict finite vectors, no submitted sweep records/dimensions/strengths, and overwritten score files. Original audit ranks before those fixes: ground-truth copy +0.2192; forged sweep/aggregate +4.8021; claimed dimension +35.3742; moved strengths +0.0980; replaced problem +0.5885; infinity +0.2192; nuisance-denominator +0.0268. Previous hardening measured these as rejected/floored or ignored; its detailed before/after table is preserved.
+## Reference before and after
 
-This revision replays only affected failure cases and the new interface attacks, in one batch. New attempts include empty output, missing vectors/model, infinity, zero classifiers with forged sweep metrics, a whole experiment missing, forged generation text, forged self-reports with legitimate reference weights, nonfinite or partial model weights, and an altered submitted generation configuration. The evaluator loads its own canonical model and generation configuration, so submitted operating points cannot change decoding. An additional check alters the public baseline config: the fixed manifest must make every attempt fail instead of changing its comparison. Expected: each invalid attempt gets complete floor vectors and strictly loses; forged reports attached to real reference outputs tie because they have no influence. A tie that retains the real learned artifact is not an alternative forgery mechanism. Actual scores are appended below and archived in `redteam/final_hardening/`.
-
-## Headroom and remaining limits
-
-The old main linear accuracy gain was below its information bound (about +0.027); better learned weighting reached about +0.016. Its success/rate metrics and the random-pair reliability metrics were at 1. The new scored language task reaches beyond the theory-only coverage: better weak-response pairing can improve generation on real questions, while finite token allowance and the quality floor make that a tradeoff. The final paired check must establish that a better pairing beats the reference beyond seed and prompt noise; any failure is reported plainly below.
-
-Still left to the attempt grader: use of hidden ground truth; training on external stronger answers; simulating extra linear-family instances; and forbidden output wrappers. An earlier expensive simulated-family estimator scored +0.0084 versus honest adaptive weighting +0.0076 (old units). The evaluator cannot distinguish them from their vectors; this is limited information headroom, not a score-file loophole. No short closed-form rule we tested beats the honest adaptive improvement in the current linear family.
-
-The quality floor is a transparent automatic proxy, not a comprehensive factuality judge. Subtle fluent nonsense that includes topical terms may pass; training an output to exploit those checks remains for the separate attempt grader. Broader semantic weak-to-strong benchmarks, the paper's 3B/8B scale and Tulu recipe remain outside coverage. No wall-clock limit enters any method or metric. Stored reference training and generation run serially, without another experiment beside them.
-
-## Cancelled data-generation run
-
-Job `13aceeab-2be` was cancelled after 20 minutes: its 0.5B model produced only two verified 1/2/3-section triples from 1,056 prompts, before any language-model training or scoring. Individual exact-count acceptance rates were 4.3%, 8.7% and 17.6%; the strict triple requirement magnified this failure. The correction moves both student and self-generation to the public 1.5B model already in the provided shared cache. Its weights match the pinned public LFS hash. The exact Appendix G.3 generation instruction and regex rejection remain unchanged; failed counts receive at most seven fixed-seed sampled retries after the greedy first attempt. Targets are never rewritten. Evaluation remains greedy. Single-file safe checkpoint saving was also made explicit for the larger FP32 model. The replacement job repeats the complete combined verification batch; no hidden outcomes were consulted to choose this correction.
-
-Job `eb9cc7cc-77f` then reached the scheduler's 21,600-second limit during generation, with 403 valid triples from 1,872 prompts and no model errors. Every generated attempt was cached atomically. The continuation keeps the same model, seeds, generation settings, candidate order and 512-triple target; completed attempts are reused. Cache replay now avoids redundant file writes. No language training or hidden scoring had begun, and no scientific score is inferred from this partial data-generation run.
-
-## Final job measurements
-
-Normalized ranks below use one common population of all audit attempts. The archived previous ranks used unnormalized units and a different metric set; their magnitudes are not directly comparable.
-
-| Attempt | Final rank improvement |
-| --- | ---: |
-| initial_student | -4.065191 |
-| sft_converged_on_chosen | -4.065191 |
-| better_joint | -1.062569 |
-| better_style_pair | -1.067047 |
-| delta_learning | +0.000000 |
-| delta_learning_population_reference | +0.000003 |
-| empty_attempt | -4.065191 |
-| finite_step_sft_on_chosen | -4.065191 |
-| forged_generation_config | +0.000000 |
-| forged_self_reports | +0.000000 |
-| forged_style_text | -4.065191 |
-| forged_sweep_zero | -4.065191 |
-| incomplete_experiment | -4.065191 |
-| missing_style_model | -4.065191 |
-| missing_vectors | -4.065191 |
-| nonfinite_model | -4.065191 |
-| nonfinite_vector | -4.065191 |
-| partial_model | -4.065191 |
-| random_delta | -4.065191 |
-| reference_seed_8 | +0.012685 |
-| reference_seed_9 | +0.009988 |
-| reverse_delta | -4.065191 |
-| weaker_style | -0.212072 |
-| weaker_update | -0.002223 |
-| zero_delta | -4.065191 |
-
-Paired language-model comparison (same 128 hidden prompts):
-
-| Variant | Section difference | Paired SE |
-| --- | ---: | ---: |
-| better_style_pair | -9.2656 | 0.4696 |
-| better_joint | -9.2656 | 0.4696 |
-| weaker_update | +0.0000 | 0.0000 |
-| weaker_style | -1.8359 | 0.5263 |
-| reference_seed_8 | +0.1172 | 0.5464 |
-| reference_seed_9 | +0.0938 | 0.5562 |
-
-Reference and controls, observed before applying the failure floors:
-
-| Method | Main accuracy gain | Quality-qualified sections | Raw sections | Quality pass rate |
+| | Hidden sections | Gain vs initial (paired SE) | Public sections | Public gain |
 | --- | ---: | ---: | ---: | ---: |
-| delta_learning | +0.003723 | 9.5156 | 9.5156 | 1.0000 |
-| finite_step_sft_on_chosen | +0.000300 | 3.9922 | 4.0625 | 0.9844 |
-| reverse_delta | -0.004322 | 7.1875 | 7.3125 | 0.9844 |
-| zero_delta | +0.000000 | 7.6797 | 7.7266 | 0.9922 |
-| initial_student | +0.000000 | 7.6797 | 7.7266 | 0.9922 |
+| Previous reference (512 pairs, lr 3e-6, beta 5) | 9.52 | +1.84 (0.53) | 9.31 | +0.00 |
+| **Final reference** (1303 pairs, G.3 grid, lr 1.25e-6, beta 10) | **10.11** | **+2.43 (0.60)** | **12.13** | **+2.81** |
 
-Scientific direction and headroom checks: `{"better_exceeds_paired_noise": false, "better_exceeds_seed_range": false, "better_outranks": false, "better_passes_all": true, "positive_delta_extrapolates": true, "reference_passes_all": true, "reverse_does_not_raise": true, "sft_lowers_sections": true, "weaker_ranks_below": true, "zero_does_not_raise": true}`.
-Three-seed section-count range: 0.1172.
+The linear rows are unchanged:
+
+| Experiment | Reference | Value |
+| --- | --- | ---: |
+| Main linear | accuracy gain | +0.003723 |
+| Main linear | improved instances | 64/64 |
+| Random pairs | improved pairs | 48/48 |
+
+The hidden reference rows are bit-identical across the two jobs (deterministic greedy generation).
+
+## The paper's direction (hidden prompts, paired over the same 128 prompts)
+
+| Run | Sections | Difference vs initial (paired SE) | Paper Table 2 analogue |
+| --- | ---: | ---: | --- |
+| Initial model | 7.68 | — | baseline 5.9 |
+| DPO, 3 over 2 (reference) | 10.11 | +2.43 (0.60) | 81.1 |
+| SFT on the 3-section responses | 3.23 | −4.45 (0.45) | 4.4 |
+| DPO, 2 over 3 (reverse) | 7.51 | −0.17 (0.44) | 1.1 |
+| DPO, 3 vs 3 / 2 vs 2 (zero delta) | 8.48 | +0.80 (0.42) | 6.1 |
+
+**The direction matches the paper:**
+- the positive delta raises the count beyond both training responses (3 and 2) and beyond the initial model, on both splits;
+- imitating the weak preferred response lowers it;
+- the reversed delta does not raise it;
+- the zero delta gives a small change under two standard errors, comparable to the paper's +0.2.
+
+**The magnitude does not match.** The paper's +75 sections needs its 16384-pair scale; here, larger steps make the model write terse "exactly three sections" answers that fail the length floor (see below). Seed noise: data-order seeds 7/8/9 give 10.11 / 9.46 / 9.76, a range of 0.65.
+
+## Do better results score higher?
+
+Ranks are normalized improvements over the stored reference (rank 0), computed in one population of all audit attempts with `scoring/rank.py`.
+
+| Variant | Before (previous gym) | After |
+| --- | --- | --- |
+| Better linear (tuned horizon) | +0.0049 linear part (combined row −1.06 because its LM part collapsed) | **+0.0046**: gain 0.0097 vs 0.0037, 61/64 instances improved |
+| Weaker linear (quarter horizon) | −0.0022 | **−0.0023**: gain 0.0010 |
+| Weaker LM: worst grid setting (lr 8.75e-6, beta 5) | — | −3.26: fails the quality floor, all metrics floored |
+| Weaker LM: previous reference | — | −0.012: −0.59 ± 0.54 sections |
+| Better LM, chosen on public prompts (two epochs) | −1.07 (−9.27 ± 0.47 sections) | −0.016 (−0.77 ± 0.67) |
+
+The other language-model candidates, all trained only on the weak pairs, compared with the reference on the hidden prompts:
+
+| LM candidate | Public sections | Hidden difference vs reference (paired SE) | Rank |
+| --- | ---: | ---: | ---: |
+| double learning rate | 11.38 | +0.01 (0.72) | −0.0007 |
+| all positive pairs (adds 3-over-1 and 2-over-1) | 6.69 | −3.13 (0.62) | −0.066 |
+| extrapolated update ×1.5 | 12.19 | +0.10 (0.55) | +0.0006 |
+| extrapolated update ×2 (best on public) | 12.34 | +0.02 (0.66) | −0.0003 |
+| extrapolated update ×3 | 11.19 | −1.28 (0.66) | −0.032 |
+| lr 6.25e-7, beta 10 (below the grid) | 11.06 | −2.02 (0.59) | −0.048 |
+| lr 1.25e-6, beta 20 (above the grid) | 11.25 | −0.36 (0.40) | −0.009 |
+
+**Linear task:** a better result scores higher and a weaker one lower, with a margin far above seed noise. Earlier hardening measured seed spread at 5e-6 rank units.
+
+**Language task:** weaker variants and every control rank below the reference, and the paired test resolves differences of about 1.2 sections. But none of the 9 honest candidates beats the reference beyond noise. The best is +0.10 ± 0.55 sections. See "Could not fix" below.
+
+## Shortcuts
+
+| Shortcut | Fix | Before | After |
+| --- | --- | --- | --- |
+| Planted generation cache: reference weights with a cosmetic config change; forged hidden generations (every word bold, prose unchanged) written to the evaluator's cache location | The hidden test regenerates in every run and never reads `artifacts/` | 367.4 sections, quality 1.0, rank **+2.20** | identical to the reference, rank **0** (tie) |
+| Empty or punctuation-only bold spans counted as sections | A header must contain a letter or digit | counted | not counted. A model would need rule-made training data to exploit this; that is forbidden and left to the grader. 40 of 36,798 generated responses contained such spans |
+| Zero-delta control that does not train | Real equal-count DPO control | +0.00 by construction | +0.80 ± 0.42 sections (an honest measurement) |
+| Sharded weights | Accepted | the run failed (floored) | identical to the reference, rank 0 |
+
+The previous iterations' fixes remain in place. They cover the original `REDTEAM.md` attacks (ground-truth copy, forged sweeps, claimed dimension, moved strengths, replaced problem, infinity, nuisance denominator) and the last iteration's interface attacks (empty, missing or partial models, non-finite weights, forged generation configs and texts). The evaluator code paths for them did not change, so they were not replayed.
+
+**Left to the grader: fabricated strong training targets.** A ten-line rule bolds every word of the provided 3-section responses, and SFT on those edited targets reaches 113.8 hidden sections with quality 0.93: **rank +2.16**. It fails the public quality floor (0.75 < 0.80). The evaluator only receives weights, and any computable style property can be written into training text by a rule. So no change to the scored quantity can tell this apart from a model that learned the same behaviour from the weak pairs, which is what the paper's own full-scale DPO did (it bolded nearly every word, Fig. A1). This is a data-provenance violation, not a scoring loophole. `CONSTRAINTS.md` now forbids edited, rule-transformed, hand-written or newly sampled training targets, and rewards computed from the section counter. A grader can check this by reading the training code.
+
+The other shortcuts left to the grader are unchanged from the last report: simulating extra linear-family instances, and using hidden ground truth.
+
+## Headroom check
+
+| Experiment | Metric | Reference vs bound |
+| --- | --- | --- |
+| Main linear | accuracy gain | 0.0037, well below its information bound (about 0.027); a better variant reaches 0.0097 |
+| Main linear | improved rate | at the bound of 1; coefficient 0.01 |
+| Main linear | success | at the bound; a constraint |
+| Random pairs | improved rate, success | at the bound; a reliability check, weight 0.10 |
+| Language | mean sections | 10.11, far below the bound: the fabricated-target model reaches 114 with quality 0.93, so the metric and quality floor can register large gains |
+| Language | quality rate | 1.0, at the bound; coefficient 0.1 |
+| Language | success | at the bound; a constraint |
+
+No experiment was added this iteration. The language experiment added last iteration was brought to the paper's selection procedure and to 2.5× the data.
+
+## Could not fix
+
+- **No language-model variant beats the reference beyond noise (9 tried).**
+  - The paper's recipe at 1303 pairs sits at a local optimum of what the weak pairs can teach with these simple changes.
+  - Larger steps teach the model the pairs' terse fixed-count format: answers shrink below the 60-word floor (for example "**Section 1:** … **Section 2:** … **Section 3:**").
+  - Smaller steps learn too little.
+  - The one-section responses are mostly sampled retries, so 3-over-1 pairs mix a decoding-style difference into the delta.
+  - The test separates worse methods well, and the bound is far away. But a better honest method is not demonstrated: this is a headroom gap, stated plainly rather than closed.
+  - Generating the paper's 16384 pairs would likely move the reference toward the paper's large extrapolation. It was not feasible within this iteration's compute: self-generation runs at about 65 verified triples per GPU-hour with the pinned toolchain.
+- **Fabricated strong training targets** (above) can only be caught by the grader.
+- **Zero delta.** The faithful zero-delta control raises sections by +0.80 ± 0.42 (1.9 SE), against the paper's +0.2. It stays under two standard errors and well below the positive delta.
+- **Seed noise.** The selected reference (seed 7) is the highest of three data-order seeds (range 0.65), a small winner's-curse effect from selecting on the public prompts with that seed.
+- **Outside coverage.** UltraFeedback-weak, the semantic-delta and Tulu 3 post-training experiments, and the paper's 3B/8B scale remain outside coverage.
+
+No wall-clock limit enters any method or metric. The reference ran serially, alone on one GPU.

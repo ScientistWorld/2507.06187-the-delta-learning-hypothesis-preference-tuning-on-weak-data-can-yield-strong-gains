@@ -1,8 +1,8 @@
 #!/bin/bash
-# Second headroom check for the language-model task. The reference and its
-# stored scores (scoring/scores_*.json) were produced by the previous job
-# (scripts/reproduce.sh) and are not modified here.
+# Reproduce the reference and controls end to end (serial, one GPU, no
+# wall-clock budget) and validate the packaged gym.
 set -euo pipefail
 cd /home/user
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-python redteam/last_hardening/audit2.py
+bash scripts/reproduce.sh
+python validate.py --compare --post-design
