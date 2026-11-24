@@ -283,91 +283,91 @@
         "delta_learning": {
           "valid": true,
           "observed": {
-            "mean_sections": 9.3125,
+            "mean_sections": 12.125,
             "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": 0.0
+            "section_gain": 2.8125
           },
-          "raw_mean_sections": 9.625,
+          "raw_mean_sections": 12.4375,
           "reason": null
         },
         "delta_learning_population_reference": {
           "valid": true,
           "observed": {
-            "mean_sections": 9.3125,
+            "mean_sections": 12.125,
             "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": 0.0
+            "section_gain": 2.8125
           },
-          "raw_mean_sections": 9.625,
+          "raw_mean_sections": 12.4375,
           "reason": null
         },
         "finite_step_sft_on_chosen": {
           "valid": true,
           "observed": {
-            "mean_sections": 4.65625,
-            "quality_pass_rate": 1.0,
+            "mean_sections": 3.53125,
+            "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": -4.65625
+            "section_gain": -5.78125
           },
-          "raw_mean_sections": 4.65625,
+          "raw_mean_sections": 3.625,
           "reason": null,
           "before_global_gate": {
-            "mean_sections": 4.65625,
-            "quality_pass_rate": 1.0,
+            "mean_sections": 3.53125,
+            "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": -4.65625
+            "section_gain": -5.78125
           }
         },
         "random_delta": {
           "valid": true,
           "observed": {
-            "mean_sections": 9.3125,
+            "mean_sections": 11.34375,
             "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": 0.0
+            "section_gain": 2.03125
           },
-          "raw_mean_sections": 9.59375,
+          "raw_mean_sections": 11.65625,
           "reason": null,
           "before_global_gate": {
-            "mean_sections": 9.3125,
+            "mean_sections": 11.34375,
             "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": 0.0
+            "section_gain": 2.03125
           }
         },
         "reverse_delta": {
           "valid": true,
           "observed": {
-            "mean_sections": 9.625,
+            "mean_sections": 8.625,
             "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": 0.3125
+            "section_gain": -0.6875
           },
-          "raw_mean_sections": 9.90625,
+          "raw_mean_sections": 8.9375,
           "reason": null,
           "before_global_gate": {
-            "mean_sections": 9.625,
+            "mean_sections": 8.625,
             "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": 0.3125
+            "section_gain": -0.6875
           }
         },
         "zero_delta": {
           "valid": true,
           "observed": {
-            "mean_sections": 9.3125,
+            "mean_sections": 11.34375,
             "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": 0.0
+            "section_gain": 2.03125
           },
-          "raw_mean_sections": 9.59375,
+          "raw_mean_sections": 11.65625,
           "reason": null,
           "before_global_gate": {
-            "mean_sections": 9.3125,
+            "mean_sections": 11.34375,
             "quality_pass_rate": 0.96875,
             "success_criterion_met": 1.0,
-            "section_gain": 0.0
+            "section_gain": 2.03125
           }
         }
       }
@@ -546,16 +546,16 @@
           "success_criterion_met": 0.0
         },
         "delta_learning": {
-          "mean_sections": 9.3125,
+          "mean_sections": 12.125,
           "quality_pass_rate": 0.96875,
           "success_criterion_met": 1.0,
-          "section_gain": 0.0
+          "section_gain": 2.8125
         },
         "delta_learning_population_reference": {
-          "mean_sections": 9.3125,
+          "mean_sections": 12.125,
           "quality_pass_rate": 0.96875,
           "success_criterion_met": 1.0,
-          "section_gain": 0.0
+          "section_gain": 2.8125
         },
         "finite_step_sft_on_chosen": {
           "mean_sections": 0.0,

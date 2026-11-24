@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Final hardening batch: Sec 3.1 reference retrained on all 1303 verified 3v2 pairs with the paper's G.3 lr/beta grid (scaled) selected on public validation prompts; faithful equal-count zero-delta and controls; then audit of seeds, better/weaker variants, fabricated-data and planted-cache shortcuts, sharded weights; final rescoring of reference rows only."

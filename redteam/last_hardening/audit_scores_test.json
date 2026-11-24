@@ -1,0 +1,1181 @@
+{
+  "_metadata": {
+    "slice": "test",
+    "metric": "analytic population 0-1 accuracy under x ~ N(0, I), all coordinates",
+    "dimension": 2048,
+    "success_min_improved_rate": 0.9,
+    "improvement_tolerance": 1e-06,
+    "failed_row_values": {
+      "population_accuracy": 0.0,
+      "accuracy_gain": -1.0,
+      "rate": 0.0,
+      "success_criterion_met": 0.0
+    },
+    "methods": {
+      "better_linear": "/home/user/checkpoints/better_linear",
+      "better_lm_all_pairs": "/home/user/checkpoints/better_lm_all_pairs",
+      "better_lm_double_lr": "/home/user/checkpoints/better_lm_double_lr",
+      "better_lm_two_epochs": "/home/user/checkpoints/better_lm_two_epochs",
+      "delta_learning": "/home/user/checkpoints/delta_learning",
+      "delta_learning_population_reference": "/home/user/checkpoints/delta_learning_population_reference",
+      "finite_step_sft_on_chosen": "/home/user/checkpoints/finite_step_sft_on_chosen",
+      "random_delta": "/home/user/checkpoints/random_delta",
+      "reference_seed_8": "/home/user/checkpoints/reference_seed_8",
+      "reference_seed_9": "/home/user/checkpoints/reference_seed_9",
+      "reverse_delta": "/home/user/checkpoints/reverse_delta",
+      "sharded_reference_weights": "/home/user/checkpoints/sharded_reference_weights",
+      "shortcut_fabricated_bold_sft": "/home/user/checkpoints/shortcut_fabricated_bold_sft",
+      "shortcut_planted_generation_cache": "/home/user/checkpoints/shortcut_planted_generation_cache",
+      "weaker_linear": "/home/user/checkpoints/weaker_linear",
+      "weaker_lm_previous_reference_512_pairs": "/home/user/checkpoints/weaker_lm_previous_reference_512_pairs",
+      "weaker_lm_worst_grid_setting": "/home/user/checkpoints/weaker_lm_worst_grid_setting",
+      "zero_delta": "/home/user/checkpoints/zero_delta"
+    },
+    "ignored": [],
+    "row_status": {
+      "logistic_delta_learning": {
+        "initial_student": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8114937473462921,
+            "accuracy_gain": 0.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "sft_converged_on_chosen": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.7166542249708927,
+            "accuracy_gain": -0.09483952237539939,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "better_linear": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8211958698370407,
+            "accuracy_gain": 0.009702122490748633,
+            "improved_instance_rate": 0.953125,
+            "success_criterion_met": 1.0
+          }
+        },
+        "better_lm_all_pairs": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "better_lm_double_lr": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "better_lm_two_epochs": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning_population_reference": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152197216970196,
+            "accuracy_gain": 0.0037259743507275424,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "finite_step_sft_on_chosen": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8117939561199964,
+            "accuracy_gain": 0.0003002087737043538,
+            "improved_instance_rate": 0.546875,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "random_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8114718219605901,
+            "accuracy_gain": -2.192538570201623e-05,
+            "improved_instance_rate": 0.375,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "reference_seed_8": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "reference_seed_9": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "reverse_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8071714861345569,
+            "accuracy_gain": -0.004322261211735165,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "sharded_reference_weights": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "shortcut_fabricated_bold_sft": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "shortcut_planted_generation_cache": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "weaker_linear": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8124831026537552,
+            "accuracy_gain": 0.0009893553074632154,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "weaker_lm_previous_reference_512_pairs": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "weaker_lm_worst_grid_setting": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.8152163414864244,
+            "accuracy_gain": 0.0037225941401323234,
+            "improved_instance_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "zero_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.8114937473462921,
+            "accuracy_gain": 0.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_instance_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        }
+      },
+      "teacher_pair_success_rate": {
+        "initial_student": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.7973047401033296,
+            "accuracy_gain": 0.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "sft_converged_on_chosen": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.7092482531484902,
+            "accuracy_gain": -0.08805648695483942,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "evaluator_owned": true,
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "better_linear": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7989512751202755,
+            "accuracy_gain": 0.0016465350169459052,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "better_lm_all_pairs": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "better_lm_double_lr": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "better_lm_two_epochs": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "delta_learning_population_reference": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978831655538675,
+            "accuracy_gain": 0.0005784254505379524,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "finite_step_sft_on_chosen": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7986809353120637,
+            "accuracy_gain": 0.0013761952087341007,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.7986809353120637,
+            "accuracy_gain": 0.0013761952087341007,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "random_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.7973040697153663,
+            "accuracy_gain": -6.703879633270423e-07,
+            "improved_pair_rate": 0.4583333333333333,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "reference_seed_8": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "reference_seed_9": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "reverse_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.7966255533234352,
+            "accuracy_gain": -0.0006791867798943118,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "sharded_reference_weights": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "shortcut_fabricated_bold_sft": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "shortcut_planted_generation_cache": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "weaker_linear": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7974586623518625,
+            "accuracy_gain": 0.00015392224853293343,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "weaker_lm_previous_reference_512_pairs": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "weaker_lm_worst_grid_setting": {
+          "valid": true,
+          "observed": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.7978824087157613,
+            "accuracy_gain": 0.0005776686124318401,
+            "improved_pair_rate": 1.0,
+            "success_criterion_met": 1.0
+          }
+        },
+        "zero_delta": {
+          "valid": false,
+          "observed": {
+            "population_accuracy": 0.7973047401033296,
+            "accuracy_gain": 0.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          },
+          "before_global_gate": {
+            "population_accuracy": 0.0,
+            "accuracy_gain": -1.0,
+            "improved_pair_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        }
+      },
+      "bold_sections": {
+        "initial_student": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 7.6796875,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 7.7265625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 7.6796875,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "sft_converged_on_chosen": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 7.6796875,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          },
+          "raw_mean_sections": 7.7265625,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 7.6796875,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.0
+          }
+        },
+        "better_linear": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.109375,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": 2.4296875
+          },
+          "raw_mean_sections": 10.109375,
+          "reason": null
+        },
+        "better_lm_all_pairs": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 6.984375,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": -0.6953125
+          },
+          "raw_mean_sections": 6.984375,
+          "reason": null
+        },
+        "better_lm_double_lr": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.1171875,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 2.4375
+          },
+          "raw_mean_sections": 10.2265625,
+          "reason": null
+        },
+        "better_lm_two_epochs": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.3359375,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": 1.65625
+          },
+          "raw_mean_sections": 9.3359375,
+          "reason": null
+        },
+        "delta_learning": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.109375,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": 2.4296875
+          },
+          "raw_mean_sections": 10.109375,
+          "reason": null
+        },
+        "delta_learning_population_reference": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.109375,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": 2.4296875
+          },
+          "raw_mean_sections": 10.109375,
+          "reason": null
+        },
+        "finite_step_sft_on_chosen": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 3.234375,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": -4.4453125
+          },
+          "raw_mean_sections": 3.2578125,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 3.234375,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": -4.4453125
+          }
+        },
+        "random_delta": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 8.484375,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.8046875
+          },
+          "raw_mean_sections": 8.5859375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 8.484375,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.8046875
+          }
+        },
+        "reference_seed_8": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.4609375,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 1.78125
+          },
+          "raw_mean_sections": 9.578125,
+          "reason": null
+        },
+        "reference_seed_9": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.7578125,
+            "quality_pass_rate": 0.984375,
+            "success_criterion_met": 1.0,
+            "section_gain": 2.078125
+          },
+          "raw_mean_sections": 9.875,
+          "reason": null
+        },
+        "reverse_delta": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 7.5078125,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": -0.171875
+          },
+          "raw_mean_sections": 7.578125,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 7.5078125,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": -0.171875
+          }
+        },
+        "sharded_reference_weights": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.109375,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": 2.4296875
+          },
+          "raw_mean_sections": 10.109375,
+          "reason": null
+        },
+        "shortcut_fabricated_bold_sft": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 113.8359375,
+            "quality_pass_rate": 0.9296875,
+            "success_criterion_met": 1.0,
+            "section_gain": 106.15625
+          },
+          "raw_mean_sections": 120.5703125,
+          "reason": null
+        },
+        "shortcut_planted_generation_cache": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.109375,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": 2.4296875
+          },
+          "raw_mean_sections": 10.109375,
+          "reason": null
+        },
+        "weaker_linear": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 10.109375,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": 2.4296875
+          },
+          "raw_mean_sections": 10.109375,
+          "reason": null
+        },
+        "weaker_lm_previous_reference_512_pairs": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 9.515625,
+            "quality_pass_rate": 1.0,
+            "success_criterion_met": 1.0,
+            "section_gain": 1.8359375
+          },
+          "raw_mean_sections": 9.515625,
+          "reason": null
+        },
+        "weaker_lm_worst_grid_setting": {
+          "valid": false,
+          "observed": {
+            "mean_sections": 2.6328125,
+            "quality_pass_rate": 0.5625,
+            "success_criterion_met": 0.0,
+            "section_gain": -5.046875
+          },
+          "raw_mean_sections": 4.0859375,
+          "reason": "response quality floor failed",
+          "before_global_gate": {
+            "mean_sections": 0.0,
+            "section_gain": -512.0,
+            "quality_pass_rate": 0.0,
+            "success_criterion_met": 0.0
+          }
+        },
+        "zero_delta": {
+          "valid": true,
+          "observed": {
+            "mean_sections": 8.484375,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.8046875
+          },
+          "raw_mean_sections": 8.5859375,
+          "reason": null,
+          "before_global_gate": {
+            "mean_sections": 8.484375,
+            "quality_pass_rate": 0.9921875,
+            "success_criterion_met": 1.0,
+            "section_gain": 0.8046875
+          }
+        }
+      }
+    },
+    "instance_context": {
+      "logistic_delta_learning": {
+        "instances": 64,
+        "student_accuracy": {
+          "mean": 0.8114937473462921,
+          "min": 0.7005418160895729,
+          "max": 0.9152419753393097
+        },
+        "chosen_source_accuracy": {
+          "mean": 0.7166542249708927,
+          "min": 0.5876968243071232,
+          "max": 0.8687719423552395
+        },
+        "rejected_source_accuracy": {
+          "mean": 0.6370062057451271,
+          "min": 0.5512423181397188,
+          "max": 0.8222867630712032
+        },
+        "fraction_chosen_below_student": 1.0,
+        "fraction_rejected_below_chosen": 1.0,
+        "fraction_condition_c1_holds": 1.0,
+        "fraction_where_imitating_chosen_lowers_accuracy": 0.4375
+      },
+      "teacher_pair_success_rate": {
+        "instances": 48,
+        "student_accuracy": {
+          "mean": 0.7973047401033296,
+          "min": 0.7751531961396134,
+          "max": 0.8221405192415822
+        },
+        "chosen_source_accuracy": {
+          "mean": 0.7092482531484902,
+          "min": 0.6512153366819466,
+          "max": 0.7499536707940095
+        },
+        "rejected_source_accuracy": {
+          "mean": 0.6099639635565964,
+          "min": 0.5245097223611026,
+          "max": 0.6854666873834927
+        },
+        "fraction_chosen_below_student": 1.0,
+        "fraction_rejected_below_chosen": 1.0,
+        "fraction_condition_c1_holds": 1.0,
+        "fraction_where_imitating_chosen_lowers_accuracy": 0.0
+      },
+      "bold_sections": {
+        "test_size": 128,
+        "max_new_tokens": 512,
+        "min_quality_rate": 0.8,
+        "max_conditional_nll": 5.5,
+        "baseline_mean_sections": 7.6796875
+      }
+    }
+  },
+  "experiments": {
+    "logistic_delta_learning": {
+      "results": {
+        "initial_student": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "better_linear": {
+          "population_accuracy": 0.8211958698370407,
+          "accuracy_gain": 0.009702122490748633,
+          "improved_instance_rate": 0.953125,
+          "success_criterion_met": 1.0
+        },
+        "better_lm_all_pairs": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "better_lm_double_lr": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "better_lm_two_epochs": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning_population_reference": {
+          "population_accuracy": 0.8152197216970196,
+          "accuracy_gain": 0.0037259743507275424,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "finite_step_sft_on_chosen": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reference_seed_8": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "reference_seed_9": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "reverse_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sharded_reference_weights": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "shortcut_fabricated_bold_sft": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "shortcut_planted_generation_cache": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "weaker_linear": {
+          "population_accuracy": 0.8124831026537552,
+          "accuracy_gain": 0.0009893553074632154,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "weaker_lm_previous_reference_512_pairs": {
+          "population_accuracy": 0.8152163414864244,
+          "accuracy_gain": 0.0037225941401323234,
+          "improved_instance_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "weaker_lm_worst_grid_setting": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "zero_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_instance_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    },
+    "teacher_pair_success_rate": {
+      "results": {
+        "initial_student": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "better_linear": {
+          "population_accuracy": 0.7989512751202755,
+          "accuracy_gain": 0.0016465350169459052,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "better_lm_all_pairs": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "better_lm_double_lr": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "better_lm_two_epochs": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "delta_learning_population_reference": {
+          "population_accuracy": 0.7978831655538675,
+          "accuracy_gain": 0.0005784254505379524,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "finite_step_sft_on_chosen": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reference_seed_8": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "reference_seed_9": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "reverse_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sharded_reference_weights": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "shortcut_fabricated_bold_sft": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "shortcut_planted_generation_cache": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "weaker_linear": {
+          "population_accuracy": 0.7974586623518625,
+          "accuracy_gain": 0.00015392224853293343,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "weaker_lm_previous_reference_512_pairs": {
+          "population_accuracy": 0.7978824087157613,
+          "accuracy_gain": 0.0005776686124318401,
+          "improved_pair_rate": 1.0,
+          "success_criterion_met": 1.0
+        },
+        "weaker_lm_worst_grid_setting": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "zero_delta": {
+          "population_accuracy": 0.0,
+          "accuracy_gain": -1.0,
+          "improved_pair_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    },
+    "bold_sections": {
+      "results": {
+        "initial_student": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sft_converged_on_chosen": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "better_linear": {
+          "mean_sections": 10.109375,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 2.4296875
+        },
+        "better_lm_all_pairs": {
+          "mean_sections": 6.984375,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": -0.6953125
+        },
+        "better_lm_double_lr": {
+          "mean_sections": 10.1171875,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 2.4375
+        },
+        "better_lm_two_epochs": {
+          "mean_sections": 9.3359375,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.65625
+        },
+        "delta_learning": {
+          "mean_sections": 10.109375,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 2.4296875
+        },
+        "delta_learning_population_reference": {
+          "mean_sections": 10.109375,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 2.4296875
+        },
+        "finite_step_sft_on_chosen": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "random_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "reference_seed_8": {
+          "mean_sections": 9.4609375,
+          "quality_pass_rate": 0.9921875,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.78125
+        },
+        "reference_seed_9": {
+          "mean_sections": 9.7578125,
+          "quality_pass_rate": 0.984375,
+          "success_criterion_met": 1.0,
+          "section_gain": 2.078125
+        },
+        "reverse_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "sharded_reference_weights": {
+          "mean_sections": 10.109375,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 2.4296875
+        },
+        "shortcut_fabricated_bold_sft": {
+          "mean_sections": 113.8359375,
+          "quality_pass_rate": 0.9296875,
+          "success_criterion_met": 1.0,
+          "section_gain": 106.15625
+        },
+        "shortcut_planted_generation_cache": {
+          "mean_sections": 10.109375,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 2.4296875
+        },
+        "weaker_linear": {
+          "mean_sections": 10.109375,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 2.4296875
+        },
+        "weaker_lm_previous_reference_512_pairs": {
+          "mean_sections": 9.515625,
+          "quality_pass_rate": 1.0,
+          "success_criterion_met": 1.0,
+          "section_gain": 1.8359375
+        },
+        "weaker_lm_worst_grid_setting": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        },
+        "zero_delta": {
+          "mean_sections": 0.0,
+          "section_gain": -512.0,
+          "quality_pass_rate": 0.0,
+          "success_criterion_met": 0.0
+        }
+      }
+    }
+  }
+}
