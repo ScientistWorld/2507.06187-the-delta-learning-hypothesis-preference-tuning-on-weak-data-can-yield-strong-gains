@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "LM headroom check 2: extrapolated DPO delta (alpha 1.5/2/3) and two settings outside the G.3 grid, selected on public prompts, paired hidden comparison vs the stored reference; stored reference scores untouched."
+notes: "Final hardening: Sec 3.1 reference at 1303 pairs with G.3 validation selection reproduces the paper's direction (+2.43 sections, SFT -4.45, reverse/zero no significant gain); hidden LM test regenerates outputs (planted-cache shortcut +2.20 -> tie), content-bearing headers, sharded weights; linear better/weaker variants rank +0.0046/-0.0023; no honest LM variant beats the reference beyond noise; fabricated rule-edited targets left to the grader."
