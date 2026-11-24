@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final hardening batch: Sec 3.1 reference retrained on all 1303 verified 3v2 pairs with the paper's G.3 lr/beta grid (scaled) selected on public validation prompts; faithful equal-count zero-delta and controls; then audit of seeds, better/weaker variants, fabricated-data and planted-cache shortcuts, sharded weights; final rescoring of reference rows only."
+notes: "LM headroom check 2: extrapolated DPO delta (alpha 1.5/2/3) and two settings outside the G.3 grid, selected on public prompts, paired hidden comparison vs the stored reference; stored reference scores untouched."
